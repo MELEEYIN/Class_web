@@ -42,12 +42,14 @@ def load_json(p, default):
 def load():
     data = load_json(FULL, {"papers": []})
     sol = load_json(SOL, {"papers": {}})
+    ans = load_json(os.path.join(HERE, "data", "cet4_answers.json"), {"papers": {}})
     notes = {}
     for sess in load_json(os.path.join(HERE, "data", "cet4_papers.json"), {"sessions": []}).get("sessions", []):
         for st in sess.get("sets", []):
             notes["%s-%d" % (sess["id"], st["set"])] = st.get("note", "")
     for p in data["papers"]:
         p["solution"] = sol["papers"].get(p["id"], {})
+        p["answers"] = ans["papers"].get(p["id"], {})
         p["note"] = notes.get(p["id"], "")
     return data
 
@@ -110,6 +112,10 @@ CSS = """
 .navpair { display: flex; justify-content: space-between; gap: 10px; margin: 30px 0 6px; }
 .navpair a { font-size: 12.8px; }
 .meta2 { font-size: 12.6px; color: var(--ink-4); }
+.anskey { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.anskey .ak-h { font-size: 13.2px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.anskey .ak-h em { margin-left: 8px; font-style: normal; font-weight: 400; font-size: 11.6px; color: var(--ink-4); }
+.anskey .ak-grid { font-size: 13px; line-height: 1.9; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 </style>
 """
 
@@ -350,35 +356,39 @@ def sol_blocks(text):
     return out
 
 
-def render_solution(sol, has_text):
-    if not sol:
-        if not has_text:
-            return ('<div class="callout"><p>这一套的原卷是扫描件，解析册也未做文字识别，'
-                    '题目与解析暂未录入。</p></div>')
-        return ('<div class="callout"><p><b>解析整理中。</b>原卷题目已经录入；'
-                '解析册是扫描件，正在做文字识别与校对，完成后会补在这一节。</p></div>')
-    names = [("writing", "Part I 写作"), ("listening", "Part II 听力"),
-             ("reading", "Part III 阅读"), ("translation", "Part IV 翻译")]
-    note = ('<div class="callout"><p><b>解析来自配套解析册的扫描件 OCR。</b>中文讲解与答案可直接检索；'
-            '英文原文、范文和选项里的单词可能有识别错字（例如把撇号认成 5、把 in 认成 1n），'
-            '引用到作文或翻译时请以原解析册为准。</p></div>')
-    out = [note]
-    for key, name in names:
-        txt = sol.get(key)
-        if not txt:
-            continue
-        body = []
-        for kind, val in sol_blocks(txt):
-            if kind == "h":
-                body.append('<h5 class="solh">%s</h5>' % esc(val))
-            elif kind == "qh":
-                body.append('<h6 class="solq">%s</h6>' % esc(val))
-            else:
-                body.append('<p class="%s">%s</p>' % (kind, esc(val)))
-        out.append('<details class="solbox"><summary>%s 解析</summary>'
-                   '<div class="solbody">%s</div></details>' % (name, "".join(body)))
-    if len(out) == 1:
-        return '<div class="callout"><p>解析已识别，但没匹配到 Part 分段，请查看原解析册。</p></div>'
+CET4_FOLDER = {
+    "2023-03": "2023年03月CET4题+解+音频", "2023-06": "2023年06月CET4题+解+音频",
+    "2023-12": "2023年12月CET4题+解+音频", "2024-06": "2024年06月CET4题+解+音频",
+    "2024-12": "2024年12月CET4题+解+音频", "2025-06": "2025年06月CET4题+解+音频",
+    "2025-12": "2025年12月CET4题+答案+音频", "2026-06": "2026年6月CET4题+答案+听力",
+}
+
+
+def render_answer(p, has_text):
+    """解析区：不再转写扫描件 OCR 原文（乱码多），改为「能可靠提取的答案速查 + 解析册指针」。"""
+    ans = p.get("answers") or {}
+    listen = ans.get("listening") or {}
+    read = ans.get("reading") or {}
+    folder = CET4_FOLDER.get(p.get("session"), p.get("label", ""))
+    loc = "E:\\网课\\四六级\\四级\\真题\\%s\\（本次考试）答案解析\\…第 %d 套…解析（详解）.pdf" % (folder, p["set"])
+    out = []
+    if has_text and (listen or read):
+        rows = []
+        if listen:
+            rows.append("听力 1–25：" + "、".join("%s %s" % (n, listen[n]) for n in sorted(listen, key=int)))
+        if read:
+            rows.append("阅读 26–55：" + "、".join("%s %s" % (n, read[n]) for n in sorted(read, key=int)))
+        out.append('<div class="anskey"><div class="ak-h">参考答案速查'
+                   '<em>据解析册文字层自动提取，个别未识别留空；以原解析册为准</em></div>'
+                   '<div class="ak-grid">%s</div></div>' % "<br>".join(rows))
+    if has_text:
+        out.append('<div class="callout"><p><b>解析册为扫描件。</b>为避免扫描文字识别错字影响判断，'
+                   '本页不转写解析原文；完整答案、听力原文与逐题讲解请对照本机解析册：'
+                   '<code>%s</code>。</p></div>' % esc(loc))
+    else:
+        out.append('<div class="callout"><p><b>本套原卷与解析册均为扫描件。</b>题目与解析暂未以文字形式录入；'
+                   '请对照本机原卷与解析册：<code>E:\\网课\\四六级\\四级\\真题\\%s\\</code>。</p></div>'
+                   % esc(folder))
     return "".join(out)
 
 
@@ -394,7 +404,7 @@ def build_body(p):
         intro = "这一套的原卷是扫描件，没有可提取的文字层，题目与解析暂未录入。"
     else:
         intro = ("整卷题目按原卷顺序录入：写作题干、听力 25 题选项、阅读三节原文与题目、翻译中文原文；"
-                 "解析册的答案与逐题讲解放在最后一节，可折叠查看。")
+                 "解析册为扫描件，最后一节给答案速查与解析册指引，不转写 OCR 原文以避免错字。")
     hero = (
         '<header class="hero">'
         '<div class="eyebrow">CET-4 · %s · 第 %d 套</div>'
@@ -432,8 +442,8 @@ def build_body(p):
     else:
         body.append('<div class="callout"><p>这一套原卷是扫描件，翻译原文暂未录入。</p></div>')
 
-    body.append('<div class="sec-t"><h2 id="solution">答案解析</h2><em>来自配套解析册</em></div>')
-    body.append(render_solution(p.get("solution") or {}, has_text))
+    body.append('<div class="sec-t"><h2 id="solution">答案解析</h2><em>答案速查 + 解析册指引</em></div>')
+    body.append(render_answer(p, has_text))
 
     order = [x["id"] for x in PAPERS]
     i = order.index(sid)

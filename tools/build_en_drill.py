@@ -20,8 +20,10 @@ SITE = os.path.join(ROOT, "site", "en")
 
 LEVELS = [
     dict(key="cet4", name="四级", data="cet4_full.json", sol="cet4_solutions.json",
+         answers="cet4_answers.json",
          samples=["2025-12-1", "2024-12-1"], subtitle="CET-4 · 专项练习"),
     dict(key="cet6", name="六级", data="cet6_full.json", sol="cet6_solutions.json",
+         answers="cet6_answers.json",
          samples=["2025-12-1", "2024-12-1"], subtitle="CET-6 · 专项练习"),
 ]
 
@@ -31,6 +33,7 @@ EXTRA_CSS = """
 .drill .src { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 6px;
   background: rgb(var(--accent-rgb) / .12); color: var(--accent); font-size: 11.6px; font-weight: 600; }
 .drill .wcard { margin: 0 0 10px; }
+.drill .ak-line { margin: 10px 0 4px; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
 </style>
 """
 
@@ -135,52 +138,52 @@ def sol_sec(text, letter):
     return text[start:end]
 
 
-def render_sol(txt):
-    if not txt:
-        return '<div class="callout"><p>这一道没有匹配到解析册段落，请查看解析册原文。</p></div>'
-    body = []
-    for kind, val in P.sol_blocks(txt):
-        if kind == "h":
-            body.append('<h5 class="solh">%s</h5>' % P.esc(val))
-        elif kind == "qh":
-            body.append('<h6 class="solq">%s</h6>' % P.esc(val))
-        else:
-            body.append('<p class="%s">%s</p>' % (kind, P.esc(val)))
-    return '<div class="solbody">%s</div>' % "".join(body)
+def render_answer_box(kind, pid, answers):
+    """专项练习的答案区：只给能可靠提取的答案字母 + 解析册指针，不转写扫描件 OCR 原文。"""
+    rng = {"bank": range(26, 36), "match": range(36, 46), "careful": range(46, 56)}.get(kind)
+    got = {}
+    if rng and answers:
+        reading = answers.get("reading") or {}
+        for q in rng:
+            L = reading.get(str(q))
+            if L:
+                got[q] = L
+    parts = []
+    if got:
+        parts.append('<p class="ak-line"><b>参考答案：</b>%s</p>'
+                     % "、".join("%d %s" % (q, got[q]) for q in sorted(got)))
+    parts.append('<p class="meta2">答案与解析见配套解析册（扫描件）。为避免 OCR 识别错字，'
+                 '本页不转写解析原文，请对照本机对应考试「答案解析」文件夹中的解析 PDF。</p>')
+    return '<div class="solbody">%s</div>' % "".join(parts)
 
 
-def sample_block(paper, sol, kind):
+def sample_block(paper, answers, kind):
     label = "%s · 第 %d 套" % (paper["label"], paper["set"])
     if kind == "bank":
         q = P.render_reading(sec_of(paper["reading"], "A"))
-        a = sol_sec(sol.get("reading", ""), "A")
         src = label + " · Section A 选词填空"
     elif kind == "match":
         q = P.render_reading(sec_of(paper["reading"], "B"))
-        a = sol_sec(sol.get("reading", ""), "B")
         src = label + " · Section B 段落匹配"
     elif kind == "careful":
         q = P.render_reading(sec_of(paper["reading"], "C"))
-        a = sol_sec(sol.get("reading", ""), "C")
         src = label + " · Section C 仔细阅读"
     elif kind == "translation":
         q = '<div class="wcard"><div class="wtag">Translation</div><p>%s</p></div>' % P.esc(paper["translation"])
-        a = sol.get("translation", "")
         src = label + " · 汉译英"
     else:
         q = '<div class="wcard"><div class="wtag">Writing</div><p>%s</p></div>' % P.esc(paper["writing"])
-        a = sol.get("writing", "")
         src = label + " · 写作"
     if not q or len(q) < 30:
         return ""
     return ('<article class="drill"><div class="src">%s</div>%s'
             '<details class="solbox"><summary>答案与解析</summary>%s</details></article>'
-            % (P.esc(src), q, render_sol(a)))
+            % (P.esc(src), q, render_answer_box(kind, paper["id"], answers)))
 
 
 def build(level):
     full = load(level["data"])
-    sols = load(level["sol"])["papers"]
+    answers = load(level["answers"])["papers"]
     papers = {p["id"]: p for p in full["papers"]}
     body = []
     body.append('<header class="hero"><div class="eyebrow">%s</div>'
@@ -205,7 +208,7 @@ def build(level):
             p = papers.get(pid)
             if not p:
                 continue
-            b = sample_block(p, sols.get(pid, {}), kind)
+            b = sample_block(p, answers.get(pid, {}), kind)
             if b:
                 blocks.append(b)
         if not blocks:
@@ -219,7 +222,7 @@ def build(level):
                 '仔细阅读 18 分钟、翻译 10 分钟、写作 30 分钟），做完再展开解析；第 2 组隔一天做，'
                 '对比两次错的地方是不是同一类（词性、定位、长难句）。</p></div>')
     body.append('<div class="home-foot"><span>© 2026 校园主页 · 课程学习站 · 纯静态页面，不收集任何数据</span>'
-                '<span>题目来自原卷，解析来自解析册（扫描件 OCR，英文可能有识别错字）</span></div>')
+                '<span>题目来自原卷；解析册为扫描件，页面仅给答案速查与指引，不转写 OCR 原文</span></div>')
 
     page = (HEAD.replace("%%TITLE%%", P.esc(level["name"] + "专项练习"))
                 .replace("%%DESC%%", P.esc(level["name"] + "专项练习：选词填空、段落匹配、仔细阅读、翻译、写作，各两道真题带答案解析"))
