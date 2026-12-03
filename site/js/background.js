@@ -11,8 +11,13 @@
   var CW = window.CW = window.CW || {};
   var U = CW.util;
 
-  var LS_KEY = 'bg';
+  /* 命名空间：默认与校园主页共用（'' → cw.bg / cw-bg）；
+     页面在加载本文件前设置 window.CW_BG_NS（如 'tl'），即可拥有独立的
+     背景设置与独立的本地图片库，互不干扰。 */
+  var NS = window.CW_BG_NS || '';
+  var LS_KEY = NS ? ('bg-' + NS) : 'bg';
   var IDB_KEY = 'bg-image';
+  var IDB_DB = NS ? ('cw-bg-' + NS) : 'cw-bg';
   var MAX_EDGE = 2560;          // 压缩后的最长边
   var MAX_BYTES = 6 * 1024 * 1024;
 
@@ -195,7 +200,7 @@
     if (cfg.mode === 'image' && cfg.imageUrl) verifyImage(absUrl(cfg.imageUrl));
 
     if (cfg.mode === 'image' && !cfg.imageUrl) {
-      U.idbGet(IDB_KEY).then(function (blob) {
+      U.idbGet(IDB_KEY, IDB_DB).then(function (blob) {
         if (blob && blob.size) {
           if (objectUrl) URL.revokeObjectURL(objectUrl);
           objectUrl = URL.createObjectURL(blob);
@@ -291,7 +296,7 @@
 
     compressImage(file).then(function (res) {
       // IndexedDB 写失败也要能用，只是下次打开就没了
-      return U.idbSet(IDB_KEY, res.blob).then(function () { return true; }, function () { return false; })
+      return U.idbSet(IDB_KEY, res.blob, IDB_DB).then(function () { return true; }, function () { return false; })
         .then(function (persisted) {
           if (objectUrl) URL.revokeObjectURL(objectUrl);
           objectUrl = URL.createObjectURL(res.blob);
@@ -425,7 +430,7 @@
     cfg.imageName = '';
     cfg.imageW = cfg.imageH = cfg.imageBytes = 0;
     saveConfig();
-    U.idbDel(IDB_KEY).catch(function () { /* 忽略 */ });
+    U.idbDel(IDB_KEY, IDB_DB).catch(function () { /* 忽略 */ });
     apply();
     renderPresets();
     syncControls();

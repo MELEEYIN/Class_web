@@ -922,9 +922,10 @@
   }
 
   /* ======================================================================
-     8.5 自定义背景
-     直接复用主站的 js/background.js：读写的都是同一份 cw.bg、同一张存在
-     IndexedDB 的本地图片，所以在主站设过的背景在这里一样生效，改这里也全站生效。
+     8.5 自定义背景（本页独立）
+     复用 js/background.js，但本页已在 <head> 里设置 window.CW_BG_NS='tl'：
+     背景设置存于独立的 cw.bg-tl，本地图片存于独立的 IndexedDB 库 cw-bg-tl，
+     因此与校园主页互不影响（主页换背景不会影响这里，这里换也不影响主页）。
      弹窗内的按钮/滑杆由 background.js 自己绑定，这里只管开与关。
      ====================================================================== */
   var bgModal = null;
@@ -956,8 +957,10 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') closeBg();
     });
-    /* 背景本身由 background.js 负责套用（读 cw.bg → 写 --bg-* 变量） */
-    if (window.CW && CW.bg && CW.bg.init) CW.bg.init();
+    /* 背景由 background.js 负责套用；本页已通过 CW_BG_NS='tl' 使用独立存储。
+       背景初始化绝不能影响时间线本身：任何异常都吞掉，页面照常可用。 */
+    try { if (window.CW && CW.bg && CW.bg.init) CW.bg.init(); }
+    catch (e) { if (window.console) console.warn('timeline: 背景初始化失败，已忽略', e); }
   }
 
   /* ======================================================================
@@ -980,9 +983,9 @@
     buildColorFilter();
     bind();
     bindTheme();
-    bindBg();
-    render();
+    render();                       /* 先渲染时间线：背景初始化失败也绝不挡内容 */
     addBox.hidden = true;
+    try { bindBg(); } catch (e) { if (window.console) console.warn('timeline: 背景模块异常，已忽略', e); }
   }
 
   if (document.readyState === 'loading') {

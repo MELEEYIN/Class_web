@@ -225,14 +225,15 @@
      ====================================================================== */
   var DB_NAME = 'cw-bg';
   var STORE = 'kv';
-  var dbPromise = null;
+  var dbPromises = {};
 
-  function openDB() {
-    if (dbPromise) return dbPromise;
-    dbPromise = new Promise(function (resolve, reject) {
+  function openDB(dbName) {
+    dbName = dbName || DB_NAME;
+    if (dbPromises[dbName]) return dbPromises[dbName];
+    dbPromises[dbName] = new Promise(function (resolve, reject) {
       if (!window.indexedDB) { reject(new Error('no-indexeddb')); return; }
       var req;
-      try { req = window.indexedDB.open(DB_NAME, 1); }
+      try { req = window.indexedDB.open(dbName, 1); }
       catch (e) { reject(e); return; }
       req.onupgradeneeded = function () {
         var db = req.result;
@@ -242,11 +243,11 @@
       req.onerror = function () { reject(req.error || new Error('idb-open-failed')); };
       req.onblocked = function () { reject(new Error('idb-blocked')); };
     });
-    return dbPromise;
+    return dbPromises[dbName];
   }
 
-  function idbRun(mode, fn) {
-    return openDB().then(function (db) {
+  function idbRun(mode, fn, dbName) {
+    return openDB(dbName).then(function (db) {
       return new Promise(function (resolve, reject) {
         var tx = db.transaction(STORE, mode);
         var store = tx.objectStore(STORE);
@@ -259,14 +260,14 @@
     });
   }
 
-  function idbGet(key) {
-    return idbRun('readonly', function (s) { return s.get(key); });
+  function idbGet(key, dbName) {
+    return idbRun('readonly', function (s) { return s.get(key); }, dbName);
   }
-  function idbSet(key, value) {
-    return idbRun('readwrite', function (s) { return s.put(value, key); });
+  function idbSet(key, value, dbName) {
+    return idbRun('readwrite', function (s) { return s.put(value, key); }, dbName);
   }
-  function idbDel(key) {
-    return idbRun('readwrite', function (s) { return s.delete(key); });
+  function idbDel(key, dbName) {
+    return idbRun('readwrite', function (s) { return s.delete(key); }, dbName);
   }
 
   /* ======================================================================

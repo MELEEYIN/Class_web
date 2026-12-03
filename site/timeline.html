@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="./css/layout.css">
 <link rel="stylesheet" href="./css/components.css">
 <link rel="stylesheet" href="./css/timeline.css">
+<!-- 本页背景与校园主页相互独立：先声明命名空间，再加载 boot.js / background.js -->
+<script>window.CW_BG_NS = 'tl';</script>
 <!-- 先套用站点已保存的主题 / 显示模式，避免闪白 -->
 <script src="./js/boot.js"></script>
 </head>
@@ -59,7 +61,7 @@
       <a class="btn btn-sm" href="./index.html" title="回到校园主页">
         <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span class="label">回首页</span>
       </a>
-      <button class="btn btn-sm" type="button" id="bgBtn" title="自定义背景（与校园主页共用同一份设置）">
+      <button class="btn btn-sm" type="button" id="bgBtn" title="自定义背景（仅本页，独立于校园主页）">
         <svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span class="label">背景</span>
       </button>
       <button class="btn btn-sm btn-icon" type="button" id="themeBtn" title="切换深色 / 浅色（全站共用）" aria-label="切换深色或浅色主题">
@@ -154,7 +156,7 @@
 
 </main>
 
-<!-- ====== 自定义背景：与校园主页同一套（同一个 cw.bg、同一张本地图片） ====== -->
+<!-- ====== 自定义背景：本页独立设置（独立命名空间 tl，不复用校园主页的背景） ====== -->
 <div class="modal" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="bgTitle" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-panel mw-md">

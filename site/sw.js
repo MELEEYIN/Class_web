@@ -11,7 +11,7 @@
    更新流程：新 SW install 后**不自动接管**，由页面提示「有新版本，点一下更新」，
    用户点了才 skipWaiting + reload（避免像以前那样用户长期跑在旧代码上）。
    ========================================================================== */
-var VERSION = 'v49';  // 改样式/脚本时记得 +1（v49：修平板滑动闪屏——毛玻璃改静态、章节预热消除跳动）
+var VERSION = 'v50';  // 改样式/脚本时记得 +1（v50：时间线背景独立于首页——独立命名空间 cw.bg-tl / cw-bg-tl，且背景异常不再阻断页面）
 var SHELL_CACHE = 'cw-shell-' + VERSION;
 var RUNTIME_CACHE = 'cw-runtime-' + VERSION;
 

@@ -58,9 +58,13 @@
   }
 
   /* 背景：只套用「轻量」的部分（渐变 / 压暗 / 模糊）。
-     自定义图片存在 IndexedDB 里，交给 background.js 在 DOMContentLoaded 后再贴。 */
+     自定义图片存在 IndexedDB 里，交给 background.js 在 DOMContentLoaded 后再贴。
+     页面可用 window.CW_BG_NS 指定独立命名空间（如时间线页用 'tl'），
+     这样它与校园主页的背景设置互不影响。 */
   try {
-    var cfg = readJson('cw.bg', null);
+    var bgNS = window.CW_BG_NS || '';
+    var bgKey = bgNS ? ('cw.bg-' + bgNS) : 'cw.bg';
+    var cfg = readJson(bgKey, null);
     if (cfg && typeof cfg === 'object') {
       if (cfg.tint) root.style.setProperty('--bg-tint', cfg.tint);
       if (typeof cfg.dim === 'number') root.style.setProperty('--bg-dim', String(cfg.dim / 100));
