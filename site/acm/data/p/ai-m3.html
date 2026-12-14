@@ -1,0 +1,65 @@
+<p class="lead">这是全课学时最重的两块之一（16 学时）。但它真正的重点不是语法——<b>语法是入口，数据清洗才是出口</b>。学完的标准不是"会写 Python"，而是"给一份脏 CSV，能交出一张干净表和三条可信结论"。</p>
+
+<h3 id="ai-m3-a">A · 语言基础</h3>
+
+<article class="algo" id="ai-m3-1">
+  <div class="ah"><h4>1. Python 环境搭建与基础语法</h4><span class="lv lv-e">基础</span><span class="tag">环境</span></div>
+  <p class="idea"><b>是什么</b>：Python 是解释执行的语言，源码由解释器逐行读取运行；<b>venv</b> 给每个项目一个独立的依赖空间，避免"装了这个项目的库，坏了那个项目"；<b>pip</b> 负责装包。语法层面最特殊的是<b>用缩进表示代码块</b>。</p>
+  <p class="meta"><b>要掌握</b>：能建虚拟环境、装包、跑脚本与 Jupyter 三条路；理解 <code>if __name__ == "__main__"</code> 的作用；知道为什么不能把包装进系统 Python；会用 <code>python -m venv</code> 与 <code>pip freeze</code> 复现环境。</p>
+</article>
+
+<article class="algo" id="ai-m3-2">
+  <div class="ah"><h4>2. 变量与数据类型</h4><span class="lv lv-e">基础</span><span class="tag">语法</span></div>
+  <p class="idea"><b>是什么</b>：变量名只是指向对象的标签，不声明类型；基础类型有 int（任意精度）、float（双精度浮点）、str、bool、None。<b>可变对象</b>（list、dict、set）能被原地修改，<b>不可变对象</b>（int、str、tuple）一改就是新建。</p>
+  <p class="meta"><b>要掌握</b>：能解释 <code>a = b</code> 对可变对象意味着"同一个对象两个名字"；知道浮点数比较要用误差范围；能说清 <code>int</code> 没有溢出、但 <code>float</code> 有精度上限；能区分 <code>==</code> 与 <code>is</code>。</p>
+</article>
+
+<article class="algo" id="ai-m3-3">
+  <div class="ah"><h4>3. 程序控制结构</h4><span class="lv lv-e">基础</span><span class="tag">语法</span></div>
+  <p class="idea"><b>是什么</b>：条件分支 <code>if/elif/else</code>；循环用 <code>for</code> 遍历可迭代对象（不是"计数器循环"）、<code>while</code> 处理不确定次数；<code>break/continue</code> 控制流程；<b>推导式</b>把"循环 + 过滤 + 构造"压成一行。</p>
+  <p class="meta"><b>要掌握</b>：能用 <code>for</code> 替代习惯性的下标循环；知道 <code>for...else</code>、<code>enumerate</code>、<code>zip</code> 的用途；能判断什么时候该用推导式、什么时候展开写更好读（嵌套超过两层就该展开）。</p>
+</article>
+
+<article class="algo" id="ai-m3-4">
+  <div class="ah"><h4>4. 函数与模块化编程</h4><span class="lv lv-b">核心</span><span class="tag">工程</span></div>
+  <p class="idea"><b>是什么</b>：函数用 <code>def</code> 定义，支持位置参数、关键字参数、默认值、<code>*args</code> 与 <code>**kwargs</code>；变量作用域按 <b>LEGB</b>（局部 → 外层函数 → 全局 → 内置）查找；模块是 <code>.py</code> 文件，包是带 <code>__init__.py</code> 的目录。</p>
+  <p class="meta"><b>要掌握</b>：默认参数不要用可变对象（<code>def f(x=[])</code> 是经典坑）；能拆分"一个函数只做一件事"；能组织出 <code>src/</code> + <code>import</code> 的小项目结构；知道相对导入为什么会报错。</p>
+</article>
+
+<article class="algo" id="ai-m3-5">
+  <div class="ah"><h4>5. 异常处理</h4><span class="lv lv-b">核心</span><span class="tag">健壮性</span></div>
+  <p class="idea"><b>是什么</b>：<code>try / except / else / finally</code> 用来把"可能失败的操作"和"失败后的处理"分开；异常有类型层次（<code>ValueError</code>、<code>KeyError</code>、<code>FileNotFoundError</code>）；可以用 <code>raise</code> 抛自定义异常；<code>logging</code> 负责记录而非打印。</p>
+  <p class="meta"><b>要掌握</b>：不要用裸 <code>except:</code> 吞掉所有错误（等于把 bug 藏起来）；异常信息要带上下文（哪个文件、哪一行、什么值）；数据脚本至少处理"文件不存在""字段缺失""类型不对"三类；日志分级（DEBUG/INFO/WARNING/ERROR）怎么用。</p>
+</article>
+
+<h3 id="ai-m3-b">B · 容器与文件</h3>
+
+<article class="algo" id="ai-m3-6">
+  <div class="ah"><h4>6. 列表、字典与集合</h4><span class="lv lv-b">核心</span><span class="tag">数据结构</span></div>
+  <p class="idea"><b>是什么</b>：<code>list</code> 是动态数组（按位置索引，尾部增删快、头部插入慢）；<code>dict</code> 是哈希表（按键查找平均 O(1)，3.7+ 保持插入顺序）；<code>set</code> 是去重与集合运算（交并差）；<code>tuple</code> 不可变，可作字典键。</p>
+  <p class="meta"><b>要掌握</b>：知道"用 <code>in list</code> 判断存在是 O(n)，用 <code>in set</code> 是 O(1)"，并知道何时该换结构；能解释为什么 <code>list</code> 不能当字典键；会用 <code>defaultdict</code>、<code>Counter</code> 省掉手写计数逻辑。</p>
+</article>
+
+<article class="algo" id="ai-m3-7">
+  <div class="ah"><h4>7. 文件读写（CSV / JSON）</h4><span class="lv lv-b">核心</span><span class="tag">IO</span></div>
+  <p class="idea"><b>是什么</b>：用 <code>with open(...) as f</code> 保证文件自动关闭；文本模式需指定 <code>encoding="utf-8"</code>；CSV 是表格型文本（逗号分隔、有表头），JSON 是嵌套结构（对象/数组），分别对应 <code>csv</code> 模块与 <code>json</code> 模块。</p>
+  <p class="meta"><b>要掌握</b>：能写出读 CSV 的两种方式（<code>csv.reader</code> 与 <code>DictReader</code>）；知道 <code>json.load</code> 与 <code>json.loads</code> 的区别；能处理 Windows 换行符与 BOM 导致的"第一列变成 <code>\ufeff</code>"；大文件要逐行读而不是一次读进内存。</p>
+</article>
+
+<h3 id="ai-m3-c">C · 数据处理</h3>
+
+<article class="algo" id="ai-m3-8">
+  <div class="ah"><h4>8. 数据清洗</h4><span class="lv lv-a">进阶</span><span class="tag">数据</span></div>
+  <p class="idea"><b>是什么</b>：把"能打开的原始数据"变成"能算的数据"——处理缺失值（删除 / 填充 / 标记为未知）、去重、统一类型与单位、识别异常值（分位数法、业务规则法）、核对口径（时间范围、样本量、字段含义）。</p>
+  <p class="meta"><b>要掌握</b>：每一步清洗都要记录"改了什么、影响多少行"，并输出前后对比；缺失值删除会引入偏差（不是随机缺失时尤其危险）；异常值先判断是错误还是真实现象，别一律删；能写出一份数据字典（字段 / 含义 / 单位 / 取值范围）。</p>
+</article>
+
+<article class="algo" id="ai-m3-9">
+  <div class="ah"><h4>9. NumPy 与 Pandas</h4><span class="lv lv-a">进阶</span><span class="tag">工具</span></div>
+  <p class="idea"><b>是什么</b>：NumPy 提供 <code>ndarray</code> 与<b>向量化运算</b>（循环下沉到 C 层，比 Python 循环快一到两个数量级）；Pandas 在此之上提供 <code>Series</code>（带索引的一列）与 <code>DataFrame</code>（带行列标签的表），核心能力是索引切片、缺失值处理、分组聚合、表连接。</p>
+  <p class="meta"><b>要掌握</b>：<code>loc</code>（按标签）与 <code>iloc</code>（按位置）的区别；<code>groupby().agg()</code> 做分组统计；<code>merge</code> 相当于 SQL join；链式赋值触发 <code>SettingWithCopyWarning</code> 的真实原因；能用 5–8 行完成"读入 → 清洗 → 分组统计 → 导出"的完整流程。</p>
+</article>
+
+<div class="callout">
+  <p><b>本模块的验收标准</b>：拿到一份陌生的 CSV（含缺失、重复、类型混乱），能在 30 分钟内产出一张干净表、一份数据字典和三条能被别人复算的结论。</p>
+</div>

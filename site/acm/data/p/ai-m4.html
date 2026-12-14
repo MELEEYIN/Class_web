@@ -1,0 +1,65 @@
+<p class="lead">16 学时全部花在一件事上：<b>弄明白"参数是怎么被数据推着走的"</b>。所有网络结构都是这句话的不同包装。别一上来就用框架——手写一遍两层网络的反向传播，比看十篇架构图有用。</p>
+
+<h3 id="ai-m4-a">A · 范式与目标</h3>
+
+<article class="algo" id="ai-m4-1">
+  <div class="ah"><h4>1. 规则驱动与数据驱动</h4><span class="lv lv-e">基础</span><span class="tag">范式</span></div>
+  <p class="idea"><b>是什么</b>：规则驱动靠人把判断写死（if-else、正则、专家系统），好处是可解释、可控，坏处是长尾情况永远写不完；数据驱动从样本里拟合规律，好处是能泛化到没见过的情况，坏处是需要数据、算力，且难以解释。</p>
+  <p class="meta"><b>要掌握</b>：能判断一个业务该不该上机器学习（数据够不够、规律稳不稳定、错了代价多大）；知道两者常是组合关系——用规则兜底边界，用模型处理模糊地带。</p>
+</article>
+
+<article class="algo" id="ai-m4-2">
+  <div class="ah"><h4>2. 机器学习三种基本范式</h4><span class="lv lv-e">基础</span><span class="tag">范式</span></div>
+  <p class="idea"><b>是什么</b>：<b>监督学习</b>有标签，学输入到输出的映射（分类 / 回归）；<b>无监督学习</b>没标签，找数据结构（聚类 / 降维 / 异常检测）；<b>强化学习</b>没有标准答案，只有延迟的奖励，靠试错学策略（状态 → 动作 → 奖励）。</p>
+  <p class="meta"><b>要掌握</b>：能看任务说范式（"预测房价"是回归，"分客户群"是聚类，"下棋"是强化）；知道三者对数据形态的要求完全不同；知道大模型的预训练属于自监督（自己从文本里造标签）。</p>
+</article>
+
+<article class="algo" id="ai-m4-3">
+  <div class="ah"><h4>3. 特征工程与损失函数</h4><span class="lv lv-b">核心</span><span class="tag">建模</span></div>
+  <p class="idea"><b>是什么</b>：<b>特征工程</b>是把原始数据变成模型能用的数值（构造、归一化、编码、分箱），往往比换模型更能提升效果；<b>损失函数</b>是"错得有多离谱"的量化，模型训练就是在最小化它。</p>
+  <p class="meta"><b>要掌握</b>：回归用 MSE（对大误差敏感），分类用交叉熵（配合 softmax 输出概率）；为什么分类不用 MSE（梯度会被 sigmoid 压平、收敛慢）；为什么不能用准确率当损失（不可导、且类别不平衡时失真）；归一化为什么能加速收敛。</p>
+</article>
+
+<h3 id="ai-m4-b">B · 训练机制</h3>
+
+<article class="algo" id="ai-m4-4">
+  <div class="ah"><h4>4. 梯度下降</h4><span class="lv lv-b">核心</span><span class="tag">优化</span></div>
+  <p class="idea"><b>是什么</b>：把损失看成参数空间里的曲面，沿着梯度反方向迈一小步，反复迭代。步长是<b>学习率</b>；一次用全部样本叫批梯度下降，一次用一个叫 SGD，取中间叫 mini-batch（实际都用这个）。</p>
+  <p class="meta"><b>要掌握</b>：学习率过大表现为 loss 震荡/爆炸，过小表现为下降极慢或卡在平台；<b>epoch</b> 是遍历一遍数据，<b>batch</b> 是一次更新的样本量，两者不等价；动量、Adam 解决的是"不同方向步长不一致"的问题；能通过 loss 曲线判断该调什么。</p>
+</article>
+
+<article class="algo" id="ai-m4-5">
+  <div class="ah"><h4>5. 感知器与多层神经网络</h4><span class="lv lv-b">核心</span><span class="tag">模型</span></div>
+  <p class="idea"><b>是什么</b>：单个感知器 = 加权求和 + 阈值，只能划一条直线（解决不了异或）；把多个神经元堆成<b>隐藏层</b>，再套上非线性<b>激活函数</b>（ReLU、Sigmoid、Tanh），就能逼近任意连续函数——这是"深度"的意义。</p>
+  <p class="meta"><b>要掌握</b>：为什么去掉激活函数，多层网络会退化成一层线性变换；ReLU 为什么成为默认选择（不饱和、计算便宜）；Sigmoid 在深网络里为什么会导致梯度消失；参数量怎么按层数算。</p>
+</article>
+
+<article class="algo" id="ai-m4-6">
+  <div class="ah"><h4>6. 反向传播</h4><span class="lv lv-a">进阶</span><span class="tag">算法</span></div>
+  <p class="idea"><b>是什么</b>：前向算出预测与损失，反向用<b>链式法则</b>把损失对每个参数的偏导逐层回传（本质是计算图上的动态规划，避免重复计算），再用梯度下降更新参数。</p>
+  <p class="meta"><b>要掌握</b>：能手推两层网络的梯度形状与乘法顺序；能解释梯度消失/爆炸的成因（连乘小于 1 或大于 1 的导数）；知道残差连接与归一化为什么能缓解深层训练困难；能用纯 NumPy 写出前向 + 反向 + 更新，并在 MNIST 子集上跑到 95% 以上。</p>
+</article>
+
+<h3 id="ai-m4-c">C · 现代架构</h3>
+
+<article class="algo" id="ai-m4-7">
+  <div class="ah"><h4>7. 卷积神经网络与注意力机制</h4><span class="lv lv-a">进阶</span><span class="tag">结构</span></div>
+  <p class="idea"><b>是什么</b>：<b>CNN</b> 用卷积核在图像上滑动，靠局部连接与参数共享提取特征（边缘 → 纹理 → 物体），配合池化降维；<b>注意力</b>用 Query 与 Key 算相关性权重，对 Value 做加权求和，让每个位置直接看到全局。</p>
+  <p class="meta"><b>要掌握</b>：卷积核、步长、填充、感受野的关系；参数共享为什么能大幅减少参数量；注意力的计算复杂度是 O(n²)（序列长度的平方），这解释了长上下文为什么贵；CNN 强在局部与平移不变，注意力强在长距离依赖。</p>
+</article>
+
+<article class="algo" id="ai-m4-8">
+  <div class="ah"><h4>8. Transformer 架构</h4><span class="lv lv-a">进阶</span><span class="tag">结构</span></div>
+  <p class="idea"><b>是什么</b>：把 token 变成向量（Embedding）并加位置编码，然后堆叠若干层"多头自注意力 + 前馈网络"，每层都带残差连接与 LayerNorm；编码器-解码器结构用于翻译类任务，仅解码器结构（GPT 系）用于生成。</p>
+  <p class="meta"><b>要掌握</b>：能说出一个 block 内部数据形状怎么变（序列长度 × 隐藏维度，多头拆分成若干子空间再拼回）；为什么要位置编码（自注意力本身无序）；残差与 LayerNorm 放在注意力前后有什么差别；为什么它比 RNN 更利于并行训练。</p>
+</article>
+
+<article class="algo" id="ai-m4-9">
+  <div class="ah"><h4>9. 大模型训练三阶段</h4><span class="lv lv-a">进阶</span><span class="tag">工程</span></div>
+  <p class="idea"><b>是什么</b>：<b>预训练</b>——在海量文本上做"预测下一个 token"，学到语言规律与世界知识；<b>指令微调（SFT）</b>——用"指令-回答"对，让它学会按人的要求作答；<b>对齐</b>——用人类偏好数据（RLHF）或直接偏好优化（DPO），让它更有用、更诚实、更安全。</p>
+  <p class="meta"><b>要掌握</b>：三个阶段各自解决什么问题、各自需要什么数据；为什么预训练一次要花巨量算力而微调便宜得多；为什么"知识"主要在预训练阶段获得、"听话"主要在后两阶段获得；这解释了为什么模型会一本正经地编造（它在续写，不是在查证）。</p>
+</article>
+
+<div class="callout">
+  <p><b>本模块的验收标准</b>：给你一段训练日志（loss 曲线 + 学习率 + batch 设置），你能指出问题在哪、下一步改哪个超参数；给你一个 Transformer block 的图，你能标出每个张量的形状。</p>
+</div>

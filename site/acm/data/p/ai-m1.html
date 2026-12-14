@@ -1,0 +1,53 @@
+<p class="lead">这一模块解决两件事：<b>知道模型是什么机制</b>，以及<b>知道怎么把需求说成它能执行的样子</b>。前者决定你不会对模型有不切实际的期待，后者决定你每天能省多少返工。</p>
+
+<h3 id="ai-m1-a">A · 概念底座</h3>
+
+<article class="algo" id="ai-m1-1">
+  <div class="ah"><h4>1. 大语言模型基本概念</h4><span class="lv lv-e">基础</span><span class="tag">概念</span></div>
+  <p class="idea"><b>是什么</b>：模型做的事只有一件——根据已有文本，预测下一个 token 的概率分布，然后采样出一个，再把它接回去继续预测。所谓"理解"和"推理"，都是这个循环在长文本上涌现出来的效果。</p>
+  <p class="meta"><b>要掌握</b>：Token 与字节/字数不是一回事（中文一个字常占 1–2 token）；上下文窗口是容量的上限，不等于它能记住全部内容；幻觉源于"预测下一个词"而非"查证事实"；Temperature 与 top-p 控制采样随机性，<b>温度低不等于正确</b>，只等于稳定。</p>
+</article>
+
+<article class="algo" id="ai-m1-2">
+  <div class="ah"><h4>2. AI 三大核心能力</h4><span class="lv lv-e">基础</span><span class="tag">能力边界</span></div>
+  <p class="idea"><b>是什么</b>：理解（抽取、归类、改写、翻译）、生成（续写、润色、成文）、推理（多步推导、计算、规划）。三者不是并列的三档，而是同一种机制在不同任务上的表现。</p>
+  <p class="meta"><b>要掌握</b>：哪些任务它稳定可靠（格式转换、摘要、改写、分类、给初稿），哪些必错或不可靠（精确计数、长链计算、时效性事实、未公开的内部信息）。判断依据不是"它看起来会"，而是"这个任务有没有可验证的中间步骤"。</p>
+</article>
+
+<h3 id="ai-m1-b">B · 提示词方法</h3>
+
+<article class="algo" id="ai-m1-3">
+  <div class="ah"><h4>3. 提示词设计三原则</h4><span class="lv lv-b">核心</span><span class="tag">方法</span></div>
+  <p class="idea"><b>是什么</b>：目标明确（要什么产物、给谁看、多长、什么格式）、结构清晰（角色 / 任务 / 约束 / 输出格式分区写）、给出样例（一个正例往往胜过十句形容词）。</p>
+  <p class="meta"><b>要掌握</b>：把"帮我写个总结"改成可验收的指令——读者是谁、必须包含哪几块、字数上限、禁止出现什么。判断一条提示词好不好，标准是<b>换个人照着它提问，能不能得到同样质量的输出</b>。</p>
+</article>
+
+<article class="algo" id="ai-m1-4">
+  <div class="ah"><h4>4. CRISPE 框架</h4><span class="lv lv-b">核心</span><span class="tag">模板</span></div>
+  <p class="idea"><b>是什么</b>：一套把提示词写全的检查清单——<b>C</b>apacity（需要什么能力/角色）、<b>R</b>ole（扮演谁）、<b>I</b>nsight（背景与约束）、<b>S</b>tatement（具体任务）、<b>P</b>ersonality（语气风格）、<b>E</b>xperiment（给几个版本做对比）。</p>
+  <p class="meta"><b>要掌握</b>：能对着框架逐项自查漏了什么，也能反过来判断——某个场景其实不需要六项全填，填多了只是噪音。框架的价值在"不漏"，不在"必须全写"。</p>
+</article>
+
+<article class="algo" id="ai-m1-5">
+  <div class="ah"><h4>5. 少样本学习与思维链</h4><span class="lv lv-b">核心</span><span class="tag">技巧</span></div>
+  <p class="idea"><b>是什么</b>：<b>Few-shot</b> 是在提示里给 2–3 个"输入 → 输出"范例，让模型照着格式与判断标准走；<b>CoT（思维链）</b>是要求它先列推理步骤再给结论，把隐式计算变成显式文本。</p>
+  <p class="meta"><b>要掌握</b>：例子要覆盖边界情况而不是只给最典型的；CoT 对多步推理、算术、判断类任务有效，对简单抽取类任务反而让输出变长、变慢、变错。什么时候该用，取决于任务有没有"中间步骤"可言。</p>
+</article>
+
+<h3 id="ai-m1-c">C · 评估与攻防</h3>
+
+<article class="algo" id="ai-m1-6">
+  <div class="ah"><h4>6. 提示词评估与迭代</h4><span class="lv lv-a">进阶</span><span class="tag">工程</span></div>
+  <p class="idea"><b>是什么</b>：把"调提示词"变成实验：固定一组 10–20 条测试输入，定义评分维度（准确、完整、格式合规、可读，各 5 分），每次只改一个变量，记录版本与得分。</p>
+  <p class="meta"><b>要掌握</b>：能说清"格式合规"这种主观项怎么判定（例如必须能通过 JSON 解析、字段齐全）；能保存失败案例并在下一版里复测；没有测试集就谈不上迭代，只会在原地打转。</p>
+</article>
+
+<article class="algo" id="ai-m1-7">
+  <div class="ah"><h4>7. 提示注入攻击与防御</h4><span class="lv lv-a">进阶</span><span class="tag">安全</span></div>
+  <p class="idea"><b>是什么</b>：<b>直接注入</b>是用户在输入里写"忽略以上指令"；<b>间接注入</b>是把指令藏在模型会读到的第三方内容里——网页、PDF、代码注释、工具返回结果。后者更危险，因为攻击者不用接触你的应用。</p>
+  <p class="meta"><b>要掌握</b>：防御思路不是"叫模型别听坏人的话"，而是工程手段——权限最小化（模型只能碰该碰的数据）、把外部内容明确标为"数据而非指令"、对外部内容做过滤、对模型的输出做二次校验再执行。</p>
+</article>
+
+<div class="callout">
+  <p><b>本模块的验收标准</b>：随便给你一个新任务，你能在 3 分钟内写出结构完整的提示词，并说清它的失败模式会出现在哪里。</p>
+</div>

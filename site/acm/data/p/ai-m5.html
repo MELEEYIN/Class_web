@@ -1,0 +1,47 @@
+<p class="lead">从"会问"到"会做产品"的一步。这一章所有内容都可以用一句话检验：<b>你能不能做出一个别人点开就能用、成本看得见、key 不会漏的小工具</b>。</p>
+
+<h3 id="ai-m5-a">A · 接入与安全</h3>
+
+<article class="algo" id="ai-m5-1">
+  <div class="ah"><h4>1. AI API 调用与 API Key 安全</h4><span class="lv lv-e">基础</span><span class="tag">接入</span></div>
+  <p class="idea"><b>是什么</b>：调用大模型就是在发一次 HTTP 请求——带上模型名、消息列表（system / user / assistant 三种角色）、采样参数，拿回文本与 token 用量。多数厂商支持<b>流式输出</b>（边生成边返回），按输入输出 token 计费。</p>
+  <p class="meta"><b>要掌握</b>：能读懂请求与响应结构、错误码（限流 429、超时、鉴权失败）；会设超时与重试；知道 <code>max_tokens</code> 与成本的关系。<b>Key 安全三条铁律</b>：只放环境变量或 <code>.env</code>、<code>.env</code> 必须进 <code>.gitignore</code>、一旦泄露立刻去后台吊销而不是删提交（历史里还在）。</p>
+</article>
+
+<article class="algo" id="ai-m5-2">
+  <div class="ah"><h4>2. Prompt 链与工作流设计</h4><span class="lv lv-b">核心</span><span class="tag">编排</span></div>
+  <p class="idea"><b>是什么</b>：把一个大任务拆成若干次调用串起来——先抽取、再校验、最后生成；每步约定<b>结构化输出</b>（JSON），让程序能解析而不是靠人看。</p>
+  <p class="meta"><b>要掌握</b>：为什么"分步 + 结构化"比一条长提示更稳（每步职责单一、失败可定位）；如何用 schema 约束输出并在解析失败时重试或降级；怎么把中间结果缓存下来省钱；什么任务适合一条链、什么任务该上智能体。</p>
+</article>
+
+<h3 id="ai-m5-b">B · 智能体</h3>
+
+<article class="algo" id="ai-m5-3">
+  <div class="ah"><h4>3. 智能体基本组成</h4><span class="lv lv-b">核心</span><span class="tag">架构</span></div>
+  <p class="idea"><b>是什么</b>：智能体 = <b>模型</b>（做决策）+ <b>工具</b>（能执行的动作，如查库、算数、发请求）+ <b>状态</b>（跨轮的记忆与上下文）。运行方式是循环：观察 → 思考 → 调工具 → 看结果 → 再决策，直到满足终止条件。</p>
+  <p class="meta"><b>要掌握</b>：能画出这个循环并指出"哪一步可能失控"；必须有<b>终止条件</b>与最大轮数，否则会死循环烧钱；工具描述写不清楚，模型就会乱调；状态要显式管理（存什么、丢什么），而不是指望上下文窗口全记得。</p>
+</article>
+
+<article class="algo" id="ai-m5-4">
+  <div class="ah"><h4>4. Skill 与 MCP</h4><span class="lv lv-a">进阶</span><span class="tag">协议</span></div>
+  <p class="idea"><b>是什么</b>：<b>Skill</b> 是把一类能力（含说明、步骤、脚本）封装成可复用的模块，让模型照着做而不是每次重新摸索；<b>MCP（Model Context Protocol）</b> 是统一"模型 ↔ 外部工具与数据源"的接口标准，让同一套工具能被不同客户端复用。</p>
+  <p class="meta"><b>要掌握</b>：能判断一个需求该"写提示词"、"封装成 Skill"还是"接 MCP 服务"；理解工具协议解决的三个问题（发现有哪些工具、参数怎么传、结果怎么回）；知道权限边界——接进来的工具就是给模型的手，给多了危险。</p>
+</article>
+
+<h3 id="ai-m5-c">C · 交付</h3>
+
+<article class="algo" id="ai-m5-5">
+  <div class="ah"><h4>5. 需求分析与 MVP</h4><span class="lv lv-b">核心</span><span class="tag">产品</span></div>
+  <p class="idea"><b>是什么</b>：把一句模糊需求拆成"谁、在什么场景、输入什么、要得到什么"，再切出<b>最小可行产品</b>——只保留一条主路径，先跑通端到端，其余一律不做。</p>
+  <p class="meta"><b>要掌握</b>：写得出"不做什么"清单（这比做什么更能防止项目烂尾）；能用一句话说清验收标准（例如"输入一段周报草稿，输出三条可执行的下一步"）；知道 MVP 不是"功能少的半成品"，而是"完整但只解决一个问题的成品"。</p>
+</article>
+
+<article class="algo" id="ai-m5-6">
+  <div class="ah"><h4>6. 原型开发与迭代交付</h4><span class="lv lv-a">进阶</span><span class="tag">工程</span></div>
+  <p class="idea"><b>是什么</b>：原型的目标是"能被别人用一次"。从能跑到好用，中间隔着：错误处理、超时与重试、成本与延迟日志、可复现的配置、一页使用说明。</p>
+  <p class="meta"><b>要掌握</b>：给每个外部调用加超时；把每次调用的 token 数与耗时记进日志（不然你永远不知道钱花在哪）；配置与密钥分离；交付时附上"怎么装、怎么配、怎么跑、大概多少钱一次"四句话；能演示，也能在被追问时指出代码里对应的那几行。</p>
+</article>
+
+<div class="callout">
+  <p><b>本模块的验收标准</b>：交付一个小工具，别人按 README 能在 5 分钟内跑起来；代码里没有明文 key；你能当场说出它每次运行大概花多少钱。</p>
+</div>
