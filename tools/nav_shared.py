@@ -50,6 +50,17 @@ CET6_SESSIONS = [
     ("2023-03", "2023 年 3 月（延期）", "23.3"),
 ]
 
+# 计算与人工智能基础（/en/ai.html）：按课程大纲 M1–M7 的七个模块
+AI_CH = [
+    ("m1", "M1 · 大模型基础与提示工程"),
+    ("m2", "M2 · 计算思维与计算基础"),
+    ("m3", "M3 · Python 编程与数据处理"),
+    ("m4", "M4 · 机器学习与神经网络"),
+    ("m5", "M5 · 大模型应用与 AI 开发"),
+    ("m6", "M6 · 人工智能安全与伦理"),
+    ("m7", "M7 · 未来工程师挑战"),
+]
+
 EN_UNITS = [
     (1, "College Life", "u1"),
     (2, "Understanding Relationships", "u2"),
@@ -320,6 +331,7 @@ def build_nav(unit_prefix="", active="math", cur="", elec_prefix="./electronics/
     draw_fold = "" if active == "draw" else " fold"
     de_fold = "" if active == "de" else " fold"
     ae_fold = "" if active == "ae" else " fold"
+    ai_fold = "" if active == "ai" else " fold"
 
     math_box = (
         '<div class="nv-mod' + math_fold + '" data-mod="math">'
@@ -350,6 +362,19 @@ def build_nav(unit_prefix="", active="math", cur="", elec_prefix="./electronics/
         '<div class="nv-list">'
         '<div class="nv-grp">课件 · 第一～九章</div>' + draw_a +
         '<div class="nv-grp">字幕专题 · 第十～十五章</div>' + draw_b +
+        '</div></div>')
+
+    ai_box = (
+        '<div class="nv-mod' + ai_fold + '" data-mod="ai">'
+        '<button class="nv-h" type="button" data-fold="ai"><span class="chev">' + CHEV + '</span>'
+        '<b>计算与人工智能基础</b><em>7</em></button>'
+        '<div class="nv-list">'
+        '<div class="nv-grp">七模块 · 60 学时</div>' +
+        "".join(_item("./ai.html#%s" % k, "M%d" % (i + 1), t.split("· ")[1], unit=k)
+                for i, (k, t) in enumerate(AI_CH)) +
+        '<div class="nv-grp">速查</div>' +
+        _item("./ai.html#map", "MAP", "课程地图") +
+        _item("./ai.html#all", "ALL", "知识点总表") +
         '</div></div>')
 
     cet4_box = (
@@ -421,23 +446,25 @@ def build_nav(unit_prefix="", active="math", cur="", elec_prefix="./electronics/
     elec_box = stm32_elec_box(open_by_default=(active == "elec"), href=elec_prefix)
 
     if active == "cet4":
-        order = cet4_box + cet6_box + de_box + ae_box + en_box + draw_box + math_box + stm_box
+        order = cet4_box + cet6_box + de_box + ae_box + en_box + draw_box + math_box + stm_box + ai_box
     elif active == "cet6":
-        order = cet6_box + cet4_box + de_box + ae_box + en_box + draw_box + math_box + stm_box
+        order = cet6_box + cet4_box + de_box + ae_box + en_box + draw_box + math_box + stm_box + ai_box
     elif active == "en":
-        order = en_box + cet4_box + cet6_box + de_box + ae_box + draw_box + math_box + stm_box
+        order = en_box + cet4_box + cet6_box + de_box + ae_box + draw_box + math_box + stm_box + ai_box
     elif active == "draw":
-        order = draw_box + math_box + en_box + cet4_box + cet6_box + de_box + ae_box + stm_box
+        order = draw_box + math_box + en_box + cet4_box + cet6_box + de_box + ae_box + stm_box + ai_box
     elif active == "ae":
-        order = ae_box + math_box + en_box + cet4_box + cet6_box + de_box + draw_box + stm_box
+        order = ae_box + math_box + en_box + cet4_box + cet6_box + de_box + draw_box + stm_box + ai_box
+    elif active == "ai":
+        order = ai_box + math_box + en_box + cet4_box + cet6_box + de_box + ae_box + draw_box + stm_box
     elif active == "de":
-        order = de_box + ae_box + math_box + en_box + cet4_box + cet6_box + draw_box + stm_box
+        order = de_box + ae_box + math_box + en_box + cet4_box + cet6_box + draw_box + stm_box + ai_box
     elif active == "stm32":
-        order = stm_box + hal_box + de_box + ae_box + math_box + en_box + cet4_box + cet6_box + draw_box
+        order = stm_box + hal_box + de_box + ae_box + math_box + en_box + cet4_box + cet6_box + draw_box + ai_box
     elif active == "stm32hal":
-        order = hal_box + stm_box + de_box + ae_box + math_box + en_box + cet4_box + cet6_box + draw_box
+        order = hal_box + stm_box + de_box + ae_box + math_box + en_box + cet4_box + cet6_box + draw_box + ai_box
     elif active == "elec":
-        order = elec_box + stm_box + hal_box + de_box + ae_box + math_box + en_box + cet4_box + cet6_box + draw_box
+        order = elec_box + stm_box + hal_box + de_box + ae_box + math_box + en_box + cet4_box + cet6_box + draw_box + ai_box
     else:
-        order = math_box + en_box + cet4_box + cet6_box + de_box + ae_box + draw_box + stm_box
+        order = math_box + en_box + cet4_box + cet6_box + de_box + ae_box + draw_box + stm_box + ai_box
     return '<nav class="side-nav" id="nav" aria-label="站点目录">' + order + '</nav>'

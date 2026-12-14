@@ -1,0 +1,83 @@
+/* ==========================================================================
+   ai.css — /en/ai.html（计算与人工智能基础）的增量样式
+   --------------------------------------------------------------------------
+   只补两处 ex.css / content.css 没有的东西：
+     1) 知识点小标题 .sect-h（带右侧「基础 / 核心 / 进阶」层级标记）
+     2) 模块之间的分隔
+   其余（卡片、表格、callout、章头 .uhead）全部沿用 ex.css / content.css。
+   ========================================================================== */
+
+/* 模块之间留出呼吸，并用一条细线断开，滚动时不至于糊成一片 */
+.doc-study .unit + .unit {
+  margin-top: 44px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+/* 知识点小标题：标题 —— 细线 —— 层级标记 */
+.doc-study .sect-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 10px;
+  font-size: 14.8px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  scroll-margin-top: calc(var(--top-h) + 26px);
+}
+.doc-study .sect-h::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  min-width: 20px;
+  background: var(--line);
+}
+.doc-study .sect-h .pgx {
+  order: 2;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11.4px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+/* 知识点正文：第一句给「是什么」，第二句给「要掌握」，行距稍微放松一点 */
+.doc-study .unit > p {
+  font-size: 14.6px;
+  line-height: 1.85;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+  max-width: 46em;
+}
+.doc-study .unit > p b {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+/* 底线：窄屏下把层级标记收进标题右边，不换行 */
+@media (max-width: 620px) {
+  .doc-study .sect-h {
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .doc-study .sect-h::after { display: none; }
+  .doc-study .sect-h .pgx { margin-left: auto; }
+  .doc-study .unit + .unit { margin-top: 34px; padding-top: 20px; }
+}
+
+/* 知识点总表：编号与层级列不折行（窄屏下「基础」会被挤成两行） */
+.doc-study table th:last-child,
+.doc-study table td:last-child { white-space: nowrap; }
+.doc-study table th:first-child,
+.doc-study table td:first-child {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 12.2px;
+  color: var(--ink-4);
+}
