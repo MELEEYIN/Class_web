@@ -81,3 +81,55 @@
   font-size: 12.2px;
   color: var(--ink-4);
 }
+
+/* ---------- 详解版补充：正文节奏 / 表格 / 代码 / 「要掌握」底线 ---------- */
+
+.doc-study .unit > p { max-width: 52em; }
+
+.doc-study ul.tight {
+  margin: 8px 0 14px;
+  padding-left: 20px;
+  font-size: 14.3px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+.doc-study ul.tight li { margin: 5px 0; }
+.doc-study ul.tight li::marker { color: var(--ink-4); }
+
+.doc-study table {
+  margin: 12px 0 8px;
+  font-size: 12.9px;
+  line-height: 1.6;
+}
+.doc-study table th,
+.doc-study table td { padding: 6px 9px; }
+.doc-study table td:first-child { color: var(--ink); }
+.doc-study .tcap {
+  margin: 0 0 14px;
+  font-size: 11.8px;
+  color: var(--ink-4);
+}
+
+.doc-study .codebox pre {
+  font-size: 12.5px;
+  line-height: 1.65;
+  padding: 13px 15px;
+  max-height: 380px;
+  overflow: auto;
+}
+
+.doc-study .own {
+  margin: 12px 0 4px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--accent);
+  background: rgb(var(--accent-rgb) / .05);
+  font-size: 13.8px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.doc-study .own b { color: var(--accent); margin-right: 2px; }
+
+@media (max-width: 620px) {
+  .doc-study table { font-size: 12.2px; }
+  .doc-study .codebox pre { font-size: 11.8px; }
+}
