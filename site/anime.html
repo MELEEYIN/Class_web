@@ -4761,6 +4761,56 @@
                 return cnNum[raw] || raw;
             }
 
+            /* 日文假名：用来判断一条查询词是不是「日文原名」。
+               只有假名查询才敢用「季号兜底匹配」——MAL 返回的是罗马音标题，
+               中文查询返回的结果可能驴唇不对马嘴，不能乱套。 */
+            const KANA_RE = /[\u3040-\u30ff]/;
+
+            /**
+             * 标题搜索词：先原样（日文原名 / 英文名 / 中文名），
+             * 再逐步放宽：去掉括号内容、去掉末尾 1–2 个词、去掉「 - 副标题」。
+             * 例：「Re:ゼロから始める異世界生活 4th season 喪失編」
+             *     → 「Re:ゼロから始める異世界生活 4th season」→ …
+             * 为什么需要：AniList 与 MAL 的搜索对「带篇章名的完整标题」经常零结果，
+             * 去掉副标题才搜得到主条目（Re:Zero 第四季就是典型）。
+             */
+            function titleSearchQueries(anime) {
+                const exact = scoreTitleCandidates(anime);
+                const out = [], seen = new Set();
+                const clean = (x) => String(x || '')
+                    .replace(/[（(【\[][^）)】\]]*[）)】\]]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                const push = (x) => {
+                    const t = clean(x);
+                    const k = t.toLowerCase();
+                    if (t.length >= 2 && !seen.has(k)) { seen.add(k); out.push(t); }
+                };
+                exact.forEach(push);
+                exact.forEach(s => {
+                    const raw = clean(s);
+                    const toks = raw.split(' ');
+                    for (let drop = 1; drop <= Math.min(2, toks.length - 1); drop++) {
+                        const kept = toks.slice(0, toks.length - drop).join(' ');
+                        if (kept.length >= 4) push(kept);
+                    }
+                    const dash = raw.split(/\s[-–—]\s/)[0];
+                    if (dash && dash.length >= 4 && dash !== raw) push(dash);
+                });
+                return out.slice(0, 6);
+            }
+
+            /** MAL 搜索结果是罗马音标题，按正文匹配不上时：用「季号一致 + 查询词含假名 + 结果顺序」兜底 */
+            function looseMalHit(list, anime, query) {
+                if (!KANA_RE.test(query || '')) return null;
+                const want = [anime.title_japanese, anime.title_english, anime.title]
+                    .map(seasonSignature).find(Boolean) || '';
+                for (const it of (list || []).slice(0, 6)) {
+                    if (seasonSignature(it.title) === want) return it;
+                }
+                return null;
+            }
+
             /**
              * 从候选里挑标题最像的一条；要求主干相同，或互相包含且足够长。
              * titleOf 可以返回字符串，也可以返回多个标题（Bangumi 的中文名和原名都要比，
@@ -5118,7 +5168,8 @@
                     }
                 }
                 const cands = scoreTitleCandidates(anime);
-                for (const q of cands.slice(0, 2)) {
+                const queries = titleSearchQueries(anime);
+                for (const q of queries.slice(0, 4)) {
                     try {
                         const j = await anilistGraphQL(ANILIST_QUERY_SEARCH, { search: q });
                         responded = true;
@@ -5157,12 +5208,17 @@
                     }
                 }
                 const cands = scoreTitleCandidates(anime);
+                /* MAL 搜索只认日文/英文（返回的是罗马音标题）；纯中文查询对它没意义，跳过省一次请求 */
+                const queries = titleSearchQueries(anime)
+                    .filter(q => KANA_RE.test(q) || /[A-Za-z]/.test(q)).slice(0, 4);
                 let respondedSearch = false;
-                for (const q of cands.slice(0, 2)) {
+                for (const q of queries) {
                     try {
                         const r = await extGetJson(`/api/mal?q=${encodeURIComponent(q)}`);
                         respondedSearch = true;
-                        const hit = pickBestTitleMatch((r && r.list) || [], cands, it => [it.title, it.title_english, it.title_japanese]);
+                        const list = (r && r.list) || [];
+                        let hit = pickBestTitleMatch(list, cands, it => [it.title, it.title_english, it.title_japanese]);
+                        if (!hit) hit = looseMalHit(list, anime, q);
                         if (hit) {
                             /* 搜索结果里没带分数（MAL 搜索页兜底就是这样）→ 按 id 再取一次分数 */
                             if (hit.score == null && hit.id) {
