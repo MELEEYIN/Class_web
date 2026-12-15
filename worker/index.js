@@ -564,7 +564,7 @@ function parseMalPageScore(htmlText) {
   return m ? Number(m[1]) : null;
 }
 
-async function malPageScore(id) {
+async function malPageScore(id, dbg) {
   try {
     var resp = await wfetch('https://myanimelist.net/anime/' + id, {
       headers: {
@@ -574,11 +574,13 @@ async function malPageScore(id) {
       },
       redirect: 'follow'
     }, 9000);
+    if (dbg) { dbg.status = resp.status; dbg.url = str(resp.url, 160); }
     if (!resp.ok) return null;
     var text = await resp.text();
+    if (dbg) { dbg.len = text.length; dbg.head = str(text.slice(0, 160), 200); dbg.hasRating = text.indexOf('ratingValue') >= 0; }
     if (!text || text.length > 3 * 1024 * 1024) return null;
     return parseMalPageScore(text);
-  } catch (e) { return null; }
+  } catch (e) { if (dbg) dbg.err = String((e && e.message) || e); return null; }
 }
 
 async function handleMal(url, env) {
@@ -621,14 +623,15 @@ async function handleMal(url, env) {
       }
     }
     /* 兜底：抓 MAL 作品页 */
-    var pageScore = await malPageScore(id);
+    var dbg = (url.searchParams.get('dbg') === '1') ? {} : null;
+    var pageScore = await malPageScore(id, dbg);
     if (pageScore != null) {
       var out2 = { ok: true, id: Number(id), title: '', score: pageScore, source: 'page' };
       await rateCachePut(env, cacheKey, out2, RATE_CACHE_TTL);
       return json(out2, 200, { 'x-cw-cache': 'miss' });
     }
     if (out) return json(out, 200);   // Jikan 说这个条目没有分数
-    return json({ ok: false, error: 'MAL 取不到分数（Jikan 不可用，页面也没解析到）' }, 502);
+    return json({ ok: false, error: 'MAL 取不到分数（Jikan 不可用，页面也没解析到）', dbg: dbg || undefined }, 502);
   }
 
   /* 按标题搜：只有 Jikan 能做，它不可用时直接让前端用 AniList 的 idMal 走 id 查询 */
