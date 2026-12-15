@@ -5000,9 +5000,30 @@
                 return [t.userPreferred, t.romaji, t.native, t.english].filter(Boolean);
             }
 
-            /** AniList 单条评分（0–10）：有 anilist_id 先按 id 查，没有就按标题候选搜 */
+            const ANILIST_QUERY_BY_ID = 'query ($id: Int) { Media(id: $id, type: ANIME) { id idMal averageScore title { romaji english native userPreferred } } }';
+            const ANILIST_QUERY_SEARCH = 'query ($search: String) { Page(page: 1, perPage: 8) { media(search: $search, type: ANIME) { id idMal averageScore title { romaji english native userPreferred } } } }';
+
+            /**
+             * AniList GraphQL 直连（浏览器端 CORS 是放开的）。
+             * 不走 Worker 中转：AniList 对 Cloudflare Worker 的出站请求回 403，实测走不通。
+             */
+            async function anilistGraphQL(query, variables) {
+                const resp = await fetch('https://graphql.anilist.co', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+                    body: JSON.stringify({ query: query, variables: variables || {} }),
+                    signal: bgmTimeout(EXT_SCORE_TIMEOUT),
+                });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                const j = await resp.json();
+                if (j && j.errors && j.errors.length) throw new Error(j.errors[0].message || 'GraphQL error');
+                return j;
+            }
+
+            /** AniList 单条评分（0–10）：有 anilist_id 先按 id 查，没有就按标题候选搜；顺手带回 idMal */
             async function fetchAnilistScore(anime) {
                 const out = { score: null, id: anime.anilist_id || null, idMal: null, definitive: false };
+                let responded = false;
                 const apply = (m) => {
                     if (!m) return false;
                     if (m.id) out.id = m.id;
@@ -5013,7 +5034,13 @@
                 };
                 if (anime.anilist_id) {
                     try {
-                        if (apply(await extGetJson(`/api/anilist?id=${anime.anilist_id}`)) && out.score != null) return out;
+                        const j = await anilistGraphQL(ANILIST_QUERY_BY_ID, { id: anime.anilist_id });
+                        responded = true;
+                        const m = j && j.data && j.data.Media;
+                        if (m) {
+                            apply({ id: m.id, idMal: m.idMal, score: m.averageScore != null ? m.averageScore / 10 : null });
+                            if (out.score != null) return out;
+                        }
                     } catch (e) {
                         console.warn('[评分] AniList 按 id 查询失败:', e.message);
                     }
@@ -5021,13 +5048,21 @@
                 const cands = scoreTitleCandidates(anime);
                 for (const q of cands.slice(0, 2)) {
                     try {
-                        const r = await extGetJson(`/api/anilist?q=${encodeURIComponent(q)}`);
-                        const hit = pickBestTitleMatch((r && r.list) || [], cands, it => extAnilistTitles(it.titles));
+                        const j = await anilistGraphQL(ANILIST_QUERY_SEARCH, { search: q });
+                        responded = true;
+                        const list = ((j && j.data && j.data.Page && j.data.Page.media) || []).map(m => ({
+                            id: m.id,
+                            idMal: m.idMal,
+                            score: m.averageScore != null ? m.averageScore / 10 : null,
+                            titles: m.title,
+                        }));
+                        const hit = pickBestTitleMatch(list, cands, it => extAnilistTitles(it.titles));
                         if (hit) { apply(hit); return out; }
                     } catch (e) {
                         console.warn('[评分] AniList 搜索失败:', e.message);
                     }
                 }
+                if (responded) out.definitive = true;   // 问过了，只是没匹配上
                 return out;
             }
 
@@ -5050,15 +5085,18 @@
                     }
                 }
                 const cands = scoreTitleCandidates(anime);
+                let respondedSearch = false;
                 for (const q of cands.slice(0, 2)) {
                     try {
                         const r = await extGetJson(`/api/mal?q=${encodeURIComponent(q)}`);
+                        respondedSearch = true;
                         const hit = pickBestTitleMatch((r && r.list) || [], cands, it => [it.title, it.title_english, it.title_japanese]);
                         if (hit) { apply(hit); return out; }
                     } catch (e) {
                         console.warn('[评分] MAL 搜索失败:', e.message);
                     }
                 }
+                if (respondedSearch) out.definitive = true;
                 return out;
             }
 
@@ -5083,6 +5121,7 @@
                     try {
                         const r = await extGetJson(`/api/filmarks?q=${encodeURIComponent(q)}`);
                         if (r && r.blocked) { filmarksDownUntil = Date.now() + 10 * 60 * 1000; out.blocked = true; return out; }
+                        out.definitive = true;   // 搜索页能打开：只是没匹配上，不等于被挡
                         const hit = pickBestTitleMatch((r && r.list) || [], cands, it => it.title);
                         if (!hit) continue;
                         out.id = hit.id;
@@ -5112,9 +5151,22 @@
                 ]);
                 const now = Date.now();
                 const res = { mal: 0, anilist: 0, filmarks: 0, count: 0, blocked: false };
-                if (mal && mal.definitive) {
-                    if (mal.id) anime.mal_real_id = mal.id;
-                    if (mal.score != null) { anime.mal_score = mal.score; res.mal = 1; res.count++; }
+
+                /* Jikan 挂了的时候 MAL 按标题搜不到 id；AniList 一般能带回 idMal，拿它再查一次 MAL */
+                let malFinal = mal;
+                if ((!malFinal || malFinal.score == null) && al && al.idMal) {
+                    try {
+                        const r = await extGetJson(`/api/mal?id=${al.idMal}`);
+                        if (r && r.ok) {
+                            malFinal = { id: r.id || al.idMal, score: typeof r.score === 'number' ? r.score : null, definitive: true };
+                        }
+                    } catch (e) {
+                        console.warn('[评分] MAL 按 AniList idMal 查询失败:', e.message);
+                    }
+                }
+                if (malFinal && malFinal.definitive) {
+                    if (malFinal.id) anime.mal_real_id = malFinal.id;
+                    if (malFinal.score != null) { anime.mal_score = malFinal.score; res.mal = 1; res.count++; }
                     anime.mal_last_updated = now;
                 }
                 if (al && al.definitive) {

@@ -516,16 +516,14 @@ function publicPayload(doc) {
 }
 
 /* ==========================================================================
-   外部评分中转：MAL（Jikan）/ AniList / Filmarks —— 给 /anime.html 用
+   外部评分中转：MAL（Jikan + MAL 页面兜底）/ Filmarks —— 给 /anime.html 用
    为什么放在服务端：
-     · Jikan 与 AniList 在浏览器里偶尔被 CORS / 网络挡住，Worker 出去取最省事；
+     · Jikan 在浏览器里偶尔被 CORS 挡住；MAL 页面抓取需要服务端出口；
      · Filmarks 没有公开 API，只能抓页面，浏览器直接抓会被 CORS 拦住；
      · 三个源都是「成功才缓存」，写进 KV，免得反复打上游被限流。
    接口（全是 GET，统一返回 { ok, ... }）：
      /api/mal?id=5114           { ok, id, title, score, scored_by }
      /api/mal?q=标题             { ok, list:[{ id, title, title_english, title_japanese, score }] }
-     /api/anilist?id=154587     { ok, id, idMal, score, titles:{...} }
-     /api/anilist?q=标题         { ok, list:[{ id, idMal, score, titles:{...} }] }
      /api/filmarks?q=标题        { ok, list:[{ id, title }] } ；被防爬挡住返回 { ok:false, blocked:true }
      /api/filmarks?id=数字       { ok, id, score }（Filmarks 5 分制）
    ========================================================================== */
@@ -533,7 +531,6 @@ var RATE_CACHE_PREFIX = 'cw:rate:';
 var RATE_CACHE_TTL = 12 * 3600;       // MAL / AniList 评分缓存 12 小时
 var RATE_CACHE_TTL_FM = 6 * 3600;     // Filmarks 页面缓存 6 小时
 var BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-var ANILIST_API = 'https://graphql.anilist.co';
 
 function rateCacheKey(kind, key) {
   var raw = kind + ':' + key;
@@ -555,7 +552,39 @@ async function rateCachePut(env, key, data, ttl) {
   try { await env.NOTIFY.put(key, JSON.stringify(data), { expirationTtl: ttl }); } catch (e) { /* 写不进去就算了 */ }
 }
 
-/* ---- MAL：走 Jikan v4（社区维护的 REST 化 MAL 接口） ---- */
+/* ---- MAL：Jikan v4 优先，Jikan 挂了就抓 myanimelist.net 作品页的分数 ---- */
+function wfetch(url, opts, ms) {
+  var o = Object.assign({}, opts || {});
+  try {
+    if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) o.signal = AbortSignal.timeout(ms || 8000);
+  } catch (e) { /* 没有 timeout 就算了 */ }
+  return fetch(url, o);
+}
+
+function parseMalPageScore(htmlText) {
+  var m = htmlText.match(/itemprop="ratingValue"[^>]*>\s*([0-9]+(?:\.[0-9]+)?)/);
+  if (m) return Number(m[1]);
+  m = htmlText.match(/"ratingValue"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)/);
+  return m ? Number(m[1]) : null;
+}
+
+async function malPageScore(id) {
+  try {
+    var resp = await wfetch('https://myanimelist.net/anime/' + id, {
+      headers: {
+        'user-agent': BROWSER_UA,
+        'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'accept-language': 'en-US,en;q=0.9'
+      },
+      redirect: 'follow'
+    }, 9000);
+    if (!resp.ok) return null;
+    var text = await resp.text();
+    if (!text || text.length > 3 * 1024 * 1024) return null;
+    return parseMalPageScore(text);
+  } catch (e) { return null; }
+}
+
 async function handleMal(url, env) {
   var id = (url.searchParams.get('id') || '').trim();
   var q = (url.searchParams.get('q') || '').trim().slice(0, 80);
@@ -566,120 +595,78 @@ async function handleMal(url, env) {
   var hit = await rateCacheGet(env, cacheKey);
   if (hit) return json(hit, 200, { 'x-cw-cache': 'hit' });
 
-  var upstream = id
-    ? 'https://api.jikan.moe/v4/anime/' + id
-    : 'https://api.jikan.moe/v4/anime?q=' + encodeURIComponent(q) + '&limit=6&sfw';
+  /* Jikan 最近挂过就先跳过它，别每条都等 8 秒超时（10 分钟后自动重试） */
+  var jikanDown = await rateCacheGet(env, 'cw:jikan_down');
+  var skipJikan = !!(jikanDown && (Date.now() - (jikanDown.at || 0)) < 10 * 60 * 1000);
 
-  var resp;
-  try {
-    resp = await fetch(upstream, {
-      headers: { accept: 'application/json', 'user-agent': 'ClassWeb/1.0 (+https://leeyin.xyz)' }
-    });
-  } catch (e) {
-    return json({ ok: false, error: '连不上 Jikan：' + ((e && e.message) || e) }, 502);
-  }
-  if (resp.status === 429) return json({ ok: false, error: 'Jikan 限流（429），稍后再试', retry: true }, 429);
-  if (!resp.ok) return json({ ok: false, error: 'Jikan 返回 HTTP ' + resp.status }, 502);
-
-  var data = null;
-  try { data = await resp.json(); } catch (e) { data = null; }
-  if (!data) return json({ ok: false, error: 'Jikan 返回的不是 JSON' }, 502);
-
-  var out;
   if (id) {
-    var d = data.data || {};
-    out = {
-      ok: true,
-      id: d.mal_id || Number(id),
-      title: str(d.title, 120),
-      score: typeof d.score === 'number' ? d.score : null,
-      scored_by: d.scored_by || null
-    };
-  } else {
-    out = {
-      ok: true,
-      list: (data.data || []).slice(0, 6).map(function (d) {
-        return {
-          id: d.mal_id,
-          title: str(d.title, 120),
-          title_english: str(d.title_english, 120),
-          title_japanese: str(d.title_japanese, 120),
-          score: typeof d.score === 'number' ? d.score : null
-        };
-      })
-    };
-  }
-  await rateCachePut(env, cacheKey, out, RATE_CACHE_TTL);
-  return json(out, 200, { 'x-cw-cache': 'miss' });
-}
-
-/* ---- AniList：GraphQL。averageScore 是 0–100，这里统一换算成 10 分制 ---- */
-function mapAnilistMedia(m) {
-  if (!m) return null;
-  var t = m.title || {};
-  return {
-    id: m.id || null,
-    idMal: m.idMal || null,
-    score: m.averageScore != null ? Math.round(m.averageScore) / 10 : null,
-    titles: {
-      romaji: str(t.romaji, 120),
-      english: str(t.english, 120),
-      native: str(t.native, 120),
-      userPreferred: str(t.userPreferred, 120)
+    var out = null;
+    if (!skipJikan) {
+      try {
+        var resp = await wfetch('https://api.jikan.moe/v4/anime/' + id, {
+          headers: { accept: 'application/json', 'user-agent': 'ClassWeb/1.0 (+https://leeyin.xyz)' }
+        }, 8000);
+        if (resp.ok) {
+          var data = await resp.json().catch(function () { return null; });
+          if (data && data.data) {
+            var d = data.data;
+            out = { ok: true, id: d.mal_id || Number(id), title: str(d.title, 120), score: typeof d.score === 'number' ? d.score : null, scored_by: d.scored_by || null };
+          }
+        } else if (resp.status === 429) {
+          return json({ ok: false, error: 'Jikan 限流（429）', retry: true }, 429);
+        } else {
+          skipJikan = true;
+        }
+      } catch (e) { skipJikan = true; }
+      if (skipJikan) await rateCachePut(env, 'cw:jikan_down', { at: Date.now() }, 900);
+      if (out && out.score != null) {
+        await rateCachePut(env, cacheKey, out, RATE_CACHE_TTL);
+        return json(out, 200, { 'x-cw-cache': 'miss' });
+      }
     }
-  };
-}
+    /* 兜底：抓 MAL 作品页 */
+    var pageScore = await malPageScore(id);
+    if (pageScore != null) {
+      var out2 = { ok: true, id: Number(id), title: '', score: pageScore, source: 'page' };
+      await rateCachePut(env, cacheKey, out2, RATE_CACHE_TTL);
+      return json(out2, 200, { 'x-cw-cache': 'miss' });
+    }
+    if (out) return json(out, 200);   // Jikan 说这个条目没有分数
+    return json({ ok: false, error: 'MAL 取不到分数（Jikan 不可用，页面也没解析到）' }, 502);
+  }
 
-async function handleAnilist(url, request, env) {
-  var id = (url.searchParams.get('id') || '').trim();
-  var q = (url.searchParams.get('q') || '').trim().slice(0, 80);
-  if (!id && !q) return json({ ok: false, error: '缺少 id 或 q' }, 400);
-  if (id && !/^[0-9]{1,9}$/.test(id)) return json({ ok: false, error: 'id 不合法' }, 400);
-
-  var cacheKey = rateCacheKey('al', id ? ('id:' + id) : ('q:' + q.toLowerCase()));
-  var hit = await rateCacheGet(env, cacheKey);
-  if (hit) return json(hit, 200, { 'x-cw-cache': 'hit' });
-
-  var query = id
-    ? 'query ($id: Int) { Media(id: $id, type: ANIME) { id idMal averageScore title { romaji english native userPreferred } } }'
-    : 'query ($search: String) { Page(page: 1, perPage: 6) { media(search: $search, type: ANIME) { id idMal averageScore title { romaji english native userPreferred } } } }';
-  var variables = id ? { id: Number(id) } : { search: q };
-
-  var resp;
+  /* 按标题搜：只有 Jikan 能做，它不可用时直接让前端用 AniList 的 idMal 走 id 查询 */
+  if (skipJikan) return json({ ok: false, error: 'Jikan 暂时不可用，改用 id 查询', retry: true }, 503);
+  var resp2;
   try {
-    resp = await fetch(ANILIST_API, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        accept: 'application/json',
-        'user-agent': 'ClassWeb/1.0 (+https://leeyin.xyz)'
-      },
-      body: JSON.stringify({ query: query, variables: variables })
-    });
+    resp2 = await wfetch('https://api.jikan.moe/v4/anime?q=' + encodeURIComponent(q) + '&limit=6&sfw', {
+      headers: { accept: 'application/json', 'user-agent': 'ClassWeb/1.0 (+https://leeyin.xyz)' }
+    }, 8000);
   } catch (e) {
-    return json({ ok: false, error: '连不上 AniList：' + ((e && e.message) || e) }, 502);
+    await rateCachePut(env, 'cw:jikan_down', { at: Date.now() }, 900);
+    return json({ ok: false, error: '连不上 Jikan', retry: true }, 502);
   }
-  if (resp.status === 429) return json({ ok: false, error: 'AniList 限流（429），稍后再试', retry: true }, 429);
-  if (!resp.ok) return json({ ok: false, error: 'AniList 返回 HTTP ' + resp.status }, 502);
-
-  var data = null;
-  try { data = await resp.json(); } catch (e) { data = null; }
-  if (!data) return json({ ok: false, error: 'AniList 返回不是 JSON' }, 502);
-  if (data.errors && data.errors.length) {
-    return json({ ok: false, error: 'AniList 查询出错：' + (data.errors[0].message || '未知') }, 502);
+  if (resp2.status === 429) return json({ ok: false, error: 'Jikan 限流（429）', retry: true }, 429);
+  if (!resp2.ok) {
+    await rateCachePut(env, 'cw:jikan_down', { at: Date.now() }, 900);
+    return json({ ok: false, error: 'Jikan 返回 HTTP ' + resp2.status, retry: true }, 502);
   }
-
-  var out;
-  if (id) {
-    var one = mapAnilistMedia(data.data && data.data.Media);
-    if (!one) return json({ ok: false, error: 'AniList 没找到这个条目' }, 404);
-    out = Object.assign({ ok: true }, one);
-  } else {
-    var media = (data.data && data.data.Page && data.data.Page.media) || [];
-    out = { ok: true, list: media.map(mapAnilistMedia).filter(Boolean) };
-  }
-  await rateCachePut(env, cacheKey, out, RATE_CACHE_TTL);
-  return json(out, 200, { 'x-cw-cache': 'miss' });
+  var data2 = await resp2.json().catch(function () { return null; });
+  if (!data2) return json({ ok: false, error: 'Jikan 返回的不是 JSON' }, 502);
+  var many = {
+    ok: true,
+    list: (data2.data || []).slice(0, 6).map(function (d) {
+      return {
+        id: d.mal_id,
+        title: str(d.title, 120),
+        title_english: str(d.title_english, 120),
+        title_japanese: str(d.title_japanese, 120),
+        score: typeof d.score === 'number' ? d.score : null
+      };
+    })
+  };
+  await rateCachePut(env, cacheKey, many, RATE_CACHE_TTL);
+  return json(many, 200, { 'x-cw-cache': 'miss' });
 }
 
 /* ---- Filmarks：没有公开 API，只能抓页面。对方有 AWS WAF 防爬，被挡时如实返回 blocked ---- */
@@ -741,7 +728,7 @@ async function handleFilmarks(url, env) {
   for (var i = 0; i < pages.length; i++) {
     var resp;
     try {
-      resp = await fetch(pages[i], {
+      resp = await wfetch(pages[i], {
         headers: {
           'user-agent': BROWSER_UA,
           'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -749,7 +736,7 @@ async function handleFilmarks(url, env) {
           'cache-control': 'no-cache'
         },
         redirect: 'follow'
-      });
+      }, 9000);
     } catch (e) {
       lastError = '连不上 Filmarks：' + ((e && e.message) || e);
       continue;
@@ -795,9 +782,6 @@ async function handleApi(request, env, ctx) {
   /* ---- 看番页外部评分：MAL / AniList / Filmarks（公开只读） ---- */
   if (path === '/api/mal' && (method === 'GET' || method === 'HEAD')) {
     return handleMal(url, env);
-  }
-  if (path === '/api/anilist' && (method === 'GET' || method === 'HEAD')) {
-    return handleAnilist(url, request, env);
   }
   if (path === '/api/filmarks' && (method === 'GET' || method === 'HEAD')) {
     return handleFilmarks(url, env);
