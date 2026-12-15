@@ -1960,6 +1960,46 @@
             from { opacity:0; transform: translateX(-50%) translateY(20px); }
             to { opacity:1; transform: translateX(-50%) translateY(0); }
         }
+        /* 批量更新进度条。注意不能用 .toast：它自带 2.2s 后 toastOut 淡出，
+           进度条套上去两秒多就看不见了（这就是「更新时不显示进度」的原因）。 */
+        .prog-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3000;
+            width: min(420px, 80vw);
+            background: rgba(20, 14, 36, 0.94);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 11px 16px 13px;
+            backdrop-filter: blur(12px);
+            font-size: 0.82rem;
+            color: var(--text-primary);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+        }
+        .prog-toast .pt-txt {
+            display: block;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .prog-toast .pt-bar {
+            height: 6px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+        .prog-toast .pt-bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: 99px;
+            background: var(--theme-primary-light);
+            transition: width 0.25s ease;
+        }
         @keyframes toastOut {
             from { opacity:1; }
             to { opacity:0; transform: translateX(-50%) translateY(-10px); }
@@ -5698,13 +5738,19 @@
                     btn.textContent = '⏳ 更新中...';
 
                     const progressToast = document.createElement('div');
-                    progressToast.className = 'toast';
-                    progressToast.style.pointerEvents = 'none';
-                    progressToast.textContent = `⏳ 更新评分：0/${stale.length}`;
+                    progressToast.className = 'prog-toast';
+                    progressToast.innerHTML =
+                        `<span class="pt-txt">⏳ 更新评分：0/${stale.length}</span>` +
+                        `<div class="pt-bar"><i style="width:0%"></i></div>`;
                     document.body.appendChild(progressToast);
+                    const ptTxt = progressToast.querySelector('.pt-txt');
+                    const ptBar = progressToast.querySelector('.pt-bar i');
 
                     const updateProgress = (current, total, title) => {
-                        progressToast.textContent = `⏳ 更新评分：${current}/${total}` + (title ? ` · ${title}` : '');
+                        ptTxt.textContent = `⏳ 更新评分：${current}/${total}` +
+                            (title ? ` · ${title}` : '') +
+                            `（${Math.round(current / Math.max(total, 1) * 100)}%）`;
+                        ptBar.style.width = (current / Math.max(total, 1) * 100).toFixed(1) + '%';
                     };
 
                     try {
