@@ -1425,6 +1425,23 @@
             border-radius: 10px;
             color: #64b5f6;
         }
+        /* 外部三源评分：MAL（蓝）/ AniList（青）/ Filmarks（琥珀）；没取到时沿用 .score-empty 半透明 */
+        .mal-score-badge,
+        .al-score-badge,
+        .fm-score-badge {
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .mal-score-badge { background: rgba(70, 130, 255, 0.15); border-color: rgba(70, 130, 255, 0.32); color: #8ab4ff; }
+        .al-score-badge  { background: rgba(2, 169, 255, 0.14);  border-color: rgba(2, 169, 255, 0.32);  color: #5ad0ff; }
+        .fm-score-badge  { background: rgba(255, 193, 7, 0.13);  border-color: rgba(255, 193, 7, 0.30);  color: #ffcf6b; }
+        .score-badges { flex-wrap: wrap; justify-content: flex-end; row-gap: 3px; }
+        @media (max-width: 1000px) {
+            .mal-score-badge, .al-score-badge, .fm-score-badge, .bangumi-score-badge { font-size: 0.64rem; padding: 1px 6px; }
+        }
 
         .batch-checkbox-on-card {
             position: absolute;
@@ -2194,7 +2211,7 @@
         <button class="view-mode-btn" data-mode="compact">紧凑</button>
 
         <button id="btnBatchMode" style="font-size:0.75rem;">☑️ 批量操作</button>
-        <button id="btnUpdateScores" style="font-size:0.75rem;">🔄 更新BG评分</button>
+        <button id="btnUpdateScores" style="font-size:0.75rem;">🔄 更新评分</button>
         <button id="btnChangeBg">🖼️ 背景</button>
         <button id="btnClearBg" style="font-size:0.75rem;">清除背景</button>
         <button id="btnOpenSettings">⚙️ 设置</button>
@@ -2247,6 +2264,9 @@
                     <option value="story">剧情</option>
                     <option value="character">人物</option>
                     <option value="bangumi_score">Bangumi评分</option>
+                    <option value="mal_score">MAL评分</option>
+                    <option value="anilist_score">AniList评分</option>
+                    <option value="filmarks_score">Filmarks评分</option>
                     <option value="grade">等级</option>
                 </select>
                 <button id="btnSortOrder" class="sort-btn" style="font-size:0.8rem;">⬇️ 降序</button>
@@ -2456,6 +2476,18 @@
                 if (item.note === undefined) item.note = '';
                 if (item.custom_tags === undefined) item.custom_tags = [];
                 if (item.bangumi_score === undefined) item.bangumi_score = null;
+                /* 外部三源评分（10 分制 / 10 分制 / 5 分制）
+                   老存档没有这些字段：补 null 与 0 时间戳，下次点「更新评分」或点卡片徽章就会去取 */
+                if (item.mal_score === undefined) item.mal_score = null;
+                if (item.anilist_score === undefined) item.anilist_score = null;
+                if (item.filmarks_score === undefined) item.filmarks_score = null;
+                if (item.mal_real_id === undefined) {
+                    item.mal_real_id = (item._source === 'jikan' || item._source === 'mal') ? item.mal_id : null;
+                }
+                if (item.filmarks_id === undefined) item.filmarks_id = null;
+                if (item.mal_last_updated === undefined) item.mal_last_updated = 0;
+                if (item.anilist_last_updated === undefined) item.anilist_last_updated = 0;
+                if (item.filmarks_last_updated === undefined) item.filmarks_last_updated = 0;
                 if (item.bgm_id === undefined) {
                     item.bgm_id = item._source === 'bangumi' ? item.mal_id : null;
                 }
@@ -2865,6 +2897,7 @@
                   Page(page: 1, perPage: 30) {
                     media(search: $search, type: ANIME) {
                       id
+                      idMal
                       title { userPreferred romaji english native }
                       coverImage { large }
                       episodes
@@ -2899,6 +2932,7 @@
                     return {
                         mal_id: item.id,             // 本地主键：AniList id
                         anilist_id: item.id,
+                        mal_real_id: item.idMal || null,
                         bgm_id: null,
                         title: title,
                         title_japanese: item.title.native || '',
@@ -2908,6 +2942,7 @@
                         genres: translated,
                         score: score,
                         bangumi_score: null,
+                        anilist_score: item.averageScore ? item.averageScore / 10 : null,
                         type: item.type || '',
                         _source: 'anilist',
                     };
@@ -2930,6 +2965,8 @@
                     genres: (item.genres || []).map(g => ({ name: g.name })),
                     score: item.score || null,
                     bangumi_score: null,
+                    mal_real_id: item.mal_id,
+                    mal_score: item.score || null,
                     type: item.type || '',
                     _source: 'jikan',
                 }));
@@ -3028,6 +3065,9 @@
                 const cover = bgmImage(anime.image_url) ||
                     'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="75" height="108" fill="%23333"><rect width="75" height="108"/></svg>';
                 const bangumiScore = anime.bangumi_score != null ? anime.bangumi_score.toFixed(1) : null;
+                const malScore = anime.mal_score != null ? anime.mal_score.toFixed(2) : null;
+                const anilistScore = anime.anilist_score != null ? anime.anilist_score.toFixed(1) : null;
+                const filmarksScore = anime.filmarks_score != null ? anime.filmarks_score.toFixed(2) : null;
                 const displayTitle = getDisplayTitle(anime);
                 const grade = anime.grade || '';
                 const gradeClass = grade ? 'has-grade ' + getGradeClass(grade) : '';
@@ -3060,8 +3100,11 @@
                         <div class="card-note${hasNote ? ' show' : ''}" onclick="window._openNoteEdit(${anime.mal_id}, event)">${hasNote ? escapeHTML(anime.note) : ''}</div>
                         <div class="card-series-row" onclick="window._openSeriesEdit(${anime.mal_id}, event)">
                             ${seriesTag ? `<span class="series-badge">📁 ${escapeHTML(seriesTag)}</span>` : '<span style="opacity:0.5;">+ 添加系列</span>'}
-                            <div class="score-badges" onclick="window._refreshScores(${anime.mal_id}, event)" title="点击刷新 Bangumi 评分">
-                                <span class="bangumi-score-badge${bangumiScore === null ? ' score-empty' : ''}">BG: ${bangumiScore ?? '–'}</span>
+                            <div class="score-badges" onclick="window._refreshScores(${anime.mal_id}, event)" title="点击刷新评分：Bangumi / MAL / AniList / Filmarks">
+                                <span class="bangumi-score-badge${bangumiScore === null ? ' score-empty' : ''}" title="Bangumi（10 分制）">BG ${bangumiScore ?? '–'}</span>
+                                <span class="mal-score-badge${malScore === null ? ' score-empty' : ''}" title="MyAnimeList（10 分制）">MAL ${malScore ?? '–'}</span>
+                                <span class="al-score-badge${anilistScore === null ? ' score-empty' : ''}" title="AniList（10 分制）">AL ${anilistScore ?? '–'}</span>
+                                <span class="fm-score-badge${filmarksScore === null ? ' score-empty' : ''}" title="Filmarks（5 分制）">FM ${filmarksScore ?? '–'}</span>
                             </div>
                         </div>
                     </div>
@@ -3560,6 +3603,14 @@
             /* ==============================================================
                排行榜渲染（带分页）
             ============================================================== */
+            /* 排行榜里可以按「某个评分源」排序的字段：key 是存档里的字段名，digits 是显示小数位 */
+            const RANK_SCORE_FIELDS = {
+                bangumi_score:  { key: 'bangumi_score',  digits: 1, color: '#64b5f6' },
+                mal_score:      { key: 'mal_score',      digits: 2, color: '#8ab4ff' },
+                anilist_score:  { key: 'anilist_score',  digits: 1, color: '#5ad0ff' },
+                filmarks_score: { key: 'filmarks_score', digits: 2, color: '#ffcf6b' },
+            };
+
             function renderRanking() {
                 const filter = document.getElementById('rankFilter')?.value || 'all';
                 const field = document.getElementById('rankSortField')?.value || 'overall';
@@ -3578,9 +3629,10 @@
                     if (field === 'grade') {
                         va = gradeOrder[a.grade || ''] || 0;
                         vb = gradeOrder[b.grade || ''] || 0;
-                    } else if (field === 'bangumi_score') {
-                        va = a.bangumi_score ?? 0;
-                        vb = b.bangumi_score ?? 0;
+                    } else if (RANK_SCORE_FIELDS[field]) {
+                        const key = RANK_SCORE_FIELDS[field].key;
+                        va = a[key] ?? 0;
+                        vb = b[key] ?? 0;
                     } else {
                         va = a.scores?.[field] ?? 0;
                         vb = b.scores?.[field] ?? 0;
@@ -3612,6 +3664,9 @@
                     story: '剧情',
                     character: '人物',
                     bangumi_score: 'Bangumi评分',
+                    mal_score: 'MAL评分',
+                    anilist_score: 'AniList评分',
+                    filmarks_score: 'Filmarks评分',
                     grade: '等级'
                 };
 
@@ -3639,10 +3694,11 @@
                 /* 一行 = 一个名次。idx 是全局名次（1 起） */
                 const rowOf = (a, idx) => {
                     let val;
+                    const sf = RANK_SCORE_FIELDS[field];
                     if (field === 'grade') {
                         val = a.grade || '−';
-                    } else if (field === 'bangumi_score') {
-                        val = (a.bangumi_score ?? 0).toFixed(1);
+                    } else if (sf) {
+                        val = (a[sf.key] ?? 0).toFixed(sf.digits);
                     } else {
                         val = (a.scores?.[field] ?? 0).toFixed(1);
                     }
@@ -3650,11 +3706,11 @@
                     const displayTitle = getDisplayTitle(a);
                     const gradeClass = a.grade ? 'has-grade ' + getGradeClass(a.grade) : '';
                     const isGrade = field === 'grade';
-                    const isBangumi = field === 'bangumi_score';
+                    const scoreColor = sf ? sf.color : '';
                     return `<tr><td class="rank-num">${idx}</td>` +
                         `<td class="rank-cover-cell"><img src="${cover}" class="rank-cover" alt="" loading="lazy" decoding="async" onerror="window._rankCoverFallback(this)"></td>` +
                         `<td><span class="rank-title" title="${escapeHTML(displayTitle)}">${escapeHTML(displayTitle)}</span></td>` +
-                        `<td class="rank-score" style="font-weight:700;${isGrade ? ` font-size:1.1rem;` : ''}${isBangumi ? ` color:#64b5f6;` : ''}">${isGrade ? `<span class="${gradeClass}">${val}</span>` : val}</td></tr>`;
+                        `<td class="rank-score" style="font-weight:700;${isGrade ? ` font-size:1.1rem;` : ''}${scoreColor ? ` color:${scoreColor};` : ''}">${isGrade ? `<span class="${gradeClass}">${val}</span>` : val}</td></tr>`;
                 };
                 const tableOf = (rows, firstIdx) =>
                     `<table class="ranking-table size-${rankSize}">${thead}<tbody>` +
@@ -4153,13 +4209,15 @@
                 if (event) event.stopPropagation();
                 const anime = animeList.find(a => a.mal_id === malId);
                 if (!anime) return;
-                showToast(`⏳ 正在刷新《${getDisplayTitle(anime)}》的 Bangumi 评分…`);
+                showToast(`⏳ 正在刷新《${getDisplayTitle(anime)}》的四个评分源…`);
                 try {
-                    await refreshBangumiScore(anime);
+                    const { ext } = await refreshAllScores(anime);
                     saveAnimeList(animeList);
                     fullRenderAll();
-                    const bg = anime.bangumi_score != null ? anime.bangumi_score.toFixed(1) : '没取到';
-                    showToast(`✅ 《${getDisplayTitle(anime)}》 Bangumi 评分：${bg}`);
+                    const fmt = (v, d) => (v != null ? v.toFixed(d) : '–');
+                    showToast(`✅ 《${getDisplayTitle(anime)}》 BG ${fmt(anime.bangumi_score, 1)} · MAL ${fmt(anime.mal_score, 2)}` +
+                        ` · AL ${fmt(anime.anilist_score, 1)} · FM ${fmt(anime.filmarks_score, 2)}` +
+                        (ext.blocked ? '（Filmarks 被防爬挡住）' : ''));
                 } catch (e) {
                     showToast('❌ 评分刷新失败: ' + e.message);
                 }
@@ -4404,6 +4462,15 @@
                     custom_tags: [],
                     // Bangumi 分已在搜索里拿到就算已更新，没拿到留 0 → 添加后后台补
                     bgm_last_updated: item.bangumi_score != null ? Date.now() : 0,
+                    // 外部三源评分：搜索里已经带的直接落库，没带的留 0 时间戳 → 后台补齐
+                    mal_real_id: item.mal_real_id || ((item._source === 'jikan' || item._source === 'mal') ? item.mal_id : null),
+                    filmarks_id: item.filmarks_id || null,
+                    mal_score: item.mal_score ?? null,
+                    anilist_score: item.anilist_score ?? null,
+                    filmarks_score: item.filmarks_score ?? null,
+                    mal_last_updated: item.mal_score != null ? Date.now() : 0,
+                    anilist_last_updated: item.anilist_score != null ? Date.now() : 0,
+                    filmarks_last_updated: 0,
                     scores_migrated_v2: true,
                     added_date: new Date().toISOString(),
                     _source: item._source || 'unknown',
@@ -4415,8 +4482,9 @@
                     btn.style.opacity = '0.6'; }
                 fullRenderAll();
                 showToast(`已添加：${getDisplayTitle(newAnime)}`);
-                // Bangumi 评分或标签没拿到的，在后台补上（不挡界面）
-                if (newAnime.bangumi_score == null || !(newAnime.genres && newAnime.genres.length)) {
+                // 评分（四源）或标签没拿到的，在后台补上（不挡界面）
+                if (newAnime.bangumi_score == null || !(newAnime.genres && newAnime.genres.length) ||
+                    newAnime.mal_score == null || newAnime.anilist_score == null || newAnime.filmarks_score == null) {
                     fillMissingScores(newAnime);
                 }
                 setTimeout(() => {
@@ -4908,11 +4976,178 @@
                 return out;
             }
 
+            /* ==============================================================
+               外部评分：MAL（Jikan）/ AniList / Filmarks
+               —— 点卡片上的评分徽章、或「更新评分」按钮时，和 Bangumi 一起刷新。
+               数据字段（都存进本地存档，导出/导入自动带上）：
+                 mal_score / mal_real_id / mal_last_updated           （10 分制）
+                 anilist_score / anilist_id / anilist_last_updated    （10 分制）
+                 filmarks_score / filmarks_id / filmarks_last_updated （5 分制）
+               三源都走本站 Worker 中转（/api/mal、/api/anilist、/api/filmarks），
+               省得浏览器被 CORS 或网络挡住；取不到时留 null，不写时间戳、下次重试。
+               ============================================================== */
+            const EXT_SCORE_TIMEOUT = 9000;
+            let filmarksDownUntil = 0;   // Filmarks 被防爬挡住后，10 分钟内不再试
+
+            async function extGetJson(url, timeoutMs) {
+                const resp = await fetch(url, { signal: bgmTimeout(timeoutMs || EXT_SCORE_TIMEOUT) });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                return resp.json();
+            }
+
+            function extAnilistTitles(t) {
+                if (!t) return [];
+                return [t.userPreferred, t.romaji, t.native, t.english].filter(Boolean);
+            }
+
+            /** AniList 单条评分（0–10）：有 anilist_id 先按 id 查，没有就按标题候选搜 */
+            async function fetchAnilistScore(anime) {
+                const out = { score: null, id: anime.anilist_id || null, idMal: null, definitive: false };
+                const apply = (m) => {
+                    if (!m) return false;
+                    if (m.id) out.id = m.id;
+                    if (m.idMal) out.idMal = m.idMal;
+                    out.definitive = true;
+                    if (typeof m.score === 'number') out.score = m.score;
+                    return true;
+                };
+                if (anime.anilist_id) {
+                    try {
+                        if (apply(await extGetJson(`/api/anilist?id=${anime.anilist_id}`)) && out.score != null) return out;
+                    } catch (e) {
+                        console.warn('[评分] AniList 按 id 查询失败:', e.message);
+                    }
+                }
+                const cands = scoreTitleCandidates(anime);
+                for (const q of cands.slice(0, 2)) {
+                    try {
+                        const r = await extGetJson(`/api/anilist?q=${encodeURIComponent(q)}`);
+                        const hit = pickBestTitleMatch((r && r.list) || [], cands, it => extAnilistTitles(it.titles));
+                        if (hit) { apply(hit); return out; }
+                    } catch (e) {
+                        console.warn('[评分] AniList 搜索失败:', e.message);
+                    }
+                }
+                return out;
+            }
+
+            /** MAL 单条评分（10 分制，两位小数）：已知 id 直接查，否则按标题候选搜 */
+            async function fetchMalScore(anime) {
+                const out = { score: null, id: anime.mal_real_id || null, definitive: false };
+                const apply = (m) => {
+                    if (!m) return false;
+                    if (m.id) out.id = m.id;
+                    out.definitive = true;
+                    if (typeof m.score === 'number') out.score = m.score;
+                    return true;
+                };
+                const knownId = anime.mal_real_id || ((anime._source === 'jikan' || anime._source === 'mal') ? anime.mal_id : null);
+                if (knownId) {
+                    try {
+                        if (apply(await extGetJson(`/api/mal?id=${knownId}`)) && out.score != null) return out;
+                    } catch (e) {
+                        console.warn('[评分] MAL 按 id 查询失败:', e.message);
+                    }
+                }
+                const cands = scoreTitleCandidates(anime);
+                for (const q of cands.slice(0, 2)) {
+                    try {
+                        const r = await extGetJson(`/api/mal?q=${encodeURIComponent(q)}`);
+                        const hit = pickBestTitleMatch((r && r.list) || [], cands, it => [it.title, it.title_english, it.title_japanese]);
+                        if (hit) { apply(hit); return out; }
+                    } catch (e) {
+                        console.warn('[评分] MAL 搜索失败:', e.message);
+                    }
+                }
+                return out;
+            }
+
+            /** Filmarks 评分（5 分制）：没有公开 API，Worker 抓页面；被防爬挡住时标 blocked 并暂停重试 */
+            async function fetchFilmarksScore(anime) {
+                const out = { score: null, id: anime.filmarks_id || null, definitive: false, blocked: false };
+                if (Date.now() < filmarksDownUntil) { out.blocked = true; return out; }
+                if (anime.filmarks_id) {
+                    try {
+                        const r = await extGetJson(`/api/filmarks?id=${anime.filmarks_id}`);
+                        if (r && r.blocked) { filmarksDownUntil = Date.now() + 10 * 60 * 1000; out.blocked = true; return out; }
+                        if (r && r.ok) {
+                            out.definitive = true;
+                            if (typeof r.score === 'number') { out.score = r.score; return out; }
+                        }
+                    } catch (e) {
+                        console.warn('[评分] Filmarks 按 id 查询失败:', e.message);
+                    }
+                }
+                const cands = scoreTitleCandidates(anime);
+                for (const q of cands.slice(0, 2)) {
+                    try {
+                        const r = await extGetJson(`/api/filmarks?q=${encodeURIComponent(q)}`);
+                        if (r && r.blocked) { filmarksDownUntil = Date.now() + 10 * 60 * 1000; out.blocked = true; return out; }
+                        const hit = pickBestTitleMatch((r && r.list) || [], cands, it => it.title);
+                        if (!hit) continue;
+                        out.id = hit.id;
+                        const d = await extGetJson(`/api/filmarks?id=${hit.id}`);
+                        if (d && d.blocked) { filmarksDownUntil = Date.now() + 10 * 60 * 1000; out.blocked = true; return out; }
+                        if (d && d.ok) {
+                            out.definitive = true;
+                            if (typeof d.score === 'number') { out.score = d.score; return out; }
+                        }
+                    } catch (e) {
+                        console.warn('[评分] Filmarks 查询失败:', e.message);
+                    }
+                }
+                return out;
+            }
+
+            /**
+             * 刷新一条的外部三源评分（并行请求）。
+             * definitive=false 表示网络类失败：不写时间戳，下次还会重试；
+             * 拿到了答复（哪怕是「确实没这个条目」）才写时间戳，避免每次都重查。
+             */
+            async function refreshExternalScores(anime) {
+                const [mal, al, fm] = await Promise.all([
+                    fetchMalScore(anime).catch(() => null),
+                    fetchAnilistScore(anime).catch(() => null),
+                    fetchFilmarksScore(anime).catch(() => null),
+                ]);
+                const now = Date.now();
+                const res = { mal: 0, anilist: 0, filmarks: 0, count: 0, blocked: false };
+                if (mal && mal.definitive) {
+                    if (mal.id) anime.mal_real_id = mal.id;
+                    if (mal.score != null) { anime.mal_score = mal.score; res.mal = 1; res.count++; }
+                    anime.mal_last_updated = now;
+                }
+                if (al && al.definitive) {
+                    if (al.id) anime.anilist_id = al.id;
+                    if (al.idMal && !anime.mal_real_id) anime.mal_real_id = al.idMal;   // 顺手存下 MAL id，下次少搜一次
+                    if (al.score != null) { anime.anilist_score = al.score; res.anilist = 1; res.count++; }
+                    anime.anilist_last_updated = now;
+                }
+                if (fm) {
+                    if (fm.blocked) res.blocked = true;
+                    else if (fm.definitive) {
+                        if (fm.id) anime.filmarks_id = fm.id;
+                        if (fm.score != null) { anime.filmarks_score = fm.score; res.filmarks = 1; res.count++; }
+                        anime.filmarks_last_updated = now;
+                    }
+                }
+                return res;
+            }
+
+            /** 一次刷新：Bangumi（含中文名/标签）+ 外部三源，四路并行 */
+            async function refreshAllScores(anime) {
+                const [bgm, ext] = await Promise.all([
+                    refreshBangumiScore(anime).catch(() => ({ ok: false, definitive: false, tags: 0 })),
+                    refreshExternalScores(anime),
+                ]);
+                return { bgm, ext };
+            }
+
             /** 新增条目后，后台把缺的评分/标签补上（不挡界面） */
             async function fillMissingScores(anime) {
                 try {
-                    const r = await refreshBangumiScore(anime);
-                    if (r.ok || r.tags) {
+                    const { bgm, ext } = await refreshAllScores(anime);
+                    if (bgm.ok || bgm.tags || ext.count) {
                         saveAnimeList(animeList);
                         fullRenderAll();
                     }
@@ -4926,22 +5161,28 @@
 
                 for (let i = 0; i < items.length; i++) {
                     const anime = items[i];
-                    let outcome;
+                    let bgm = { ok: false, definitive: false, tags: 0 };
+                    let ext = { mal: 0, anilist: 0, filmarks: 0, count: 0, blocked: false };
                     try {
-                        outcome = await refreshBangumiScore(anime);
+                        const r = await refreshAllScores(anime);
+                        bgm = r.bgm; ext = r.ext;
                     } catch (e) {
-                        outcome = { ok: false, definitive: false };
                         console.warn(`[评分] ${getDisplayTitle(anime)} 更新异常:`, e.message);
                     }
 
-                    if (!outcome.ok && outcome.definitive) anime.bgm_last_updated = Date.now();
+                    if (!bgm.ok && bgm.definitive) anime.bgm_last_updated = Date.now();
 
                     results.push({
                         mal_id: anime.mal_id,
                         title: getDisplayTitle(anime),
-                        bgm: outcome.ok,
-                        success: outcome.ok,
-                        tags: outcome.tags || 0,
+                        bgm: bgm.ok,
+                        success: bgm.ok,
+                        tags: bgm.tags || 0,
+                        mal: ext.mal,
+                        anilist: ext.anilist,
+                        filmarks: ext.filmarks,
+                        extCount: ext.count,
+                        blocked: ext.blocked,
                     });
 
                     if (onProgress) onProgress(i + 1, items.length);
@@ -4964,11 +5205,22 @@
             function getStaleAnimeList() {
                 const sevenDays = 7 * 24 * 60 * 60 * 1000;
                 const now = Date.now();
+                const fmSkip = Date.now() < filmarksDownUntil;   // 刚被挡住就别再问 Filmarks
+                /* 外部评分：没分数且从没问过 → 待更新；有分数但时间戳过期 → 待更新；
+                   问过但确实没分数（有时间戳）→ 视为新鲜，不再反复查 */
+                const extStale = (score, updatedAt, skip) => {
+                    if (skip) return false;
+                    if (score == null) return !updatedAt;
+                    return !updatedAt || (now - updatedAt) > sevenDays;
+                };
                 return animeList.filter(a =>
                     !(a.genres && a.genres.length)
                     || a.bangumi_score == null
                     || !a.bgm_last_updated
-                    || (now - a.bgm_last_updated) > sevenDays);
+                    || (now - a.bgm_last_updated) > sevenDays
+                    || extStale(a.mal_score, a.mal_last_updated, false)
+                    || extStale(a.anilist_score, a.anilist_last_updated, false)
+                    || extStale(a.filmarks_score, a.filmarks_last_updated, fmSkip));
             }
 
             /* ==============================================================
@@ -5418,10 +5670,10 @@
                     const force = event.shiftKey;
                     const stale = force ? [...animeList] : getStaleAnimeList();
                     if (stale.length === 0) {
-                        showToast('✅ 所有番剧的 Bangumi 评分和标签都是最新的');
+                        showToast('✅ 所有番剧的评分和标签都是最新的');
                         return;
                     }
-                    if (!confirm(`${force ? '【强制重刷】' : ''}将更新 ${stale.length} 部番剧的 Bangumi 评分，缺标签的会顺手补齐（Bangumi → Jikan）。\n没有评分的条目每条要搜一次 Bangumi，${stale.length} 条预计需要 ${Math.ceil(stale.length * 1.5)} 秒。是否继续？`)) return;
+                    if (!confirm(`${force ? '【强制重刷】' : ''}将更新 ${stale.length} 部番剧的评分：Bangumi + MAL + AniList + Filmarks（缺标签的会顺手补齐）。\n每条最多发 4 次请求，${stale.length} 条预计需要 ${Math.ceil(stale.length * 2.5)} 秒。是否继续？`)) return;
 
                     this.disabled = true;
                     this.textContent = '⏳ 更新中...';
@@ -5429,11 +5681,11 @@
                     const progressToast = document.createElement('div');
                     progressToast.className = 'toast';
                     progressToast.style.pointerEvents = 'none';
-                    progressToast.textContent = `⏳ 更新 Bangumi 评分: 0/${stale.length}`;
+                    progressToast.textContent = `⏳ 更新评分：0/${stale.length}`;
                     document.body.appendChild(progressToast);
 
                     const updateProgress = (current, total) => {
-                        progressToast.textContent = `⏳ 更新 Bangumi 评分: ${current}/${total}`;
+                        progressToast.textContent = `⏳ 更新评分：${current}/${total}`;
                     };
 
                     try {
@@ -5443,14 +5695,20 @@
                         const successCount = results.filter(r => r.success).length;
                         const tagCount = results.reduce((n, r) => n + (r.tags || 0), 0);
                         const tagItems = results.filter(r => r.tags).length;
-                        showToast(`✅ Bangumi 更新完成！评分成功 ${successCount} 项` +
-                            (tagItems ? `，补上标签 ${tagItems} 项（共 ${tagCount} 个标签）` : '') +
-                            (results.length - successCount > 0 ? `，${results.length - successCount} 项评分没取到（下次会重试）` : ''));
+                        const extCounts = results.reduce((o, r) => {
+                            o.mal += r.mal || 0; o.anilist += r.anilist || 0; o.filmarks += r.filmarks || 0;
+                            return o;
+                        }, { mal: 0, anilist: 0, filmarks: 0 });
+                        const fmBlocked = results.some(r => r.blocked);
+                        showToast(`✅ 更新完成！Bangumi ${successCount} 项` +
+                            ` · MAL ${extCounts.mal} · AniList ${extCounts.anilist} · Filmarks ${extCounts.filmarks}` +
+                            (tagItems ? `，补标签 ${tagItems} 项（${tagCount} 个）` : '') +
+                            (fmBlocked ? '；Filmarks 被防爬挡住，本次跳过' : ''));
                     } catch (e) {
                         showToast('❌ 更新过程出错: ' + e.message);
                     } finally {
                         this.disabled = false;
-                        this.textContent = '🔄 更新BG评分';
+                        this.textContent = '🔄 更新评分';
                         if (progressToast.parentElement) progressToast.remove();
                     }
                 });
