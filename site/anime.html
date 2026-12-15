@@ -5095,7 +5095,21 @@
                         const r = await extGetJson(`/api/mal?q=${encodeURIComponent(q)}`);
                         respondedSearch = true;
                         const hit = pickBestTitleMatch((r && r.list) || [], cands, it => [it.title, it.title_english, it.title_japanese]);
-                        if (hit) { apply(hit); return out; }
+                        if (hit) {
+                            /* 搜索结果里没带分数（MAL 搜索页兜底就是这样）→ 按 id 再取一次分数 */
+                            if (hit.score == null && hit.id) {
+                                try {
+                                    const d = await extGetJson(`/api/mal?id=${hit.id}`);
+                                    if (d && d.ok) {
+                                        apply({ id: d.id || hit.id, score: typeof d.score === 'number' ? d.score : null });
+                                        return out;
+                                    }
+                                } catch (e2) {
+                                    console.warn('[评分] MAL 按命中 id 取分失败:', e2.message);
+                                }
+                            }
+                            apply(hit); return out;
+                        }
                     } catch (e) {
                         console.warn('[评分] MAL 搜索失败:', e.message);
                     }

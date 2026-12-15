@@ -564,7 +564,58 @@ function parseMalPageScore(htmlText) {
   return m ? Number(m[1]) : null;
 }
 
-async function malPageScore(id, dbg) {
+function decodeEntities(str0) {
+  return String(str0)
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
+}
+function stripTags(str0) {
+  return decodeEntities(String(str0).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+/* 抓 myanimelist.net 的搜索结果页：Jikan 不可用时的标题→id 兜底。
+   注意 MAL 只认罗马音/英文标题，所以它和日文标题通常对不上，前端会按标题相似度筛。 */
+function parseMalSearch(htmlText) {
+  var out = [], seen = {};
+  var re = /<a[^>]*href="https?:\/\/myanimelist\.net\/anime\/([0-9]+)\/[^"]*"[^>]*>([\s\S]{0,1500}?)<\/a>/g;
+  var m;
+  while ((m = re.exec(htmlText)) && out.length < 10) {
+    var id = m[1];
+    if (seen[id]) continue;
+    var inner = m[2];
+    var title = '';
+    var tm = inner.match(/alt="([^"]{2,160})"/);
+    if (tm) title = decodeEntities(tm[1]);
+    if (!title) title = stripTags(inner).slice(0, 160);
+    if (!title) continue;
+    seen[id] = 1;
+    out.push({ id: Number(id), title: title, title_english: '', title_japanese: '', score: null });
+  }
+  return out;
+}
+
+async function malSearchPage(q) {
+  var targets = [
+    'https://myanimelist.net/anime.php?q=' + encodeURIComponent(q) + '&cat=anime',
+    'https://myanimelist.net/anime.php?q=' + encodeURIComponent(q)
+  ];
+  for (var i = 0; i < targets.length; i++) {
+    try {
+      var resp = await wfetch(targets[i], {
+        headers: { 'user-agent': BROWSER_UA, accept: 'text/html,application/xhtml+xml', 'accept-language': 'en-US,en;q=0.9' },
+        redirect: 'follow'
+      }, 9000);
+      if (!resp.ok) continue;
+      var text = await resp.text();
+      if (!text || text.length > 2 * 1024 * 1024) continue;
+      var list = parseMalSearch(text);
+      if (list.length) return list;
+    } catch (e) { /* 试下一个地址 */ }
+  }
+  return [];
+}
+
+async function malPageScore(id) {
   try {
     var resp = await wfetch('https://myanimelist.net/anime/' + id, {
       headers: {
@@ -574,13 +625,11 @@ async function malPageScore(id, dbg) {
       },
       redirect: 'follow'
     }, 9000);
-    if (dbg) { dbg.status = resp.status; dbg.url = str(resp.url, 160); }
     if (!resp.ok) return null;
     var text = await resp.text();
-    if (dbg) { dbg.len = text.length; dbg.head = str(text.slice(0, 160), 200); dbg.hasRating = text.indexOf('ratingValue') >= 0; }
     if (!text || text.length > 3 * 1024 * 1024) return null;
     return parseMalPageScore(text);
-  } catch (e) { if (dbg) dbg.err = String((e && e.message) || e); return null; }
+  } catch (e) { return null; }
 }
 
 async function handleMal(url, env) {
@@ -623,49 +672,56 @@ async function handleMal(url, env) {
       }
     }
     /* 兜底：抓 MAL 作品页 */
-    var dbg = (url.searchParams.get('dbg') === '1') ? {} : null;
-    var pageScore = await malPageScore(id, dbg);
+    var pageScore = await malPageScore(id);
     if (pageScore != null) {
       var out2 = { ok: true, id: Number(id), title: '', score: pageScore, source: 'page' };
       await rateCachePut(env, cacheKey, out2, RATE_CACHE_TTL);
       return json(out2, 200, { 'x-cw-cache': 'miss' });
     }
     if (out) return json(out, 200);   // Jikan 说这个条目没有分数
-    return json({ ok: false, error: 'MAL 取不到分数（Jikan 不可用，页面也没解析到）', dbg: dbg || undefined }, 502);
+    return json({ ok: false, error: 'MAL 取不到分数（Jikan 不可用，页面也没解析到）' }, 502);
   }
 
-  /* 按标题搜：只有 Jikan 能做，它不可用时直接让前端用 AniList 的 idMal 走 id 查询 */
-  if (skipJikan) return json({ ok: false, error: 'Jikan 暂时不可用，改用 id 查询', retry: true }, 503);
-  var resp2;
-  try {
-    resp2 = await wfetch('https://api.jikan.moe/v4/anime?q=' + encodeURIComponent(q) + '&limit=6&sfw', {
-      headers: { accept: 'application/json', 'user-agent': 'ClassWeb/1.0 (+https://leeyin.xyz)' }
-    }, 8000);
-  } catch (e) {
-    await rateCachePut(env, 'cw:jikan_down', { at: Date.now() }, 900);
-    return json({ ok: false, error: '连不上 Jikan', retry: true }, 502);
+  /* 按标题搜：Jikan 能用就走它；不可用就抓 MAL 搜索页（只有罗马音标题，前端按相似度筛） */
+  if (!skipJikan) {
+    var resp2 = null;
+    try {
+      resp2 = await wfetch('https://api.jikan.moe/v4/anime?q=' + encodeURIComponent(q) + '&limit=6&sfw', {
+        headers: { accept: 'application/json', 'user-agent': 'ClassWeb/1.0 (+https://leeyin.xyz)' }
+      }, 8000);
+    } catch (e) { resp2 = null; }
+    if (resp2 && resp2.status === 429) return json({ ok: false, error: 'Jikan 限流（429）', retry: true }, 429);
+    if (resp2 && resp2.ok) {
+      var data2 = await resp2.json().catch(function () { return null; });
+      if (data2) {
+        var many = {
+          ok: true,
+          list: (data2.data || []).slice(0, 6).map(function (d) {
+            return {
+              id: d.mal_id,
+              title: str(d.title, 120),
+              title_english: str(d.title_english, 120),
+              title_japanese: str(d.title_japanese, 120),
+              score: typeof d.score === 'number' ? d.score : null
+            };
+          })
+        };
+        await rateCachePut(env, cacheKey, many, RATE_CACHE_TTL);
+        return json(many, 200, { 'x-cw-cache': 'miss' });
+      }
+    } else {
+      skipJikan = true;
+      await rateCachePut(env, 'cw:jikan_down', { at: Date.now() }, 900);
+    }
   }
-  if (resp2.status === 429) return json({ ok: false, error: 'Jikan 限流（429）', retry: true }, 429);
-  if (!resp2.ok) {
-    await rateCachePut(env, 'cw:jikan_down', { at: Date.now() }, 900);
-    return json({ ok: false, error: 'Jikan 返回 HTTP ' + resp2.status, retry: true }, 502);
+
+  var pageList = await malSearchPage(q);
+  if (pageList.length) {
+    var manyPage = { ok: true, list: pageList, source: 'page' };
+    await rateCachePut(env, cacheKey, manyPage, RATE_CACHE_TTL);
+    return json(manyPage, 200, { 'x-cw-cache': 'miss' });
   }
-  var data2 = await resp2.json().catch(function () { return null; });
-  if (!data2) return json({ ok: false, error: 'Jikan 返回的不是 JSON' }, 502);
-  var many = {
-    ok: true,
-    list: (data2.data || []).slice(0, 6).map(function (d) {
-      return {
-        id: d.mal_id,
-        title: str(d.title, 120),
-        title_english: str(d.title_english, 120),
-        title_japanese: str(d.title_japanese, 120),
-        score: typeof d.score === 'number' ? d.score : null
-      };
-    })
-  };
-  await rateCachePut(env, cacheKey, many, RATE_CACHE_TTL);
-  return json(many, 200, { 'x-cw-cache': 'miss' });
+  return json({ ok: false, error: 'Jikan 与 MAL 搜索页都不可用', retry: true }, 502);
 }
 
 /* ==========================================================================
