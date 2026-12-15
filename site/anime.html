@@ -1962,6 +1962,29 @@
         }
         /* 批量更新进度条。注意不能用 .toast：它自带 2.2s 后 toastOut 淡出，
            进度条套上去两秒多就看不见了（这就是「更新时不显示进度」的原因）。 */
+        .up-txt {
+            font-size: 0.86rem;
+            color: var(--text-primary);
+            margin: 6px 0 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .up-bar {
+            height: 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .up-bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: 99px;
+            background: var(--theme-primary-light);
+            transition: width 0.25s ease;
+        }
         .prog-toast {
             position: fixed;
             bottom: 30px;
@@ -2330,10 +2353,15 @@
     <!-- ====== 更新评分确认框（页内弹窗，不用 window.confirm：被浏览器/WebView 拦截时按钮会像没反应） ====== -->
     <div class="modal-overlay" id="updateModal" style="display:none;">
         <div class="modal-box">
-            <h3>🔄 更新评分</h3>
+            <h3 id="updateModalTitle">🔄 更新评分</h3>
             <p id="updateModalText" style="font-size:0.88rem;color:var(--text-muted);line-height:1.8;"></p>
+            <div id="updateProgWrap" style="display:none;">
+                <div class="up-txt" id="updateProgTxt">⏳ 0/0</div>
+                <div class="up-bar"><i id="updateProgBar" style="width:0%"></i></div>
+            </div>
             <button id="btnUpdateConfirm">开始更新</button>
             <button id="btnUpdateCancel" class="btn-secondary">取消</button>
+            <button id="btnUpdateHide" class="btn-secondary" style="display:none;">收起（后台继续）</button>
         </div>
     </div>
 
@@ -5725,36 +5753,81 @@
                 // 确认后再逐条更新 Bangumi + MAL + AniList
                 // ==============================================================
                 const updateModal = document.getElementById('updateModal');
+                const modalTitle = document.getElementById('updateModalTitle');
+                const modalText = document.getElementById('updateModalText');
+                const progWrap = document.getElementById('updateProgWrap');
+                const progTxt = document.getElementById('updateProgTxt');
+                const progBar = document.getElementById('updateProgBar');
+                const btnConfirm = document.getElementById('btnUpdateConfirm');
+                const btnCancel = document.getElementById('btnUpdateCancel');
+                const btnHide = document.getElementById('btnUpdateHide');
                 let pendingUpdateItems = null;
+                let updateRunning = false;
+                let miniToastRef = null;   // 弹窗收起后底部那条迷你进度条
+
+                function resetUpdateModal() {
+                    modalTitle.textContent = '🔄 更新评分';
+                    progWrap.style.display = 'none';
+                    progBar.style.width = '0%';
+                    btnConfirm.style.display = '';
+                    btnCancel.style.display = '';
+                    btnHide.style.display = 'none';
+                    updateModal.style.display = 'none';
+                }
+
+                /* 收起弹窗：底部显示不自动淡出的迷你进度条，点「更新评分」可再打开弹窗 */
+                function minimizeUpdateModal() {
+                    if (!updateRunning) { closeUpdateModal(); return; }
+                    updateModal.style.display = 'none';
+                    if (!miniToastRef || !miniToastRef.parentElement) {
+                        const t = document.createElement('div');
+                        t.className = 'prog-toast';
+                        t.innerHTML = `<span class="pt-txt">${progTxt.textContent}</span>` +
+                            `<div class="pt-bar"><i style="width:${progBar.style.width}"></i></div>`;
+                        document.body.appendChild(t);
+                        miniToastRef = t;
+                    }
+                }
 
                 function closeUpdateModal() {
-                    updateModal.style.display = 'none';
+                    /* 正在跑的时候「关闭」= 收起（后台继续），别把进度弄没了 */
+                    if (updateRunning) { minimizeUpdateModal(); return; }
+                    resetUpdateModal();
                     pendingUpdateItems = null;
                 }
 
-                async function runBatchUpdate(stale, force) {
+                async function runBatchUpdate(stale) {
                     const btn = document.getElementById('btnUpdateScores');
+                    updateRunning = true;
                     btn.disabled = true;
                     btn.textContent = '⏳ 更新中...';
 
-                    const progressToast = document.createElement('div');
-                    progressToast.className = 'prog-toast';
-                    progressToast.innerHTML =
-                        `<span class="pt-txt">⏳ 更新评分：0/${stale.length}</span>` +
-                        `<div class="pt-bar"><i style="width:0%"></i></div>`;
-                    document.body.appendChild(progressToast);
-                    const ptTxt = progressToast.querySelector('.pt-txt');
-                    const ptBar = progressToast.querySelector('.pt-bar i');
+                    /* 进度直接显示在弹窗里（关掉弹窗才会显示底部迷你进度条）：
+                       进度不能只靠 .toast，也不能因为误触点掉就再也看不到 */
+                    modalTitle.textContent = '⏳ 正在更新评分';
+                    modalText.textContent = `共 ${stale.length} 条，预计 ${Math.ceil(stale.length * 2)} 秒左右。` +
+                        `中途关掉页面没关系，已处理过的条目会保存下来。`;
+                    progWrap.style.display = '';
+                    btnConfirm.style.display = 'none';
+                    btnCancel.style.display = 'none';
+                    btnHide.style.display = '';
+                    progTxt.textContent = `⏳ 更新评分：0/${stale.length}`;
+                    progBar.style.width = '0%';
 
-                    const updateProgress = (current, total, title) => {
-                        ptTxt.textContent = `⏳ 更新评分：${current}/${total}` +
-                            (title ? ` · ${title}` : '') +
-                            `（${Math.round(current / Math.max(total, 1) * 100)}%）`;
-                        ptBar.style.width = (current / Math.max(total, 1) * 100).toFixed(1) + '%';
+                    const paintProgress = (current, total, title) => {
+                        const pct = Math.round(current / Math.max(total, 1) * 100);
+                        const text = `⏳ 更新评分：${current}/${total}` +
+                            (title ? ` · ${title}` : '') + `（${pct}%）`;
+                        progTxt.textContent = text;
+                        progBar.style.width = pct + '%';
+                        if (miniToastRef && miniToastRef.parentElement) {
+                            miniToastRef.querySelector('.pt-txt').textContent = text;
+                            miniToastRef.querySelector('.pt-bar i').style.width = pct + '%';
+                        }
                     };
 
                     try {
-                        const results = await batchUpdateScores(stale, updateProgress);
+                        const results = await batchUpdateScores(stale, paintProgress);
                         saveAnimeList(animeList);
                         fullRenderAll();
                         const successCount = results.filter(r => r.success).length;
@@ -5770,13 +5843,21 @@
                     } catch (e) {
                         showToast('❌ 更新过程出错: ' + e.message);
                     } finally {
+                        updateRunning = false;
                         btn.disabled = false;
                         btn.textContent = '🔄 更新评分';
-                        if (progressToast.parentElement) progressToast.remove();
+                        if (miniToastRef && miniToastRef.parentElement) miniToastRef.remove();
+                        miniToastRef = null;
+                        resetUpdateModal();
                     }
                 }
 
                 document.getElementById('btnUpdateScores').addEventListener('click', function(event) {
+                    if (updateRunning) {
+                        // 正在跑：把进度弹窗重新亮出来
+                        updateModal.style.display = 'flex';
+                        return;
+                    }
                     // 按住 Shift 点击：无视 7 天缓存，全部重刷一遍
                     const force = event.shiftKey;
                     const stale = force ? [...animeList] : getStaleAnimeList();
@@ -5785,17 +5866,23 @@
                         return;
                     }
                     pendingUpdateItems = stale;
-                    document.getElementById('updateModalText').innerHTML =
+                    modalTitle.textContent = '🔄 更新评分';
+                    progWrap.style.display = 'none';
+                    btnConfirm.style.display = '';
+                    btnCancel.style.display = '';
+                    btnHide.style.display = 'none';
+                    modalText.innerHTML =
                         (force ? '<b>【强制重刷】</b><br>' : '') +
                         `将更新 <b>${stale.length}</b> 部番剧的评分：Bangumi + MAL + AniList（缺标签的会顺手补齐）。<br>` +
                         `每条最多发 3 次请求，预计 ${Math.ceil(stale.length * 2)} 秒左右；` +
                         `中途关掉页面也没关系，已经处理过的条目会保存下来。`;
                     updateModal.style.display = 'flex';
                 });
-                document.getElementById('btnUpdateCancel').addEventListener('click', closeUpdateModal);
-                document.getElementById('btnUpdateConfirm').addEventListener('click', function() {
+                btnCancel.addEventListener('click', closeUpdateModal);
+                btnHide.addEventListener('click', minimizeUpdateModal);
+                btnConfirm.addEventListener('click', function() {
                     const items = pendingUpdateItems;
-                    closeUpdateModal();
+                    pendingUpdateItems = null;
                     if (items && items.length) runBatchUpdate(items);
                 });
                 updateModal.addEventListener('click', function(e) {
