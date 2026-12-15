@@ -5351,9 +5351,11 @@
                 const sevenDays = 7 * 24 * 60 * 60 * 1000;
                 const now = Date.now();
                 /* 外部评分：没分数且从没问过 → 待更新；有分数但时间戳过期 → 待更新；
-                   问过但确实没分数（有时间戳）→ 视为新鲜，不再反复查 */
+                   问过但没分数（有时间戳）→ 当时算「确实没匹配到」，但匹配规则会改，
+                   所以 10 分钟后允许再试一次，不会被 7 天锁死 */
+                const TEN_MIN = 10 * 60 * 1000;
                 const extStale = (score, updatedAt) => {
-                    if (score == null) return !updatedAt;
+                    if (score == null) return !updatedAt || (now - updatedAt) > TEN_MIN;
                     return !updatedAt || (now - updatedAt) > sevenDays;
                 };
                 return animeList.filter(a =>
