@@ -2287,6 +2287,16 @@
     </div>
 
     <!-- ====== 背景设置模态框 ====== -->
+    <!-- ====== 更新评分确认框（页内弹窗，不用 window.confirm：被浏览器/WebView 拦截时按钮会像没反应） ====== -->
+    <div class="modal-overlay" id="updateModal" style="display:none;">
+        <div class="modal-box">
+            <h3>🔄 更新评分</h3>
+            <p id="updateModalText" style="font-size:0.88rem;color:var(--text-muted);line-height:1.8;"></p>
+            <button id="btnUpdateConfirm">开始更新</button>
+            <button id="btnUpdateCancel" class="btn-secondary">取消</button>
+        </div>
+    </div>
+
     <div class="modal-overlay" id="bgModal" style="display:none;">
         <div class="modal-box">
             <h3>🖼️ 更换背景</h3>
@@ -4972,6 +4982,7 @@
                取不到时留 null，不写时间戳、下次重试。
                ============================================================== */
             const EXT_SCORE_TIMEOUT = 9000;
+            let anilistDownUntil = 0;   // AniList 直连失败（网络/被墙）后 5 分钟内不再一条条等超时
 
             async function extGetJson(url, timeoutMs) {
                 const resp = await fetch(url, { signal: bgmTimeout(timeoutMs || EXT_SCORE_TIMEOUT) });
@@ -4992,12 +5003,21 @@
              * 不走 Worker 中转：AniList 对 Cloudflare Worker 的出站请求回 403，实测走不通。
              */
             async function anilistGraphQL(query, variables) {
-                const resp = await fetch('https://graphql.anilist.co', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', accept: 'application/json' },
-                    body: JSON.stringify({ query: query, variables: variables || {} }),
-                    signal: bgmTimeout(EXT_SCORE_TIMEOUT),
-                });
+                if (Date.now() < anilistDownUntil) throw new Error('AniList 暂时不可用，稍后重试');
+                let resp;
+                try {
+                    resp = await fetch('https://graphql.anilist.co', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+                        body: JSON.stringify({ query: query, variables: variables || {} }),
+                        signal: bgmTimeout(6000),
+                    });
+                } catch (e) {
+                    /* 连不上或超时：说明这个网络到 AniList 不通，记 5 分钟冷却，
+                       否则批量更新时每一条都要白等 6 秒，整批看起来就像卡死 */
+                    anilistDownUntil = Date.now() + 5 * 60 * 1000;
+                    throw e;
+                }
                 if (!resp.ok) throw new Error('HTTP ' + resp.status);
                 const j = await resp.json();
                 if (j && j.errors && j.errors.length) throw new Error(j.errors[0].message || 'GraphQL error');
@@ -5172,7 +5192,7 @@
                         extCount: ext.count,
                     });
 
-                    if (onProgress) onProgress(i + 1, items.length);
+                    if (onProgress) onProgress(i + 1, items.length, getDisplayTitle(anime));
                     await delay(700);   // 对 Bangumi 客气点，别触发限流
                 }
 
@@ -5647,20 +5667,21 @@
                 });
 
                 // ==============================================================
-                // 评分更新按钮事件：只更新 Bangumi 评分
+                // 评分更新：先弹页内确认框（不用浏览器 confirm —— 被拦截时点了像没反应），
+                // 确认后再逐条更新 Bangumi + MAL + AniList
                 // ==============================================================
-                document.getElementById('btnUpdateScores').addEventListener('click', async function(event) {
-                    // 按住 Shift 点击：无视 7 天缓存，全部重刷一遍
-                    const force = event.shiftKey;
-                    const stale = force ? [...animeList] : getStaleAnimeList();
-                    if (stale.length === 0) {
-                        showToast('✅ 所有番剧的评分和标签都是最新的');
-                        return;
-                    }
-                    if (!confirm(`${force ? '【强制重刷】' : ''}将更新 ${stale.length} 部番剧的评分：Bangumi + MAL + AniList（缺标签的会顺手补齐）。\n每条最多发 3 次请求，${stale.length} 条预计需要 ${Math.ceil(stale.length * 2)} 秒。是否继续？`)) return;
+                const updateModal = document.getElementById('updateModal');
+                let pendingUpdateItems = null;
 
-                    this.disabled = true;
-                    this.textContent = '⏳ 更新中...';
+                function closeUpdateModal() {
+                    updateModal.style.display = 'none';
+                    pendingUpdateItems = null;
+                }
+
+                async function runBatchUpdate(stale, force) {
+                    const btn = document.getElementById('btnUpdateScores');
+                    btn.disabled = true;
+                    btn.textContent = '⏳ 更新中...';
 
                     const progressToast = document.createElement('div');
                     progressToast.className = 'toast';
@@ -5668,8 +5689,8 @@
                     progressToast.textContent = `⏳ 更新评分：0/${stale.length}`;
                     document.body.appendChild(progressToast);
 
-                    const updateProgress = (current, total) => {
-                        progressToast.textContent = `⏳ 更新评分：${current}/${total}`;
+                    const updateProgress = (current, total, title) => {
+                        progressToast.textContent = `⏳ 更新评分：${current}/${total}` + (title ? ` · ${title}` : '');
                     };
 
                     try {
@@ -5689,10 +5710,36 @@
                     } catch (e) {
                         showToast('❌ 更新过程出错: ' + e.message);
                     } finally {
-                        this.disabled = false;
-                        this.textContent = '🔄 更新评分';
+                        btn.disabled = false;
+                        btn.textContent = '🔄 更新评分';
                         if (progressToast.parentElement) progressToast.remove();
                     }
+                }
+
+                document.getElementById('btnUpdateScores').addEventListener('click', function(event) {
+                    // 按住 Shift 点击：无视 7 天缓存，全部重刷一遍
+                    const force = event.shiftKey;
+                    const stale = force ? [...animeList] : getStaleAnimeList();
+                    if (stale.length === 0) {
+                        showToast('✅ 所有番剧的评分和标签都是最新的');
+                        return;
+                    }
+                    pendingUpdateItems = stale;
+                    document.getElementById('updateModalText').innerHTML =
+                        (force ? '<b>【强制重刷】</b><br>' : '') +
+                        `将更新 <b>${stale.length}</b> 部番剧的评分：Bangumi + MAL + AniList（缺标签的会顺手补齐）。<br>` +
+                        `每条最多发 3 次请求，预计 ${Math.ceil(stale.length * 2)} 秒左右；` +
+                        `中途关掉页面也没关系，已经处理过的条目会保存下来。`;
+                    updateModal.style.display = 'flex';
+                });
+                document.getElementById('btnUpdateCancel').addEventListener('click', closeUpdateModal);
+                document.getElementById('btnUpdateConfirm').addEventListener('click', function() {
+                    const items = pendingUpdateItems;
+                    closeUpdateModal();
+                    if (items && items.length) runBatchUpdate(items);
+                });
+                updateModal.addEventListener('click', function(e) {
+                    if (e.target === updateModal) closeUpdateModal();
                 });
 
                 rebindGlobals();
