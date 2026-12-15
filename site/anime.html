@@ -4786,18 +4786,26 @@
                     const k = t.toLowerCase();
                     if (t.length >= 2 && !seen.has(k)) { seen.add(k); out.push(t); }
                 };
-                exact.forEach(push);
-                exact.forEach(s => {
+                const relaxed = (s, maxDrop) => {
                     const raw = clean(s);
                     const toks = raw.split(' ');
-                    for (let drop = 1; drop <= Math.min(2, toks.length - 1); drop++) {
+                    const res = [];
+                    for (let drop = 1; drop <= Math.min(maxDrop, toks.length - 1); drop++) {
                         const kept = toks.slice(0, toks.length - drop).join(' ');
-                        if (kept.length >= 4) push(kept);
+                        if (kept.length >= 4) res.push(kept);
                     }
                     const dash = raw.split(/\s[-–—]\s/)[0];
-                    if (dash && dash.length >= 4 && dash !== raw) push(dash);
-                });
-                return out.slice(0, 6);
+                    if (dash && dash.length >= 4 && dash !== raw) res.push(dash);
+                    return res;
+                };
+                /* 顺序：原名 → 去 1 个尾词的放宽词 → 下一个标题 → … → 最后才试去 2 个词。
+                   这样「Re:Zero … 4th season 喪失編」第 2 个查询就是「… 4th season」，
+                   不用像以前先白试一个没用的中文全名再加一轮网络往返。 */
+                const ordered = [];
+                exact.forEach((t) => { ordered.push(t); relaxed(t, 1).forEach(x => ordered.push(x)); });
+                exact.forEach((t) => relaxed(t, 2).forEach(x => ordered.push(x)));
+                ordered.forEach(push);
+                return out.slice(0, 5);
             }
 
             /** MAL 搜索结果是罗马音标题，按正文匹配不上时：用「季号一致 + 查询词含假名 + 结果顺序」兜底 */
@@ -5100,7 +5108,28 @@
                取不到时留 null，不写时间戳、下次重试。
                ============================================================== */
             const EXT_SCORE_TIMEOUT = 9000;
-            let anilistDownUntil = 0;   // AniList 直连失败（网络/被墙）后 5 分钟内不再一条条等超时
+            let anilistDownUntil = 0;   // AniList 直连失败（网络）后短时间冷却，别一条条白等超时
+            let alLastReqAt = 0;        // 上一次 AniList 请求时间：用来限速（AniList 约 90 次/分钟）
+            const AL_MIN_GAP = 850;     // 客户端至少隔 0.85s → 约 70 次/分钟，留余量
+            const AL_CACHE_KEY = 'anime_al_cache_v1';
+            const AL_CACHE_TTL = 12 * 3600 * 1000;
+            let alCache = (function(){ try { return JSON.parse(localStorage.getItem(AL_CACHE_KEY)) || {}; } catch(e) { return {}; } })();
+            function alCacheGet(k) {
+                const e = alCache[k];
+                if (!e) return null;
+                if (Date.now() - e.at > AL_CACHE_TTL) { delete alCache[k]; return null; }
+                return e.d;
+            }
+            function alCachePut(k, d) {
+                alCache[k] = { at: Date.now(), d: d };
+                const keys = Object.keys(alCache);
+                if (keys.length > 300) {
+                    keys.sort((x, y) => alCache[x].at - alCache[y].at);
+                    keys.slice(0, keys.length - 300).forEach(k => delete alCache[k]);
+                }
+                try { localStorage.setItem(AL_CACHE_KEY, JSON.stringify(alCache)); } catch (e) {}
+            }
+            const alSleep = (ms) => new Promise(r => setTimeout(r, ms));
 
             async function extGetJson(url, timeoutMs) {
                 const resp = await fetch(url, { signal: bgmTimeout(timeoutMs || EXT_SCORE_TIMEOUT) });
@@ -5122,19 +5151,31 @@
              */
             async function anilistGraphQL(query, variables) {
                 if (Date.now() < anilistDownUntil) throw new Error('AniList 暂时不可用，稍后重试');
-                let resp;
-                try {
-                    resp = await fetch('https://graphql.anilist.co', {
+                const send = async () => {
+                    const wait = alLastReqAt + AL_MIN_GAP - Date.now();
+                    if (wait > 0) await alSleep(wait);
+                    alLastReqAt = Date.now();
+                    return fetch('https://graphql.anilist.co', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', accept: 'application/json' },
                         body: JSON.stringify({ query: query, variables: variables || {} }),
-                        signal: bgmTimeout(6000),
+                        signal: bgmTimeout(8000),
                     });
+                };
+                let resp;
+                try {
+                    resp = await send();
                 } catch (e) {
-                    /* 连不上或超时：说明这个网络到 AniList 不通，记 5 分钟冷却，
-                       否则批量更新时每一条都要白等 6 秒，整批看起来就像卡死 */
-                    anilistDownUntil = Date.now() + 5 * 60 * 1000;
+                    /* 连不上或超时：这个网络到 AniList 暂时不通，短冷却避免每条都白等 */
+                    anilistDownUntil = Date.now() + 30 * 1000;
                     throw e;
+                }
+                if (resp.status === 429) {
+                    /* 被限流（批量时最容易撞）：按 Retry-After 或 3 秒等一下重试一次 */
+                    const ra = Number(resp.headers.get('retry-after'));
+                    const waitMs = Math.min(Math.max((isFinite(ra) && ra > 0 ? ra : 3), 1), 12) * 1000;
+                    await alSleep(waitMs);
+                    try { resp = await send(); } catch (e) { anilistDownUntil = Date.now() + 30 * 1000; throw e; }
                 }
                 if (!resp.ok) throw new Error('HTTP ' + resp.status);
                 const j = await resp.json();
@@ -5155,12 +5196,20 @@
                     return true;
                 };
                 if (anime.anilist_id) {
+                    const ck = 'id:' + anime.anilist_id;
                     try {
-                        const j = await anilistGraphQL(ANILIST_QUERY_BY_ID, { id: anime.anilist_id });
-                        responded = true;
-                        const m = j && j.data && j.data.Media;
+                        let m = alCacheGet(ck);
+                        if (!m) {
+                            const j = await anilistGraphQL(ANILIST_QUERY_BY_ID, { id: anime.anilist_id });
+                            responded = true;
+                            const raw = j && j.data && j.data.Media;
+                            m = raw ? { id: raw.id, idMal: raw.idMal, score: raw.averageScore != null ? raw.averageScore / 10 : null } : null;
+                            alCachePut(ck, m);
+                        } else {
+                            responded = true;
+                        }
                         if (m) {
-                            apply({ id: m.id, idMal: m.idMal, score: m.averageScore != null ? m.averageScore / 10 : null });
+                            apply(m);
                             if (out.score != null) return out;
                         }
                     } catch (e) {
@@ -5169,16 +5218,23 @@
                 }
                 const cands = scoreTitleCandidates(anime);
                 const queries = titleSearchQueries(anime);
-                for (const q of queries.slice(0, 4)) {
+                for (const q of queries.slice(0, 3)) {
+                    const ck = 'q:' + q.toLowerCase();
                     try {
-                        const j = await anilistGraphQL(ANILIST_QUERY_SEARCH, { search: q });
-                        responded = true;
-                        const list = ((j && j.data && j.data.Page && j.data.Page.media) || []).map(m => ({
-                            id: m.id,
-                            idMal: m.idMal,
-                            score: m.averageScore != null ? m.averageScore / 10 : null,
-                            titles: m.title,
-                        }));
+                        let list = alCacheGet(ck);
+                        if (!list) {
+                            const j = await anilistGraphQL(ANILIST_QUERY_SEARCH, { search: q });
+                            responded = true;
+                            list = ((j && j.data && j.data.Page && j.data.Page.media) || []).map(m => ({
+                                id: m.id,
+                                idMal: m.idMal,
+                                score: m.averageScore != null ? m.averageScore / 10 : null,
+                                titles: m.title,
+                            }));
+                            alCachePut(ck, list);
+                        } else {
+                            responded = true;
+                        }
                         const hit = pickBestTitleMatch(list, cands, it => extAnilistTitles(it.titles));
                         if (hit) { apply(hit); return out; }
                     } catch (e) {
@@ -5210,7 +5266,7 @@
                 const cands = scoreTitleCandidates(anime);
                 /* MAL 搜索只认日文/英文（返回的是罗马音标题）；纯中文查询对它没意义，跳过省一次请求 */
                 const queries = titleSearchQueries(anime)
-                    .filter(q => KANA_RE.test(q) || /[A-Za-z]/.test(q)).slice(0, 4);
+                    .filter(q => KANA_RE.test(q) || /[A-Za-z]/.test(q)).slice(0, 3);
                 let respondedSearch = false;
                 for (const q of queries) {
                     try {

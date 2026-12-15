@@ -523,8 +523,6 @@ function publicPayload(doc) {
    接口（都是 GET，统一返回 { ok, ... }）：
      /api/mal?id=5114           { ok, id, title, score, scored_by }
      /api/mal?q=标题             { ok, list:[{ id, title, title_english, title_japanese, score }] }
-     /api/anilist?id=154587      { ok, id, idMal, score, titles:{...} }
-     /api/anilist?q=标题          { ok, list:[{ id, idMal, score, titles:{...} }] }
    ========================================================================== */
 var RATE_CACHE_PREFIX = 'cw:rate:';
 var RATE_CACHE_TTL = 12 * 3600;       // MAL 评分缓存 12 小时
@@ -634,89 +632,6 @@ async function malPageScore(id) {
   } catch (e) { return null; }
 }
 
-/* ---- AniList：GraphQL（averageScore 是 0–100，统一换算成 10 分制） ----
-   浏览器直连 graphql.anilist.co 在部分网络/浏览器会被挡掉或超时，所以走 Worker；
-   之前 Worker 直连被 403，这里补上浏览器同款头（Origin / Referer / Accept-Language）再试。 */
-function mapAnilistMedia(m) {
-  if (!m) return null;
-  var t = m.title || {};
-  return {
-    id: m.id || null,
-    idMal: m.idMal || null,
-    score: m.averageScore != null ? Math.round(m.averageScore) / 10 : null,
-    titles: {
-      romaji: str(t.romaji, 120),
-      english: str(t.english, 120),
-      native: str(t.native, 120),
-      userPreferred: str(t.userPreferred, 120)
-    }
-  };
-}
-
-async function handleAnilist(url, env) {
-  var id = (url.searchParams.get('id') || '').trim();
-  var q = (url.searchParams.get('q') || '').trim().slice(0, 80);
-  if (!id && !q) return json({ ok: false, error: '缺少 id 或 q' }, 400);
-  if (id && !/^[0-9]{1,9}$/.test(id)) return json({ ok: false, error: 'id 不合法' }, 400);
-
-  var cacheKey = rateCacheKey('al', id ? ('id:' + id) : ('q:' + q.toLowerCase()));
-  var hit = await rateCacheGet(env, cacheKey);
-  if (hit) return json(hit, 200, { 'x-cw-cache': 'hit' });
-
-  var query = id
-    ? 'query ($id: Int) { Media(id: $id, type: ANIME) { id idMal averageScore title { romaji english native userPreferred } } }'
-    : 'query ($search: String) { Page(page: 1, perPage: 8) { media(search: $search, type: ANIME) { id idMal averageScore title { romaji english native userPreferred } } } }';
-  var variables = id ? { id: Number(id) } : { search: q };
-  var body = JSON.stringify({ query: query, variables: variables });
-  var dbg = url.searchParams.get('dbg') === '1';
-  var attempts = [];
-  var data = null;
-
-  var targets = ['https://graphql.anilist.co', 'https://anilist.co/graphql'];
-  for (var i = 0; i < targets.length && !data; i++) {
-    var resp;
-    try {
-      resp = await wfetch(targets[i], {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          accept: 'application/json',
-          'user-agent': BROWSER_UA,
-          origin: 'https://anilist.co',
-          referer: 'https://anilist.co/',
-          'accept-language': 'en-US,en;q=0.9'
-        },
-        body: body
-      }, 8000);
-      var text = await resp.text();
-      if (dbg) attempts.push(targets[i] + ' => ' + resp.status + ' ' + str(text.slice(0, 120), 160));
-      if (!resp.ok) continue;
-      var j = null;
-      try { j = JSON.parse(text); } catch (e) { j = null; }
-      if (!j) { if (dbg) attempts.push('not json'); continue; }
-      if (j.errors && j.errors.length) { if (dbg) attempts.push('gql err: ' + (j.errors[0].message || '')); continue; }
-      data = j;
-    } catch (e) {
-      if (dbg) attempts.push(targets[i] + ' ERR ' + ((e && e.message) || e));
-    }
-  }
-  if (!data) {
-    return json({ ok: false, error: 'AniList 请求失败（所有上游都不可用）', dbg: dbg ? attempts : undefined }, 502);
-  }
-
-  var out;
-  if (id) {
-    var one = mapAnilistMedia(data.data && data.data.Media);
-    if (!one) return json({ ok: false, error: 'AniList 没找到这个条目', dbg: dbg ? attempts : undefined }, 404);
-    out = Object.assign({ ok: true }, one);
-  } else {
-    var media = (data.data && data.data.Page && data.data.Page.media) || [];
-    out = { ok: true, list: media.map(mapAnilistMedia).filter(Boolean) };
-  }
-  await rateCachePut(env, cacheKey, out, RATE_CACHE_TTL);
-  return json(out, 200, { 'x-cw-cache': 'miss' });
-}
-
 async function handleMal(url, env) {
   var id = (url.searchParams.get('id') || '').trim();
   var q = (url.searchParams.get('q') || '').trim().slice(0, 80);
@@ -822,12 +737,9 @@ async function handleApi(request, env, ctx) {
     return handleBangumi(url.pathname.slice('/api/bangumi'.length) + (url.search || ''), env);
   }
 
-  /* ---- 看番页外部评分：MAL / AniList（公开只读） ---- */
+  /* ---- 看番页外部评分：MAL（公开只读）—— AniList 回 403（手动封了机房 IP），只能浏览器直连 ---- */
   if (path === '/api/mal' && (method === 'GET' || method === 'HEAD')) {
     return handleMal(url, env);
-  }
-  if (path === '/api/anilist' && (method === 'GET' || method === 'HEAD')) {
-    return handleAnilist(url, env);
   }
 
   /* ---- 附件：公开读（通知/公共事务里带的图片、文档） ---- */
