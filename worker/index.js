@@ -516,21 +516,16 @@ function publicPayload(doc) {
 }
 
 /* ==========================================================================
-   外部评分中转：MAL（Jikan + MAL 页面兜底）/ Filmarks —— 给 /anime.html 用
+   外部评分中转：MAL（Jikan + MAL 页面兜底）—— 给 /anime.html 用
    为什么放在服务端：
      · Jikan 在浏览器里偶尔被 CORS 挡住；MAL 页面抓取需要服务端出口；
-     · Filmarks 没有公开 API，只能抓页面，浏览器直接抓会被 CORS 拦住；
-     · 三个源都是「成功才缓存」，写进 KV，免得反复打上游被限流。
-   接口（全是 GET，统一返回 { ok, ... }）：
+     · 成功才缓存（写进 KV），免得反复打上游被限流。
+   接口（都是 GET，统一返回 { ok, ... }）：
      /api/mal?id=5114           { ok, id, title, score, scored_by }
      /api/mal?q=标题             { ok, list:[{ id, title, title_english, title_japanese, score }] }
-     /api/filmarks?q=标题        { ok, list:[{ id, title }] } ；被防爬挡住返回 { ok:false, blocked:true }
-     /api/filmarks?id=数字       { ok, id, score }（Filmarks 5 分制）
    ========================================================================== */
 var RATE_CACHE_PREFIX = 'cw:rate:';
-var RATE_CACHE_TTL = 12 * 3600;       // MAL / AniList 评分缓存 12 小时
-var RATE_CACHE_TTL_FM = 6 * 3600;     // Filmarks 页面缓存 6 小时
-var BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+var RATE_CACHE_TTL = 12 * 3600;       // MAL 评分缓存 12 小时
 
 function rateCacheKey(kind, key) {
   var raw = kind + ':' + key;
@@ -539,7 +534,7 @@ function rateCacheKey(kind, key) {
     h ^= raw.charCodeAt(i);
     h = (h * 16777619) >>> 0;
   }
-  return RATE_CACHE_PREFIX + (kind === 'fm' ? 'fm:' : kind === 'al' ? 'al:' : 'mal:') + h.toString(36);
+  return RATE_CACHE_PREFIX + (kind === 'mal' ? 'mal:' : kind + ':') + h.toString(36);
 }
 
 async function rateCacheGet(env, key) {
@@ -669,103 +664,6 @@ async function handleMal(url, env) {
   return json(many, 200, { 'x-cw-cache': 'miss' });
 }
 
-/* ---- Filmarks：没有公开 API，只能抓页面。对方有 AWS WAF 防爬，被挡时如实返回 blocked ---- */
-function decodeEntities(str0) {
-  return String(str0)
-    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
-}
-function stripTags(str0) {
-  return decodeEntities(String(str0).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
-}
-function filmarksBlocked(status, text) {
-  if (status === 202 || status === 403 || status === 405) return true;
-  return /awsWaf|aws-waf|challenge-platform|captcha|verify you are human/i.test(text || '');
-}
-function parseFilmarksSearch(htmlText) {
-  var out = [], seen = {}, m;
-  var re = /<a\b[^>]*href="\/animes\/([0-9]+)(?:\?[^"]*)?"[^>]*>([\s\S]{0,800}?)<\/a>/g;
-  while ((m = re.exec(htmlText)) && out.length < 12) {
-    var id = Number(m[1]);
-    if (!id || seen[id]) continue;
-    var inner = m[2];
-    var title = '';
-    var tm = inner.match(/alt="([^"]{2,120})"/i) || inner.match(/title="([^"]{2,120})"/i);
-    if (tm) title = decodeEntities(tm[1]);
-    if (!title) title = stripTags(inner).slice(0, 120);
-    if (!title || title.length < 2) continue;
-    seen[id] = 1;
-    out.push({ id: id, title: title });
-  }
-  return out;
-}
-function parseFilmarksRating(htmlText) {
-  var m = htmlText.match(/"ratingValue"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?/);
-  if (m) return Number(m[1]);
-  m = htmlText.match(/itemprop="ratingValue"[^>]*content="([0-9]+(?:\.[0-9]+)?)"/i);
-  if (m) return Number(m[1]);
-  m = htmlText.match(/data-rating="([0-9]+(?:\.[0-9]+)?)"/i);
-  if (m) return Number(m[1]);
-  return null;
-}
-
-async function handleFilmarks(url, env) {
-  var id = (url.searchParams.get('id') || '').trim();
-  var q = (url.searchParams.get('q') || '').trim().slice(0, 80);
-  if (!id && !q) return json({ ok: false, error: '缺少 id 或 q' }, 400);
-  if (id && !/^[0-9]{1,9}$/.test(id)) return json({ ok: false, error: 'id 不合法' }, 400);
-
-  var cacheKey = rateCacheKey('fm', id ? ('id:' + id) : ('q:' + q.toLowerCase()));
-  var hit = await rateCacheGet(env, cacheKey);
-  if (hit) return json(hit, 200, { 'x-cw-cache': 'hit' });
-
-  var pages = id
-    ? ['https://filmarks.com/animes/' + id]
-    : ['https://filmarks.com/search/animes?q=' + encodeURIComponent(q),
-       'https://filmarks.com/search?q=' + encodeURIComponent(q) + '&target=animes'];
-
-  var lastError = 'Filmarks 请求失败';
-  for (var i = 0; i < pages.length; i++) {
-    var resp;
-    try {
-      resp = await wfetch(pages[i], {
-        headers: {
-          'user-agent': BROWSER_UA,
-          'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-          'accept-language': 'ja-JP,ja;q=0.9,en;q=0.6',
-          'cache-control': 'no-cache'
-        },
-        redirect: 'follow'
-      }, 9000);
-    } catch (e) {
-      lastError = '连不上 Filmarks：' + ((e && e.message) || e);
-      continue;
-    }
-    var text = '';
-    try { text = await resp.text(); } catch (e) { text = ''; }
-    if (filmarksBlocked(resp.status, text)) {
-      return json({ ok: false, blocked: true, error: 'Filmarks 有防爬校验（AWS WAF），服务端取不到' });
-    }
-    if (!resp.ok || !text) { lastError = 'Filmarks 返回 HTTP ' + resp.status; continue; }
-
-    if (id) {
-      var rate = parseFilmarksRating(text);
-      if (rate == null) { lastError = 'Filmarks 页面里没找到评分'; break; }
-      var one = { ok: true, id: Number(id), score: rate };
-      await rateCachePut(env, cacheKey, one, RATE_CACHE_TTL_FM);
-      return json(one, 200, { 'x-cw-cache': 'miss' });
-    }
-    var list = parseFilmarksSearch(text);
-    if (list.length) {
-      var many = { ok: true, list: list };
-      await rateCachePut(env, cacheKey, many, RATE_CACHE_TTL_FM);
-      return json(many, 200, { 'x-cw-cache': 'miss' });
-    }
-    lastError = 'Filmarks 搜索结果为空';
-  }
-  return json({ ok: false, error: lastError }, 502);
-}
-
 /* ==========================================================================
    路由
    ========================================================================== */
@@ -779,12 +677,9 @@ async function handleApi(request, env, ctx) {
     return handleBangumi(url.pathname.slice('/api/bangumi'.length) + (url.search || ''), env);
   }
 
-  /* ---- 看番页外部评分：MAL / AniList / Filmarks（公开只读） ---- */
+  /* ---- 看番页外部评分：MAL（公开只读） ---- */
   if (path === '/api/mal' && (method === 'GET' || method === 'HEAD')) {
     return handleMal(url, env);
-  }
-  if (path === '/api/filmarks' && (method === 'GET' || method === 'HEAD')) {
-    return handleFilmarks(url, env);
   }
 
   /* ---- 附件：公开读（通知/公共事务里带的图片、文档） ---- */
