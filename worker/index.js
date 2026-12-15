@@ -523,6 +523,8 @@ function publicPayload(doc) {
    接口（都是 GET，统一返回 { ok, ... }）：
      /api/mal?id=5114           { ok, id, title, score, scored_by }
      /api/mal?q=标题             { ok, list:[{ id, title, title_english, title_japanese, score }] }
+     /api/kitsu?q=标题            { ok, list:[{ id, canonicalTitle, titles }] }
+     /api/kitsu?id=1517           { ok, id, malId, anilistId }
    ========================================================================== */
 var RATE_CACHE_PREFIX = 'cw:rate:';
 var RATE_CACHE_TTL = 12 * 3600;       // MAL 评分缓存 12 小时
@@ -632,6 +634,61 @@ async function malPageScore(id) {
   } catch (e) { return null; }
 }
 
+/* ---- Kitsu：标题 → 外部 id 的桥（MAL / AniList id 映射）----
+   AniList 的标题搜索对日文原名命中很差（「プラスティック・メモリーズ」返回 0 条），
+   但 AniList 支持 Media(idMal:) 直查。Kitsu 搜索支持日文标题，且 mappings 给出
+   myanimelist/anime 与 anilist/anime 的 id，所以拿它当桥：
+     /api/kitsu?q=标题 → { ok, list:[{ id, canonicalTitle, titles }] }
+     /api/kitsu?id=1517 → { ok, id, malId, anilistId } */
+async function handleKitsu(url, env) {
+  var id = (url.searchParams.get('id') || '').trim();
+  var q = (url.searchParams.get('q') || '').trim().slice(0, 80);
+  if (!id && !q) return json({ ok: false, error: '缺少 id 或 q' }, 400);
+  if (id && !/^[0-9]{1,9}$/.test(id)) return json({ ok: false, error: 'id 不合法' }, 400);
+
+  var cacheKey = rateCacheKey('kit', id ? ('id:' + id) : ('q:' + q.toLowerCase()));
+  var hit = await rateCacheGet(env, cacheKey);
+  if (hit) return json(hit, 200, { 'x-cw-cache': 'hit' });
+
+  var upstream = id
+    ? 'https://kitsu.io/api/edge/anime/' + id + '/mappings'
+    : 'https://kitsu.io/api/edge/anime?filter%5Btext%5D=' + encodeURIComponent(q) +
+      '&page%5Blimit%5D=6&fields%5Banime%5D=titles,canonicalTitle';
+
+  var resp;
+  try {
+    resp = await wfetch(upstream, {
+      headers: { accept: 'application/vnd.api+json', 'user-agent': 'ClassWeb/1.0 (+https://leeyin.xyz)' }
+    }, 9000);
+  } catch (e) { return json({ ok: false, error: '连不上 Kitsu：' + ((e && e.message) || e) }, 502); }
+  if (!resp.ok) return json({ ok: false, error: 'Kitsu 返回 HTTP ' + resp.status }, 502);
+
+  var data = null;
+  try { data = await resp.json(); } catch (e) { data = null; }
+  if (!data) return json({ ok: false, error: 'Kitsu 返回不是 JSON' }, 502);
+
+  var out;
+  if (id) {
+    var malId = null, anilistId = null;
+    (data.data || []).forEach(function (m) {
+      var a = m.attributes || {};
+      if (a.externalSite === 'myanimelist/anime') malId = Number(a.externalId) || malId;
+      if (a.externalSite === 'anilist/anime') anilistId = Number(a.externalId) || anilistId;
+    });
+    out = { ok: true, id: Number(id), malId: malId, anilistId: anilistId };
+  } else {
+    out = { ok: true, list: (data.data || []).slice(0, 6).map(function (x) {
+      var a = x.attributes || {};
+      var t = a.titles || {};
+      var titles = {};
+      Object.keys(t).forEach(function (k) { if (t[k]) titles[k] = str(t[k], 120); });
+      return { id: Number(x.id), canonicalTitle: str(a.canonicalTitle, 120), titles: titles };
+    }) };
+  }
+  await rateCachePut(env, cacheKey, out, 7 * 24 * 3600);
+  return json(out, 200, { 'x-cw-cache': 'miss' });
+}
+
 async function handleMal(url, env) {
   var id = (url.searchParams.get('id') || '').trim();
   var q = (url.searchParams.get('q') || '').trim().slice(0, 80);
@@ -737,7 +794,10 @@ async function handleApi(request, env, ctx) {
     return handleBangumi(url.pathname.slice('/api/bangumi'.length) + (url.search || ''), env);
   }
 
-  /* ---- 看番页外部评分：MAL（公开只读）—— AniList 回 403（手动封了机房 IP），只能浏览器直连 ---- */
+  /* ---- 看番页外部评分：MAL / Kitsu 桥（公开只读）—— AniList 回 403（手动封了机房 IP），只能浏览器直连 ---- */
+  if (path === '/api/kitsu' && (method === 'GET' || method === 'HEAD')) {
+    return handleKitsu(url, env);
+  }
   if (path === '/api/mal' && (method === 'GET' || method === 'HEAD')) {
     return handleMal(url, env);
   }

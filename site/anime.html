@@ -4750,7 +4750,7 @@
             /** 季度/形态标记：第2期 / Season 2 / OVA / 剧场版… 用来区分同系列的不同季 */
             function seasonSignature(s) {
                 const t = (s || '').normalize('NFKC').toLowerCase();
-                if (/剧场版|劇場版|the\s*movie|\bmovie\b/.test(t)) return 'movie';
+                if (/剧场版|劇場版|映画|电影|電影|the\s*movie|\bmovie\b/.test(t)) return 'movie';
                 if (/\bova\b|\boav\b|\boad\b|特别篇|特別篇|番外/.test(t)) return 'ova';
                 if (/final\s*season|最终季|最終季|完結編|完结篇/.test(t)) return 'final';
                 const cn = t.match(/第([一二三四五六七八九十\d]+)[期季部]/);
@@ -4790,6 +4790,10 @@
                     const raw = clean(s);
                     const toks = raw.split(' ');
                     const res = [];
+                    /* 去掉开头泛型词：劇場版 CLANNAD / 映画 このすば 紅伝説 / 劇場版 SPY×FAMILY CODE: White
+                       → 只留作品名（Kitsu / MAL 对带「劇場版」前缀的整串经常搜不到） */
+                    const headless = raw.replace(/^(劇場版|剧场版|劇場|映画|电影|電影|特別篇|特别篇|TVSP|OVA|OAD)\s+/i, '').trim();
+                    if (headless && headless !== raw && headless.length >= 4) res.push(headless);
                     for (let drop = 1; drop <= Math.min(maxDrop, toks.length - 1); drop++) {
                         const kept = toks.slice(0, toks.length - drop).join(' ');
                         if (kept.length >= 4) res.push(kept);
@@ -4809,12 +4813,132 @@
             }
 
             /** MAL 搜索结果是罗马音标题，按正文匹配不上时：用「季号一致 + 查询词含假名 + 结果顺序」兜底 */
+            /* 类型标记是否兼容：完全相等，或一边 movie 一边没写（很多日语片名省略「劇場版」） */
+            function sigCompatible(a, b) {
+                return a === b || (a === 'movie' && b === '') || (b === 'movie' && a === '');
+            }
+
             function looseMalHit(list, anime, query) {
                 if (!KANA_RE.test(query || '')) return null;
                 const want = [anime.title_japanese, anime.title_english, anime.title]
                     .map(seasonSignature).find(Boolean) || '';
-                for (const it of (list || []).slice(0, 6)) {
-                    if (seasonSignature(it.title) === want) return it;
+                /* want 为空（标题里没有季/剧场版/OVA 标记）时不做罗马音兜底：
+                   以前直接拿 MAL 结果第一行，把「禁書目録 恩底弥翁的奇迹」配成芙莉莲、
+                   把「一拳超人 第二期」配成 2025 回顾特别篇，都是这么来的。
+                   want 非空时也不是见一个拿一个，而是挑「标题最短的同标记项」——
+                   「One Punch Man 2nd Season」比「…Ichigeki de Wakaru! 特别篇」更可能是正条目。 */
+                if (!want) return null;
+                let best = null, bestLen = Infinity;
+                for (const it of (list || []).slice(0, 8)) {
+                    if (seasonSignature(it.title) !== want) continue;
+                    const n = normalizeTitleForMatch(it.title).length;
+                    if (n < bestLen) { best = it; bestLen = n; }
+                }
+                return best;
+            }
+
+            /* ---------- Kitsu：标题 → MAL / AniList id 的桥 ----------
+               AniList 的 search 对日文原名经常 0 条（プラスティック・メモリーズ、
+               秒速5センチメートル 都搜不到），但 Kitsu 搜索支持日文，且 entries 的
+               mappings 带 myanimelist/anime 与 anilist/anime 的 id。
+               拿到 MAL id 后 AniList 可以 Media(idMal:) 精确直查，不再靠标题猜。 */
+            function kitsuTitlesOf(it) {
+                const t = it.titles || {};
+                return [it.canonicalTitle, t.en, t.en_jp, t.en_us, t.ja_jp, t.ja_jp_kanji].filter(Boolean);
+            }
+            async function kitsuSearchTitles(q) {
+                try {
+                    const r = await extGetJson(`/api/kitsu?q=${encodeURIComponent(q)}`);
+                    if (r && r.ok && r.list && r.list.length) return r.list;
+                } catch (e) { /* 走直连兜底 */ }
+                try {
+                    const resp = await fetch(`https://kitsu.io/api/edge/anime?filter%5Btext%5D=${encodeURIComponent(q)}&page%5Blimit%5D=6&fields%5Banime%5D=titles,canonicalTitle`, {
+                        headers: { accept: 'application/vnd.api+json' }, signal: bgmTimeout(8000)
+                    });
+                    if (!resp.ok) return [];
+                    const j = await resp.json();
+                    return (j.data || []).map(x => ({ id: Number(x.id), canonicalTitle: (x.attributes || {}).canonicalTitle || '', titles: (x.attributes || {}).titles || {} }));
+                } catch (e) { return []; }
+            }
+            async function kitsuMappings(id) {
+                try {
+                    const r = await extGetJson(`/api/kitsu?id=${id}`);
+                    if (r && r.ok) return r;
+                } catch (e) { /* 直连兜底 */ }
+                try {
+                    const resp = await fetch(`https://kitsu.io/api/edge/anime/${id}/mappings`, { headers: { accept: 'application/vnd.api+json' }, signal: bgmTimeout(8000) });
+                    if (!resp.ok) return null;
+                    const j = await resp.json();
+                    const out = { ok: true, id: id, malId: null, anilistId: null };
+                    (j.data || []).forEach(x => {
+                        const a = x.attributes || {};
+                        if (a.externalSite === 'myanimelist/anime') out.malId = Number(a.externalId) || out.malId;
+                        if (a.externalSite === 'anilist/anime') out.anilistId = Number(a.externalId) || out.anilistId;
+                    });
+                    return out;
+                } catch (e) { return null; }
+            }
+            /**
+             * 收集「罗马音 / 英文」搜索种子：AniList 的 search 对日文原名命中很差，
+             * 但 Kitsu 搜索支持日文，返回条目的 titles 里有 en_jp（罗马音）与 en；
+             * MAL 搜索页的结果本身就是罗马音。拿这些拉丁字母标题去问 AniList，
+             * 再用原候选（日文/中文/英文）去匹配结果（AniList 每条都带 native 标题）。
+             */
+            async function collectRomajiSeeds(anime) {
+                const seeds = [], seen = new Set();
+                const add = (x) => {
+                    const t = String(x || '').replace(/\s+/g, ' ').trim();
+                    if (t.length < 2 || KANA_RE.test(t)) return;       // 只要拉丁字母
+                    const k = t.toLowerCase();
+                    if (!seen.has(k)) { seen.add(k); seeds.push(t); }
+                };
+                const qs = titleSearchQueries(anime).slice(0, 3);
+                /* ① MAL 搜索页：返回的本来就是罗马音，相关度排序通常最靠谱 */
+                for (const q of qs.slice(0, 2)) {
+                    try {
+                        const r = await extGetJson(`/api/mal?q=${encodeURIComponent(q)}`);
+                        ((r && r.list) || []).slice(0, 3).forEach(it => add(it.title));
+                    } catch (e) { /* Jikan/MAL 暂时取不到就跳 */ }
+                    if (seeds.length >= 4) break;
+                }
+                /* ② Kitsu：支持日文，补 MAL 搜不到的条目（秒速5 / 高木 OVA 这类 MAL 搜 0 条的） */
+                if (seeds.length < 4) {
+                    for (const q of qs) {
+                        const list = await kitsuSearchTitles(q);
+                        list.slice(0, 2).forEach(it => {
+                            const t = it.titles || {};
+                            add(it.canonicalTitle); add(t.en_jp); add(t.en);
+                        });
+                        if (seeds.length >= 5) break;
+                    }
+                }
+                return seeds.slice(0, 6);
+            }
+
+            /** 用罗马音种子去 AniList 搜，再用原候选标题匹配；命中返回 {id, idMal, score, titles} */
+            async function resolveAnilistBySeeds(anime) {
+                const cands = scoreTitleCandidates(anime);
+                const seeds = await collectRomajiSeeds(anime);
+                for (const seed of seeds) {
+                    const ck = 'q:' + seed.toLowerCase();
+                    let list = alCacheGet(ck);
+                    if (!list) {
+                        try {
+                            const j = await anilistGraphQL(ANILIST_QUERY_SEARCH, { search: seed });
+                            list = ((j && j.data && j.data.Page && j.data.Page.media) || []).map(m => ({
+                                id: m.id, idMal: m.idMal,
+                                score: m.averageScore != null ? m.averageScore / 10 : null,
+                                titles: m.title,
+                            }));
+                            alCachePut(ck, list);
+                        } catch (e) {
+                            if (/429|限流/.test(e.message || '')) throw e;
+                            console.warn('[评分] AniList 种子搜索失败:', e.message);
+                            continue;
+                        }
+                    }
+                    const hit = pickBestTitleMatch(list, cands, it => extAnilistTitles(it.titles));
+                    if (hit) return hit;
                 }
                 return null;
             }
@@ -4839,6 +4963,10 @@
                         const itemSig = seasonSignature(raw);
                         for (let i = 0; i < targets.length; i++) {
                             const target = targets[i];
+                            /* 季/类型标记必须一致：TV 不能顶剧场版、第二季不能顶第三季、
+                               正篇不能顶 OVA/特别篇（放宽 movie ↔ 无标记 会把「剧场版 CLANNAD」
+                               认成 TV，所以不放宽；之前以一一条例踩过的坑） */
+                            if (itemSig !== targetSigs[i]) continue;
                             const exact = cand === target;
                             // 互相包含才算「近似」，而且长度要相当：否则
                             // 「Summer Pockets」会把「Summer Pockets 空門蒼編」这种角色篇章
@@ -4848,7 +4976,8 @@
                             const near = !exact
                                 && (cand.includes(target) || target.includes(cand))
                                 && shorter >= 4
-                                && longer <= shorter * 1.35 + 2;
+                                && longer <= shorter * 1.35 + 2
+                                && shorter >= longer * 0.68;   // 长度要相当：挡掉拿父条目（86）匹配带季/篇的子条目
                             if (!exact && !near) continue;
                             // 候选越靠前越可信；同等条件下取更长的匹配
                             let rank = (exact ? 100 : 0) + (targets.length - i) * 10 + Math.min(cand.length, 20);
@@ -5109,8 +5238,10 @@
                ============================================================== */
             const EXT_SCORE_TIMEOUT = 9000;
             let anilistDownUntil = 0;   // AniList 直连失败（网络）后短时间冷却，别一条条白等超时
-            let alLastReqAt = 0;        // 上一次 AniList 请求时间：用来限速（AniList 约 90 次/分钟）
-            const AL_MIN_GAP = 850;     // 客户端至少隔 0.85s → 约 70 次/分钟，留余量
+            let alLastReqAt = 0;        // 上一次 AniList 请求时间（用于最小间隔）
+            let AL_MIN_GAP = 2300;      // 实测 AniList 现在是 30 次/分钟（x-ratelimit-limit），默认每次隔 2.3s
+            let alRemaining = null;     // 响应头 x-ratelimit-remaining：剩余配额
+            let alResetAt = 0;          // 响应头 x-ratelimit-reset：窗口重置时间（秒 → 毫秒）
             const AL_CACHE_KEY = 'anime_al_cache_v1';
             const AL_CACHE_TTL = 12 * 3600 * 1000;
             let alCache = (function(){ try { return JSON.parse(localStorage.getItem(AL_CACHE_KEY)) || {}; } catch(e) { return {}; } })();
@@ -5143,15 +5274,37 @@
             }
 
             const ANILIST_QUERY_BY_ID = 'query ($id: Int) { Media(id: $id, type: ANIME) { id idMal averageScore title { romaji english native userPreferred } } }';
+            /* AniList 的标题搜索对日文原名命中很差（如「プラスティック・メモリーズ」返回 0 条），
+               但支持直接用 MAL 的 id 查（idMal）——本地有 mal_real_id 时优先走这条，最准也最省额度 */
+            const ANILIST_QUERY_BY_MAL = 'query ($idMal: Int) { Media(idMal: $idMal, type: ANIME) { id idMal averageScore title { romaji english native userPreferred } } }';
             const ANILIST_QUERY_SEARCH = 'query ($search: String) { Page(page: 1, perPage: 8) { media(search: $search, type: ANIME) { id idMal averageScore title { romaji english native userPreferred } } } }';
 
             /**
              * AniList GraphQL 直连（浏览器端 CORS 是放开的）。
              * 不走 Worker 中转：AniList 对 Cloudflare Worker 的出站请求回 403，实测走不通。
              */
+            function alReadRateHeaders(resp) {
+                try {
+                    const lim = resp.headers.get('x-ratelimit-limit');
+                    const rem = resp.headers.get('x-ratelimit-remaining');
+                    const rst = resp.headers.get('x-ratelimit-reset');
+                    if (lim != null && isFinite(Number(lim)) && Number(lim) > 0) {
+                        /* 按上游给的额度算间隔，多留 15% 余量（实测 limit = 30 次/分钟） */
+                        AL_MIN_GAP = Math.ceil(60000 / Number(lim) * 1.15);
+                    }
+                    if (rem != null && isFinite(Number(rem))) alRemaining = Number(rem);
+                    if (rst != null && isFinite(Number(rst)) && Number(rst) > 0) alResetAt = Number(rst) * 1000;
+                } catch (e) { /* 读不到头就按默认节奏 */ }
+            }
+
             async function anilistGraphQL(query, variables) {
                 if (Date.now() < anilistDownUntil) throw new Error('AniList 暂时不可用，稍后重试');
                 const send = async () => {
+                    /* 配额快用完：等到窗口重置再发，别硬撞 429 */
+                    if (alRemaining != null && alRemaining <= 1 && alResetAt > Date.now()) {
+                        await alSleep(Math.min(alResetAt - Date.now() + 400, 35000));
+                        alRemaining = null;
+                    }
                     const wait = alLastReqAt + AL_MIN_GAP - Date.now();
                     if (wait > 0) await alSleep(wait);
                     alLastReqAt = Date.now();
@@ -5159,24 +5312,30 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', accept: 'application/json' },
                         body: JSON.stringify({ query: query, variables: variables || {} }),
-                        signal: bgmTimeout(8000),
+                        signal: bgmTimeout(10000),
                     });
                 };
-                let resp;
-                try {
-                    resp = await send();
-                } catch (e) {
-                    /* 连不上或超时：这个网络到 AniList 暂时不通，短冷却避免每条都白等 */
-                    anilistDownUntil = Date.now() + 30 * 1000;
-                    throw e;
-                }
-                if (resp.status === 429) {
-                    /* 被限流（批量时最容易撞）：按 Retry-After 或 3 秒等一下重试一次 */
-                    const ra = Number(resp.headers.get('retry-after'));
-                    const waitMs = Math.min(Math.max((isFinite(ra) && ra > 0 ? ra : 3), 1), 12) * 1000;
+                let resp = null;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    try {
+                        resp = await send();
+                    } catch (e) {
+                        /* 连不上或超时：这个网络到 AniList 暂时不通，短冷却避免每条都白等 */
+                        anilistDownUntil = Date.now() + 30 * 1000;
+                        throw e;
+                    }
+                    alReadRateHeaders(resp);
+                    if (resp.status !== 429) break;
+                    /* 429：等到窗口重置（reset 是秒级时间戳）；拿不到就退避等 10s / 20s */
+                    const rst = Number(resp.headers.get('x-ratelimit-reset'));
+                    const waitMs = (isFinite(rst) && rst > 0)
+                        ? Math.min(Math.max(rst * 1000 - Date.now() + 600, 1500), 35000)
+                        : 10000 * (attempt + 1);
+                    alRemaining = 0;
                     await alSleep(waitMs);
-                    try { resp = await send(); } catch (e) { anilistDownUntil = Date.now() + 30 * 1000; throw e; }
+                    alLastReqAt = Date.now();
                 }
+                if (resp && resp.status === 429) throw new Error('AniList 限流（429），稍后再试');
                 if (!resp.ok) throw new Error('HTTP ' + resp.status);
                 const j = await resp.json();
                 if (j && j.errors && j.errors.length) throw new Error(j.errors[0].message || 'GraphQL error');
@@ -5214,6 +5373,29 @@
                         }
                     } catch (e) {
                         console.warn('[评分] AniList 按 id 查询失败:', e.message);
+                        if (/429|限流/.test(e.message || '')) return out;   // 限流：本轮先跳过，下次再试（不写时间戳）
+                    }
+                }
+                if (anime.mal_real_id) {
+                    const ck = 'mal:' + anime.mal_real_id;
+                    try {
+                        let m = alCacheGet(ck);
+                        if (!m) {
+                            const j = await anilistGraphQL(ANILIST_QUERY_BY_MAL, { idMal: anime.mal_real_id });
+                            responded = true;
+                            const raw = j && j.data && j.data.Media;
+                            m = raw ? { id: raw.id, idMal: raw.idMal, score: raw.averageScore != null ? raw.averageScore / 10 : null } : null;
+                            alCachePut(ck, m);
+                        } else {
+                            responded = true;
+                        }
+                        if (m) {
+                            apply(m);
+                            if (out.score != null) return out;
+                        }
+                    } catch (e) {
+                        console.warn('[评分] AniList 按 MAL id 查询失败:', e.message);
+                        if (/429|限流/.test(e.message || '')) return out;
                     }
                 }
                 const cands = scoreTitleCandidates(anime);
@@ -5239,6 +5421,7 @@
                         if (hit) { apply(hit); return out; }
                     } catch (e) {
                         console.warn('[评分] AniList 搜索失败:', e.message);
+                        if (/429|限流/.test(e.message || '')) break;       // 限流：剩下的查询词先别发了
                     }
                 }
                 if (responded) out.definitive = true;   // 问过了，只是没匹配上
@@ -5304,12 +5487,35 @@
              * 拿到了答复（哪怕是「确实没这个条目」）才写时间戳，避免每次都重查。
              */
             async function refreshExternalScores(anime) {
+                const res = { mal: 0, anilist: 0, count: 0 };
+                const now = Date.now();
+
+                /* 还没有 AniList 分数的条目：先走「罗马音种子 → AniList 搜索 → 原名匹配」，
+                   命中后顺手用 AniList 的 idMal 校正 mal_real_id（旧数据里曾配错过 MAL id） */
+                let preAl = null;
+                if (anime.anilist_score == null) {
+                    try { preAl = await resolveAnilistBySeeds(anime); }
+                    catch (e) { console.warn('[评分] AniList 种子解析失败:', e.message); }
+                    if (preAl) {
+                        if (preAl.id) anime.anilist_id = preAl.id;
+                        if (preAl.idMal && preAl.idMal !== anime.mal_real_id) {
+                            anime.mal_real_id = preAl.idMal;
+                            anime.mal_score = null; anime.mal_last_updated = 0;
+                        }
+                        if (preAl.score != null) {
+                            anime.anilist_score = preAl.score;
+                            anime.anilist_last_updated = now;
+                            res.anilist = 1; res.count++;
+                        }
+                    }
+                }
+
                 const [mal, al] = await Promise.all([
                     fetchMalScore(anime).catch(() => null),
-                    fetchAnilistScore(anime).catch(() => null),
+                    preAl
+                        ? Promise.resolve({ score: preAl.score, id: preAl.id, idMal: preAl.idMal, definitive: true })
+                        : fetchAnilistScore(anime).catch(() => null),
                 ]);
-                const now = Date.now();
-                const res = { mal: 0, anilist: 0, count: 0 };
 
                 /* Jikan 挂了的时候 MAL 按标题搜不到 id；AniList 一般能带回 idMal，拿它再查一次 MAL */
                 let malFinal = mal;
@@ -5328,7 +5534,7 @@
                     if (malFinal.score != null) { anime.mal_score = malFinal.score; res.mal = 1; res.count++; }
                     anime.mal_last_updated = now;
                 }
-                if (al && al.definitive) {
+                if (al && al.definitive && !preAl) {
                     if (al.id) anime.anilist_id = al.id;
                     if (al.idMal && !anime.mal_real_id) anime.mal_real_id = al.idMal;   // 顺手存下 MAL id，下次少搜一次
                     if (al.score != null) { anime.anilist_score = al.score; res.anilist = 1; res.count++; }
