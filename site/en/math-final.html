@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高数 B1 期末复习 · 考试情报 / 五章考点 / 必背速查 / 真题演练 / 7 天冲刺</title>
+<meta name="description" content="深圳技术大学高等数学 B1 期末复习站：按教学大纲与同济第八版课件整理 5 章 24 节考点、典型例题与易错点，配必背公式速查（可遮住自测）、2026 期中真题与第一章小测（可判分）、7 天冲刺打卡计划。">
+<meta name="theme-color" content="#060d1a">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232f63f6%27%2F%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%237b7bff%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%231fc7ae%27%2F%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%27c%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Cpath%20d%3D%27M-8%2042%20L64%204%20L64%20-8%20L-8%2030%20Z%27%20fill%3D%27%23fff%27%20fill-opacity%3D%27.10%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%27.9%27%20y%3D%27.9%27%20width%3D%2762.2%27%20height%3D%2762.2%27%20rx%3D%2714.2%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.26%27%20stroke-width%3D%271.2%27%2F%3E%3Cg%20transform%3D%27translate%2832%2032%29%20scale%281.16%29%20translate%28-32%20-32%29%27%3E%3Cpath%20d%3D%27M32%2021.8c-4.4-3.2-8.8-4.3-13.2-3.9a1.4%201.4%200%200%200-1.3%201.4v25.1c0%201%20.9%201.7%201.9%201.6%203.9-.3%207.9.7%2011.4%203.1.7.5%201.7.5%202.4%200%203.5-2.4%207.5-3.4%2011.4-3.1%201%20.1%201.9-.6%201.9-1.6V19.3c0-.7-.6-1.3-1.3-1.4-4.4-.4-8.8.7-13.2%203.9z%27%20fill%3D%27%23fff%27%20fill-opacity%3D%27.97%27%2F%3E%3Cpath%20d%3D%27M32%2024.8v23.8%27%20stroke%3D%27%233d6bd6%27%20stroke-opacity%3D%27.4%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<script src="../js/boot.js"></script>
+<link rel="stylesheet" href="../acm/assets/shell.css">
+<link rel="stylesheet" href="../acm/assets/content.css">
+<link rel="stylesheet" href="./ex.css">
+<link rel="stylesheet" href="./math.css">
+<link rel="stylesheet" href="./math-final.css">
+</head>
+<body data-book="mathfinal">
+<div class="app">
+  <aside class="side" id="side">
+    <div class="side-top">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark is-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6.5c-1.75-1.3-3.5-1.85-5.3-1.65a.95.95 0 0 0-.85.95v9.9c0 .62.53 1.09 1.15 1.02 1.55-.16 3.1.28 4.45 1.24.32.23.74.23 1.06 0 1.35-.96 2.9-1.4 4.45-1.24.62.07 1.15-.4 1.15-1.02 V5.8a.95.95 0 0 0-.85-.95c-1.8-.2-3.55.35-5.3 1.65z" fill="currentColor" fill-opacity=".96"/><path d="M12 7.7v9.4" stroke="rgba(20,40,90,.45)" stroke-width="1" stroke-linecap="round"/></svg></span>
+        <span class="brand-txt"><b>课程学习站</b><small>高等数学 · 期末复习</small></span>
+      </a>
+      <button class="side-x" id="sideX" type="button" aria-label="收起侧栏">✕</button>
+    </div>
+    <div class="side-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="sideSearch" type="search" placeholder="搜章节、公式、易错点…" autocomplete="off" aria-label="搜索">
+      <kbd>Ctrl K</kbd>
+    </div>
+    <nav class="side-nav" id="nav" aria-label="本页目录">
+<div class="nv-mod" data-mod="final">
+<button class="nv-h" type="button" data-fold="final"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><b>高数 B1 期末</b><em>9</em></button>
+<div class="nv-list">
+<div class="nv-grp">总览</div>
+<a class="nv-i" href="#overview" data-unit="overview"><span class="no">00</span><span class="tt">考试情报 · 范围与分值</span><span class="mk"></span></a>
+<div class="nv-grp">五章 · 按大纲逐节</div>
+<a class="nv-i" href="#ch1" data-unit="ch1"><span class="no">01</span><span class="tt">函数与极限</span><span class="mk"></span></a>
+<a class="nv-i" href="#ch2" data-unit="ch2"><span class="no">02</span><span class="tt">导数与微分</span><span class="mk"></span></a>
+<a class="nv-i" href="#ch3" data-unit="ch3"><span class="no">03</span><span class="tt">中值定理与导数应用</span><span class="mk"></span></a>
+<a class="nv-i" href="#ch4" data-unit="ch4"><span class="no">04</span><span class="tt">不定积分</span><span class="mk"></span></a>
+<a class="nv-i" href="#ch5" data-unit="ch5"><span class="no">05</span><span class="tt">定积分</span><span class="mk"></span></a>
+<div class="nv-grp">冲刺工具</div>
+<a class="nv-i" href="#formulas" data-unit="formulas"><span class="no">F</span><span class="tt">必背速查 · 可遮住自测</span><span class="mk"></span></a>
+<a class="nv-i" href="#drill" data-unit="drill"><span class="no">D</span><span class="tt">真题演练 · 期中 + 小测</span><span class="mk"></span></a>
+<a class="nv-i" href="#plan" data-unit="plan"><span class="no">P</span><span class="tt">7 天冲刺计划 · 打卡</span><span class="mk"></span></a>
+</div></div>
+<div class="nv-mod fold" data-mod="more"><button class="nv-h" type="button" data-fold="more"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><b>高数其他页面</b><em>3</em></button><div class="nv-list"><div class="nv-grp">配套资料</div><a class="nv-i" href="./math.html"><span class="no">M</span><span class="tt">高数讲解 · 13 章</span><span class="mk"></span></a><a class="nv-i" href="./math-formula.html"><span class="no">F</span><span class="tt">公式总表 · 248 条</span><span class="mk"></span></a><a class="nv-i" href="./math750.html"><span class="no">7</span><span class="tt">750 题 · 分章练习</span><span class="mk"></span></a></div></div>
+    </nav>
+    <div class="side-foot">
+      <div class="pg-t"><span>本页已学</span><b id="pgNum">0 / 9</b></div>
+      <div class="pg-bar"><i id="pgBar"></i></div>
+      <div class="side-tools">
+        <a class="mini-btn" href="./math.html">高数讲解</a>
+        <a class="mini-btn" href="./math-formula.html">公式总表</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top" id="top">
+      <button class="burger" id="burger" type="button" aria-label="打开目录">☰</button>
+      <div class="crumb"><a href="./index.html">课程学习站</a><span class="sep">/</span><span class="cur">高数 B1 期末复习</span></div>
+      <div class="top-r">
+        <a class="top-btn home-btn" href="../index.html" title="回到网站主页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6"/><path d="M6.4 9.4V19a1 1 0 0 0 1 1h3.1v-4.6h3v4.6h3.1a1 1 0 0 0 1-1V9.4"/></svg><span class="tl">返回主页</span></a>
+        <button class="top-btn" id="themeBtn" type="button" title="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="3.6"/></svg><span class="tl">浅色</span></button>
+        <a class="top-btn mf-toplink" href="./math.html"><span class="tl">高数讲解</span></a>
+        <a class="top-btn mf-toplink" href="./math-formula.html"><span class="tl">公式总表</span></a>
+        <a class="top-btn mf-toplink" href="./math750.html"><span class="tl">750 题</span></a>
+      </div>
+    </header>
+
+    <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+    <div class="scroll" id="scroll">
+      <div class="readbar"><i id="readBar"></i></div>
+      <div class="view">
+        <div class="stage">
+          <article class="doc doc-study" id="doc">
+<header class="doc-head">
+  <div class="eyebrow">课程学习站 · 高等数学 B1 · 期末复习</div>
+  <h1>高数 B1 期末复习<span class="hno">5 章 · 24 节</span></h1>
+  <p class="lede">按 2026 级《高等数学 B1》教学大纲（IB00046）、同济第八版课件（第 1–5 章）、2026 期中真题与第一章小测整理。先看「考试情报」弄清考什么、不考什么，再按章过考点与例题；公式能遮住自测，真题能点选项判分，进度只存在这台设备。期末占总评 <b>60%</b>，其中第 4、5 章是期中之后新增、只在期末考的部分。</p>
+  <div class="chips">
+    <span class="chipk"><b>5</b> 章 · <b>24</b> 节</span>
+    <span class="chipk"><b>155</b> 条考点</span>
+    <span class="chipk"><b>50</b> 道例题</span>
+    <span class="chipk"><b>22</b> 道自测</span>
+    <span class="chipk"><b>25</b> 道真题 / 小测</span>
+    <span class="chipk lv">期末占总评 60%</span>
+    <a class="chipk lv" href="#drill">去做真题</a>
+    <a class="chipk lv" href="#formulas">背公式</a>
+  </div>
+</header>
+<section class="unit mth" id="overview" data-unit="overview" data-title="考试情报">
+<div class="uhead">
+  <div class="uno">00</div>
+  <div class="ut"><h2 class="u2t">考试情报<span class="uzh">总览 · 备考先看这页</span></h2>
+  <p class="usub">依据：教学大纲 2026-09-10 修订版 · 同济第八版课件 1–5 章 · 2026 期中真题及参考答案 · 第一章小测答案</p></div>
+  <div class="ubadges"><button class="btn-done" type="button" data-unit="overview">标记已学</button></div>
+</div>
+<p class="lead">先看这一页，再决定时间怎么花。下面四块分别是：课程与考试规则、期末到底考到哪、期中卷怎么出题、以及按剩余天数排的三轮路线。所有条目都能在页面里找到落点，不用另翻资料。</p><div class="mod">
+<h3><span class="mtag">M1</span>课程档案与考试规则<span class="msub">数字来自教学大纲（2026-09-10 修订）</span></h3>
+<div class="sect-h" id="ov-m1">课程档案<span class="pgx">学分 · 学时 · 成绩构成</span></div><div class="mf-kpis"><div class="mf-kpi"><div class="k">课程档案</div><div class="v">高等数学 B1 <em>IB00046</em></div><div class="d">4 学分 · 72 学时 · 人工智能学院开课 · 2026 级微电子/机械/新能源/药学等专业 · 教材：同济《高等数学（第八版）》2023</div></div><div class="mf-kpi"><div class="k">期末占比</div><div class="v">总评的 <em>60%</em></div><div class="d">总评 = 平时 20% + 随堂检测 5% + 期中 15% + 期末 60%；期末是占比最大、也最能拉开差距的一项</div></div><div class="mf-kpi"><div class="k">期末范围</div><div class="v">第 1–5 章 · <em>24 节</em></div><div class="d">第 1 章 9 节、第 2 章 5 节、第 3 章 4 节、第 4 章 3 节、第 5 章 3 节（按教学大纲列出的节次）</div></div><div class="mf-kpi"><div class="k">期中卷面结构</div><div class="v">100 分 · <em>4 种题型</em></div><div class="d">判断 8 分（4×2）+ 单选 16 分（4×4）+ 填空 20 分（5×4）+ 计算与证明 56 分；客观 44 分、主观 56 分</div></div></div><div class="callout ok"><p><b>总评怎么算：</b>平时 20% + 随堂检测 5% + 期中 15% + 期末 60%。期末 60 分是单项最大权重；期中 15 分已经盖棺，复习的重心全部放在期末。</p></div>
+</div><div class="mod">
+<h3><span class="mtag">M2</span>期末范围：第 1–5 章，24 节<span class="msub">一张图 + 大纲要求分层 + 明确不考的内容</span></h3>
+<div class="sect-h" id="ov-m2">范围与要求<span class="pgx">按教学大纲逐章整理</span></div><figure class="mf-map"><svg viewBox="0 0 760 336" role="img" aria-label="高数 B1 五章关系图：函数与极限到导数与微分、中值定理与应用，导数逆运算得到不定积分与定积分；下半区两章期中未考"><defs><marker id="mfArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0.6 L7.4,4 L0,7.4" fill="none" stroke="var(--ink-4)" stroke-width="1.4"/></marker><marker id="mfArrowHot" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0.6 L7.4,4 L0,7.4" fill="none" stroke="var(--accent)" stroke-width="1.4"/></marker><marker id="mfArrowNew" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0.6 L7.4,4 L0,7.4" fill="none" stroke="var(--teal)" stroke-width="1.4"/></marker></defs><rect class="cm-zone" x="8" y="8" width="744" height="152" rx="13"/><text class="cm-lb" x="22" y="28">期中已考 · 第 1–3 章（卷面 100 分）</text><rect class="cm-zone" x="8" y="176" width="744" height="152" rx="13"/><text class="cm-lb new" x="738" y="196" text-anchor="end">期中之后才学 · 只在期末考（第 4–5 章）</text><rect class="cm-box hot" x="24" y="48" width="196" height="74" rx="11"/><text class="cm-no hot" x="38" y="69">01</text><text class="cm-t" x="38" y="92">函数与极限</text><text class="cm-s" x="38" y="111">极限定义 · 计算 · 连续</text><rect class="cm-box hot" x="282" y="48" width="196" height="74" rx="11"/><text class="cm-no hot" x="296" y="69">02</text><text class="cm-t" x="296" y="92">导数与微分</text><text class="cm-s" x="296" y="111">定义 · 求导 · 高阶 · 微分</text><rect class="cm-box hot" x="540" y="48" width="196" height="74" rx="11"/><text class="cm-no hot" x="554" y="69">03</text><text class="cm-t" x="554" y="92">中值定理与导数应用</text><text class="cm-s" x="554" y="111">洛必达 · 单调 · 凹凸 · 极值</text><path class="cm-ar hot" d="M220 85 H276"/><text class="cm-lb hot" x="248" y="77" text-anchor="middle">极限</text><text class="cm-lb hot" x="248" y="100" text-anchor="middle">增量比</text><path class="cm-ar hot" d="M478 85 H534"/><text class="cm-lb hot" x="506" y="77" text-anchor="middle">用导数</text><text class="cm-lb hot" x="506" y="100" text-anchor="middle">研究函数</text><rect class="cm-box new" x="282" y="212" width="196" height="74" rx="11"/><text class="cm-no new" x="296" y="233">04</text><text class="cm-t" x="296" y="256">不定积分</text><text class="cm-s" x="296" y="275">原函数 · 换元 · 分部</text><rect class="cm-box new" x="540" y="212" width="196" height="74" rx="11"/><text class="cm-no new" x="554" y="233">05</text><text class="cm-t" x="554" y="256">定积分</text><text class="cm-s" x="554" y="275">N-L 公式 · 变上限 · 换元换限</text><path class="cm-ar new" d="M380 122 V206"/><text class="cm-lb new" x="388" y="158">逆运算：已知导数</text><text class="cm-lb new" x="388" y="174">求原函数</text><path class="cm-ar new" d="M478 249 H534"/><text class="cm-lb new" x="506" y="241" text-anchor="middle">N-L 公式</text><text class="cm-lb new" x="506" y="264" text-anchor="middle">（原函数代端点）</text><path class="cm-ar hot" d="M638 286 V316 H122 V128" stroke-dasharray="6 4"/><text class="cm-lb hot" x="380" y="310" text-anchor="middle">定积分的定义 = 和式极限 → 回到第 1 章</text></svg><figcaption>上半区是期中卷面已经考过的三章：第 1 章 36 分、第 2 章 32 分、第 3 章 32 分；下半区两章期中没考，只在期末出现，是这次复习真正的增量。箭头上的字是逻辑关系——导数由极限定义，中值定理用导数研究整段函数，不定积分是导数的逆运算，定积分靠 N-L 公式接回原函数，而定积分自己的定义又回到了和式极限。把这张图理顺，公式就不再是散的。</figcaption></figure><h4 class="mf-sub">大纲把每一章的要求分成三档</h4><table class="sectbl"><colgroup><col style="width:26%"><col style="width:39%"><col style="width:35%"></colgroup><thead><tr><th>节</th><th>必须会</th><th>期末怎么考</th></tr></thead><tbody><tr><td><b>第 1 章 函数与极限</b><span class="pg">9 节 · 36 分</span></td><td>极限运算法则；两个重要极限与等价无穷小求极限；用定义算/证简单极限</td><td><b>理解</b>：数列与函数极限定义、无穷小/无穷大、无穷小比较<br><b>了解</b>：极限存在准则、反函数与复合函数、初等函数连续性</td></tr><tr><td><b>第 2 章 导数与微分</b><span class="pg">5 节 · 32 分</span></td><td>求导法则；初等、复合、隐函数、参数方程求导；初等函数高阶导</td><td><b>理解</b>：导数定义、高阶导定义、几何意义<br><b>了解</b>：微分概念与微分公式、运算法则</td></tr><tr><td><b>第 3 章 中值定理与导数应用</b><span class="pg">4 节 · 32 分</span></td><td>洛必达法则；极值、最值；单调性、凹凸性；中值定理的应用（证明）</td><td><b>理解</b>：极值/最值、单调、凹凸概念<br><b>了解</b>：中值定理的陈述与证明</td></tr><tr><td><b>第 4 章 不定积分</b><span class="pg">3 节 · 期中未考</span></td><td>不定积分性质；第一类换元（凑微分）；分部积分</td><td><b>理解</b>：不定积分概念、原函数关系<br><b>了解</b>：第二类换元、基本积分表（但做题必须熟）</td></tr><tr><td><b>第 5 章 定积分</b><span class="pg">3 节 · 期中未考</span></td><td>定积分性质；牛顿–莱布尼茨公式；换元与分部；积分上限函数求导</td><td><b>理解</b>：定积分概念、与不定积分的差异<br><b>了解</b>：积分中值定理的证明</td></tr></tbody></table><h4 class="mf-sub">明确不在这张卷子里的内容</h4><ul><li><b>第 3 章</b>：3.3 泰勒公式、3.6 函数图形描绘、3.7 曲率 —— 大纲的第三章只有 3.1、3.2、3.4、3.5 四节，课件与作业也止于 3.5。</li><li><b>第 4 章</b>：4.4 有理函数积分（大纲只列 4.1–4.3）；但简单的拆项、配方仍要会，它们出现在 4.1–4.2 的例题里。</li><li><b>第 5 章</b>：5.4 反常积分、5.5 定积分的应用（面积/体积/物理）都不在大纲里；第 6 章起的多元函数、级数、微分方程属 B2。</li></ul><div class="mf-note"><b>说明：</b>本页按教学大纲列出的节次与 2026 年实际课件整理。若任课老师在考前给出更细的范围或题型，以老师通知为准；多学的内容不亏，但别把时间花在不考的大块上。</div>
+</div><div class="mod">
+<h3><span class="mtag">M3</span>期中卷告诉我们怎么考<span class="msub">100 分拆到 17 道题，反推期末的出题习惯</span></h3>
+<div class="sect-h" id="ov-m3">分值分布与考点映射<span class="pgx">2026 高数 B1 期中真题</span></div><h4 class="mf-sub">期中卷面各章分值</h4><div class="mf-bars"><div class="mf-bar"><b>第 1 章 函数与极限</b><span class="tr"><i style="width:36%"></i></span><span class="val">36 分</span></div><div class="mf-bar"><b>第 2 章 导数与微分</b><span class="tr"><i style="width:32%"></i></span><span class="val">32 分</span></div><div class="mf-bar"><b>第 3 章 中值定理与应用</b><span class="tr"><i style="width:32%"></i></span><span class="val">32 分</span></div><div class="mf-bar"><b>第 4 章 不定积分</b><span class="tr"><i class="z" style="width:100%"></i></span><span class="val">期中未考</span></div><div class="mf-bar"><b>第 5 章 定积分</b><span class="tr"><i class="z" style="width:100%"></i></span><span class="val">期中未考</span></div></div><p class="mf-memo-tip">统计口径：按题目主要考点归章；「选 2」同时考第 1 章（有界与收敛）和第 2 章（可导与连续），4 分计入第 2 章。第 4、5 章期中没有考，期末的范围包含它们。</p><h4 class="mf-sub">17 道题逐一拆开</h4><table class="sectbl"><colgroup><col style="width:8%"><col style="width:35%"><col style="width:24%"><col style="width:10%"><col style="width:7%"><col style="width:16%"></colgroup><thead><tr><th>题号</th><th>这道题考什么</th><th>对应考点</th><th>章节</th><th>分值</th><th>回看</th></tr></thead><tbody><tr><td><a class="qref" href="#mid-t1">判&nbsp;1</a></td><td>有界数列一定收敛</td><td>1.2 收敛数列的有界性</td><td>第 1 章</td><td><b>2</b></td><td><a href="#ch1-s2">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-t2">判&nbsp;2</a></td><td>连续 ⇒ 可导</td><td>2.1 可导与连续的关系</td><td>第 2 章</td><td><b>2</b></td><td><a href="#ch2-s1">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-t3">判&nbsp;3</a></td><td>收敛 − 发散必发散</td><td>1.2 收敛数列的运算性质</td><td>第 1 章</td><td><b>2</b></td><td><a href="#ch1-s2">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-t4">判&nbsp;4</a></td><td>f′(x₀)=0 ⇒ 极值点</td><td>3.5 极值的必要条件（反例 x³）</td><td>第 3 章</td><td><b>2</b></td><td><a href="#ch3-s5">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-o1">选&nbsp;1</a></td><td>与 x² 等价的无穷小</td><td>1.7 常用等价无穷小</td><td>第 1 章</td><td><b>4</b></td><td><a href="#ch1-s7">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-o2">选&nbsp;2</a></td><td>可导/连续、有界/收敛</td><td>1.2 + 2.1 两个关系</td><td>第 1 / 2 章</td><td><b>4</b></td><td><a href="#ch2-s1">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-o3">选&nbsp;3</a></td><td>分段函数在 x=0 的可导性</td><td>2.1 左右导数与可导判定</td><td>第 2 章</td><td><b>4</b></td><td><a href="#ch2-s1">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-o4">选&nbsp;4</a></td><td>y = ln(1 + sin x²) 求导</td><td>2.2 复合函数链式法则</td><td>第 2 章</td><td><b>4</b></td><td><a href="#ch2-s2">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-f1">填&nbsp;1</a></td><td>(x²−1)/(x−1) 在 x=1 的间断点</td><td>1.8 可去间断点</td><td>第 1 章</td><td><b>4</b></td><td><a href="#ch1-s8">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-f2">填&nbsp;2</a></td><td>x³ sin(1/x) / (1 − cos x) 的极限</td><td>1.4 无穷小 × 有界量</td><td>第 1 章</td><td><b>4</b></td><td><a href="#ch1-s4">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-f3">填&nbsp;3</a></td><td>(tan x − x) / (x ln(1+x²)) 的极限</td><td>1.7 等价无穷小（tan x − x ~ x³/3）</td><td>第 1 章</td><td><b>4</b></td><td><a href="#ch1-s7">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-f4">填&nbsp;4</a></td><td>y = (2 + cos x)^x 求 dy</td><td>2.4 幂指函数 + 2.5 微分</td><td>第 2 章</td><td><b>4</b></td><td><a href="#ch2-s4">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-f5">填&nbsp;5</a></td><td>x² + xy + y² = 3 求 y′</td><td>2.4 隐函数求导</td><td>第 2 章</td><td><b>4</b></td><td><a href="#ch2-s4">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-c1">计&nbsp;1</a></td><td>参数方程 x = t − sin t, y = 1 − cos t</td><td>2.4 参数方程一阶、二阶导</td><td>第 2 章</td><td><b>10</b></td><td><a href="#ch2-s4">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-c2">计&nbsp;2</a></td><td>f∈C[0,1] 可导，f(0)=0, f(1)=1，证 f′(ξ)+f′(η)=2</td><td>3.1 拉格朗日中值定理（分两段）</td><td>第 3 章</td><td><b>10</b></td><td><a href="#ch3-s1">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-c3">计&nbsp;3</a></td><td>两个极限：(1+x²)^{sin x} 与 (e^{2x}−2e^x+1)/(√(1+x²)−1)</td><td>1.6–1.7 1<sup>∞</sup> 型、等价无穷小</td><td>第 1 章</td><td><b>16</b></td><td><a href="#ch1-s6">回看考点 →</a></td></tr><tr><td><a class="qref" href="#mid-c4">计&nbsp;4</a></td><td>f(x)=2x³−3x²−12x+5 的单调、极值、凹凸、拐点</td><td>3.4–3.5 列表判号与拐点</td><td>第 3 章</td><td><b>20</b></td><td><a href="#ch3-s4">回看考点 →</a></td></tr></tbody></table><div class="callout"><p><b>能读出的三条规律：</b>① 客观题 44 分几乎全是「一句话判断 + 一个公式」，概念题（可导/连续、有界/收敛、驻点/极值）每年都换着问；② 计算与证明 56 分里，中值定理证明和导数应用是固定的大题；③ 极限计算可以单独出 16 分，等价无穷小与 1<sup>∞</sup> 型必须练到条件反射。</p></div>
+</div><div class="mod">
+<h3><span class="mtag">M4</span>三轮复习路线<span class="msub">按剩余天数倒着排，每天 2–3 小时</span></h3>
+<div class="sect-h" id="ov-m4">三轮复习路线<span class="pgx">回炉 → 题型 → 速查</span></div><div class="mf-steps"><div class="mf-step"><div class="st-h"><b>第一轮 · 回炉</b><em>D-7 ～ D-4</em></div><p>把 24 节的考点过一遍，公式能默写</p><ul class="tight"><li>每章先读「15 分钟速览」和节表，知道这一章考什么、不考什么</li><li>逐节看 kpt：每条的加粗标题能自己讲出来，再往下读解释</li><li>把例题的解答遮住，先动笔，再对照；卡住的回 kpt 找依据</li><li>章末自测是「会了没有」的检查，不是刷量</li></ul></div><div class="mf-step"><div class="st-h"><b>第二轮 · 题型</b><em>D-3 ～ D-2</em></div><p>每个题型固定成一套步骤，错的能说出错在哪</p><ul class="tight"><li>限时 100 分钟做一遍「期中真题」，对照考点表把错题归到章节</li><li>重点补第 4、5 章：积分表默写 → 凑微分 → 分部 → 换元换限 → 变上限</li><li>每道错题写一句话：错在概念、公式还是步骤；回到对应 kpt 与易错清单</li><li>把「真题演练」重置后再做一遍，目标客观题 24/24、主观题步骤完整</li></ul></div><div class="mf-step"><div class="st-h"><b>第三轮 · 速查</b><em>D-1</em></div><p>进考场时脑子里带着的东西</p><ul class="tight"><li>「必背速查」点「遮住右列自测」过两遍：先默写，再展开核对</li><li>只看各章易错清单和下面的考场策略，不再开新题</li><li>把常用结论抄一遍：等价无穷小、导数表、积分表、偶倍奇零</li><li>早睡。计算题的准确率靠清醒，不靠熬夜</li></ul></div></div><div class="mf-note ok"><b>怎么用这个页面：</b>每个单元右上角有「标记已学」，读完一章点一下，侧栏会记录进度；例题卡点「遮住解答」先自己做；真题演练和冲刺计划会自动记住你的进度（只保存在这台设备）。</div>
+</div>
+</section>
+<section class="unit mth" id="ch1" data-unit="ch1" data-title="函数与极限">
+<div class="uhead">
+  <div class="uno">01</div>
+  <div class="ut"><h2 class="u2t">函数与极限<span class="uzh">第 1 章 · 9 节 · 期中 36 分</span></h2>
+  <p class="usub">课件 9 节　·　期中已考 36 分（全卷最高）　·　核心：极限计算 / 等价无穷小 / 间断点 / 连续</p></div>
+  <div class="ubadges"><button class="btn-done" type="button" data-unit="ch1">标记已学</button></div>
+</div>
+<div class="mod qk" id="ch1-qk">
+<h3><span class="mtag">M0</span>15 分钟速览<span class="msub">先看这一块，再决定要不要逐节细读</span></h3>
+<div class="qk-grid">
+<div class="qk-c"><b>必背三条</b><ol><li>两个重要极限：<span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">sin x</span><span class="d">x</span></span> = 1；<span class="lm">lim<span class="s">x→∞</span></span> (1 + <span class="fr"><span class="n">1</span><span class="d">x</span></span>)<sup>x</sup> = e（等价形式 <span class="lm">lim<span class="s">x→0</span></span> (1 + x)<sup>1/x</sup> = e）</li><li>等价无穷小（x→0）：sin x ~ tan x ~ arcsin x ~ arctan x ~ ln(1+x) ~ e<sup>x</sup> − 1 ~ x；1 − cos x ~ <span class="fr"><span class="n">x²</span><span class="d">2</span></span>；(1+x)<sup>α</sup> − 1 ~ αx</li><li>1<sup>∞</sup> 型速算：lim u<sup>v</sup> = e<sup>lim v(u−1)</sup>（u→1）；或者写成 e<sup>v ln u</sup>，先算指数上的极限</li></ol></div>
+<div class="qk-c"><b>高频失分</b><p><b>等价替换只在乘除因子里成立。</b>加减里替换会把同阶项换没：tan x − sin x 换成 x − x = 0 必错，提公因式得 tan x(1 − cos x) ~ x³/2。</p><p><b>分段点、|x|、arctan(1/x)、e<sup>1/x</sup> 都必须分左右。</b>左右极限相等才是极限存在；判断连续、可导同理。</p><p><b>1<sup>∞</sup> 不能把底数当成 1。</b>它是未定式，必须化成 e 的指数形式再算。</p><p class="qk-time">建议学时　3–4 小时</p></div>
+<div class="qk-c"><b>期末怎么考</b><ul class="qk-v"><li><span class="qk-vt">判断：有界与收敛、收敛数列性质</span><span class="qk-vd">4 分</span></li><li><span class="qk-vt">选择/填空：等价无穷小、无穷小比较、间断点</span><span class="qk-vd">12 分</span></li><li><span class="qk-vt">计算：两个极限（1<sup>∞</sup> 型、等价替换）</span><span class="qk-vd">16 分</span></li><li><span class="qk-vt">备用：用定义证极限、夹逼/单调有界</span><span class="qk-vd">小测已考</span></li></ul></div>
+</div>
+</div>
+<p class="lead">整门课的地基。期中卷面 100 分里第 1 章占了 36 分：两道判断、一道选择、三道填空，外加一道 16 分的极限计算。这一章真正的考点只有三块——<b>极限怎么算</b>（等价无穷小、两个重要极限、四则与有理化）、<b>无穷小怎么比</b>、<b>连续与间断点怎么判</b>；ε–N / ε–δ 定义要会写格式（小测考过证明）。</p><div class="mod">
+<h3><span class="mtag">M1</span>节与必会<span class="msub">按教学大纲与课件节次 · 这一节必须会什么、期末怎么考</span></h3>
+<table class="sectbl"><colgroup><col style="width:26%"><col style="width:39%"><col style="width:35%"></colgroup><thead><tr><th>节</th><th>必须会</th><th>期末怎么考</th></tr></thead><tbody><tr><td><a href="#ch1-s1">第一节 映射与函数</a><span class="pg">1.1</span></td><td>定义域、两个函数相同、复合与分解、反函数、奇偶/周期/有界</td><td>客观题里出定义域、奇偶性；更是后续讨论极限与连续的前提</td></tr><tr><td><a href="#ch1-s2">第二节 数列的极限</a><span class="pg">1.2</span></td><td>ε–N 定义、唯一性、有界性、保号性、子列判别</td><td>判断题：有界是否收敛；收敛 ± 发散是否发散（期中判 1、判 3）</td></tr><tr><td><a href="#ch1-s3">第三节 函数的极限</a><span class="pg">1.3</span></td><td>ε–δ 定义、左右极限、x→∞ 的极限、局部保号</td><td>小测：用定义证 lim(3x−2)=1；分段函数分界点求极限</td></tr><tr><td><a href="#ch1-s4">第四节 无穷小与无穷大</a><span class="pg">1.4</span></td><td>无穷小与极限的关系、有界量 × 无穷小、无穷大与无界的区别</td><td>填 2：x³ sin(1/x)/(1 − cos x) 用「无穷小 × 有界」得 0</td></tr><tr><td><a href="#ch1-s5">第五节 极限运算法则</a><span class="pg">1.5</span></td><td>四则运算的条件、有理函数直接代 / 抓大头、∞−∞ 的有理化与通分</td><td>一切极限计算题的第一步：先把能拆的拆开、能约的约掉</td></tr><tr><td><a href="#ch1-s6">第六节 极限存在准则 两个重要极限</a><span class="pg">1.6</span></td><td>夹逼准则、单调有界准则、sin x/x → 1、e 型极限</td><td>计算题主角：1<sup>∞</sup> 型（期中 16 分）、夹逼求和式极限</td></tr><tr><td><a href="#ch1-s7">第七节 无穷小的比较</a><span class="pg">1.7</span></td><td>高阶 / 同阶 / 等价、常用等价表、乘除替换原则</td><td>选 1、填 3、小测填 4 / 简答 5：全是等价无穷小</td></tr><tr><td><a href="#ch1-s8">第八节 函数的连续性与间断点</a><span class="pg">1.8</span></td><td>连续定义、间断点四大类、分段点连续性</td><td>填 1：判断可去间断点；分段函数连续求参数（小测填 6）</td></tr><tr><td><a href="#ch1-s9">第九节 连续函数的运算与初等函数的连续性</a><span class="pg">1.9</span></td><td>初等函数连续、极限与函数符号交换、闭区间上连续函数性质</td><td>证明方程有根（零点定理 + 单调）、幂指函数求极限</td></tr></tbody></table>
+</div><div class="mod">
+<h3><span class="mtag">M2</span>逐节知识点<span class="msub">按课件节次 · 定义 / 条件 / 公式 / 套路</span></h3>
+<div class="sect-h" id="ch1-s1">第一节 映射与函数<span class="pgx">1.1 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch1-s1-p1"><b>定义域五道关卡</b>
+<span class="kd">分母 ≠ 0；偶次根号内 ≥ 0；对数真数 &gt; 0；arcsin / arccos 括号内 ∈ [−1, 1]；tan 的角 ≠ π/2 + kπ。每条贡献一个不等式，最后<b>取交集</b>；先卡条件再化简。</span></li>
+<li id="ch1-s1-p2"><b>两个函数相同</b>
+<span class="kd">定义域相同 <b>且</b>对应法则相同。ln x²（x ≠ 0）与 2 ln x（x &gt; 0）不同；√(x²) = |x| 与 y = x 不同。</span></li>
+<li id="ch1-s1-p3"><b>复合与分解</b>
+<span class="kd">y = f[g(x)] 由外向内拆成基本初等函数；复合的条件是内层的值域落在外层的定义域内。</span></li>
+<li id="ch1-s1-p4"><b>反函数</b>
+<span class="kd">由 y = f(x) 解出 x，再交换字母；反函数的定义域 = 原函数的值域；y = f(x) 与 y = f<sup>−1</sup>(x) 的图形关于 y = x 对称。</span></li>
+<li id="ch1-s1-p5"><b>奇偶性</b>
+<span class="kd">定义域关于原点对称是前提。f(−x) = f(x) 为偶（关于 y 轴对称），f(−x) = −f(x) 为奇（关于原点对称）；奇函数若在 0 处有定义，则 f(0) = 0。</span></li>
+<li id="ch1-s1-p6"><b>周期性与有界性</b>
+<span class="kd">sin x、cos x 的周期是 2π，tan x、cot x 是 π，sin ωx 的是 2π/|ω|；存在 M 使 |f(x)| ≤ M 称有界，<b>谈有界必须指明区间</b>。</span></li>
+</ol><div class="sect-h" id="ch1-s2">第二节 数列的极限<span class="pgx">1.2 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch1-s2-p1"><b>ε–N 定义</b>
+<span class="kd">对任意 ε &gt; 0，总存在正整数 N，当 n &gt; N 时 |x<sub>n</sub> − a| &lt; ε，则 lim<sub>n→∞</sub> x<sub>n</sub> = a。证法：先解不等式找 N(ε)，取 N = [φ(ε)]，再倒着写格式。</span></li>
+<li id="ch1-s2-p2"><b>唯一性与有界性</b>
+<span class="kd">收敛数列极限唯一，且一定有界；有界不一定收敛，反例 (−1)<sup>n</sup>。所以「有界」是收敛的<b>必要不充分</b>条件（期中选 2）。</span></li>
+<li id="ch1-s2-p3"><b>保号性</b>
+<span class="kd">若 lim x<sub>n</sub> = a &gt; 0，则存在 N，当 n &gt; N 时 x<sub>n</sub> &gt; a/2 &gt; 0；a &lt; 0 同理。常用于判断数列项的符号。</span></li>
+<li id="ch1-s2-p4"><b>子列判别发散</b>
+<span class="kd">收敛数列的任何子列都收敛于同一极限；奇偶子列极限不同（如 (−1)<sup>n</sup>），或有一个子列发散，则原数列发散。</span></li>
+<li id="ch1-s2-p5"><b>数列极限的运算</b>
+<span class="kd">若 x<sub>n</sub> → a、y<sub>n</sub> → b，则 x<sub>n</sub> ± y<sub>n</sub> → a ± b，x<sub>n</sub>y<sub>n</sub> → ab，x<sub>n</sub>/y<sub>n</sub> → a/b（b ≠ 0）。由此：收敛 ± 发散 ⇒ 发散（期中判 3，用反证法）。</span></li>
+<li id="ch1-s2-p6"><b>和函数极限的区别</b>
+<span class="kd">数列极限是 n → ∞ 的离散过程，函数极限是 x → x<sub>0</sub>（或 x → ∞）的连续过程；夹逼、单调有界两准则对两者都成立。</span></li>
+</ol><div class="sect-h" id="ch1-s3">第三节 函数的极限<span class="pgx">1.3 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch1-s3-p1"><b>ε–δ 定义</b>
+<span class="kd">对任意 ε &gt; 0，总存在 δ &gt; 0，当 0 &lt; |x − x<sub>0</sub>| &lt; δ 时 |f(x) − A| &lt; ε，记 lim<sub>x→x<sub>0</sub></sub> f(x) = A。条件是 0 &lt; |x − x<sub>0</sub>|，所以极限与 f(x<sub>0</sub>) 是否有定义<b>无关</b>。</span></li>
+<li id="ch1-s3-p2"><b>左右极限</b>
+<span class="kd">左极限 f(x<sub>0</sub><sup>−</sup>)、右极限 f(x<sub>0</sub><sup>+</sup>) 都存在且相等 ⇔ 极限存在且等于该值。分段函数分界点、|x|/x、arctan(1/x)、e<sup>1/x</sup> 都要分左右。</span></li>
+<li id="ch1-s3-p3"><b>x → ∞ 的极限</b>
+<span class="kd">对任意 ε &gt; 0，存在 X &gt; 0，当 |x| &gt; X 时 |f(x) − A| &lt; ε。x → +∞ 与 x → −∞ 要分开看：√(x²) = |x| 在两侧符号不同。</span></li>
+<li id="ch1-s3-p4"><b>三个性质</b>
+<span class="kd">极限唯一；局部有界（在 x<sub>0</sub> 某去心邻域内有界）；局部保号（A &gt; 0 时邻域内 f(x) &gt; 0）。</span></li>
+<li id="ch1-s3-p5"><b>用定义证极限（小测简答 4）</b>
+<span class="kd">证 lim<sub>x→1</sub>(3x − 2) = 1：对任意 ε &gt; 0，取 δ = ε/3，当 0 &lt; |x − 1| &lt; δ 时，|(3x − 2) − 1| = 3|x − 1| &lt; ε，由定义得证。</span></li>
+<li id="ch1-s3-p6"><b>常见误区</b>
+<span class="kd">「f 在 x<sub>0</sub> 有定义」推不出极限存在；只有当 f 在 x<sub>0</sub> 连续时，lim<sub>x→x<sub>0</sub></sub> f(x) 才等于 f(x<sub>0</sub>)。</span></li>
+</ol><div class="sect-h" id="ch1-s4">第四节 无穷小与无穷大<span class="pgx">1.4 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch1-s4-p1"><b>无穷小是变量</b>
+<span class="kd">在某个变化过程中极限为 0 的变量叫无穷小。它是变量，不是「很小的数」；唯一的常数无穷小是 0。谈无穷小必须指明过程（x → 0、x → x<sub>0</sub>、x → ∞）。</span></li>
+<li id="ch1-s4-p2"><b>无穷小与极限的关系</b>
+<span class="kd">lim f(x) = A ⇔ f(x) = A + α，其中 α 是同一过程的无穷小。也就是「函数值 = 极限 + 无穷小」。</span></li>
+<li id="ch1-s4-p3"><b>无穷小的运算</b>
+<span class="kd">有限个无穷小的和、积仍是无穷小；<b>有界函数 × 无穷小 = 无穷小</b>。典型：x sin(1/x) → 0（x → 0），虽然 sin(1/x) 的极限不存在。</span></li>
+<li id="ch1-s4-p4"><b>无穷大</b>
+<span class="kd">任给 M &gt; 0，存在去心邻域使 |f(x)| &gt; M，称 f 为该过程的无穷大。无穷大一定无界，但无界不一定是无穷大：x sin x 在 (0, +∞) 无界，却不是无穷大。</span></li>
+<li id="ch1-s4-p5"><b>倒数关系</b>
+<span class="kd">同一过程中 f 为无穷大 ⇒ 1/f 为无穷小；f 为无穷小且 f ≠ 0 ⇒ 1/f 为无穷大。</span></li>
+<li id="ch1-s4-p6"><b>未定式不是运算结果</b>
+<span class="kd">0/0、∞/∞、0·∞、∞−∞、1<sup>∞</sup>、0<sup>0</sup>、∞<sup>0</sup> 都没有「直接答案」，必须变形（约分、有理化、等价替换、取对数、洛必达）。</span></li>
+</ol><div class="sect-h" id="ch1-s5">第五节 极限运算法则<span class="pgx">1.5 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch1-s5-p1"><b>四则运算法则</b>
+<span class="kd">若 lim f = A、lim g = B 都存在，则 lim(f ± g) = A ± B，lim(fg) = AB，lim(f/g) = A/B（B ≠ 0）。<b>拆项的前提</b>是拆完每一部分的极限都存在。</span></li>
+<li id="ch1-s5-p2"><b>x → x<sub>0</sub> 的有理函数</b>
+<span class="kd">分母极限 ≠ 0 时直接代入；出现 0/0 时先因式分解约去零因子，或对根式有理化。</span></li>
+<li id="ch1-s5-p3"><b>x → ∞ 的抓大头</b>
+<span class="kd">分子分母同除最高次幂；多项式之比看最高次项：分子次数高 → ∞，分母次数高 → 0，同次 → 最高次项系数之比。</span></li>
+<li id="ch1-s5-p4"><b>∞ − ∞ 的三板斧</b>
+<span class="kd">根式之差 → 有理化；分式之差 → 通分；带根号的分式 → 先有理化再同除最高次幂（小测填 3）。</span></li>
+<li id="ch1-s5-p5"><b>复合函数的极限</b>
+<span class="kd">若 lim<sub>x→x<sub>0</sub></sub> φ(x) = u<sub>0</sub>，且 y = f(u) 在 u<sub>0</sub> 连续，则 lim f(φ(x)) = f(lim φ(x))：极限符号可以换进连续函数里面。</span></li>
+<li id="ch1-s5-p6"><b>不能乱拆</b>
+<span class="kd">lim(f + g) 存在时，lim f 与 lim g 可能都不存在，例如 x → 0 时 1/x + (−1/x) = 0；所以先验证存在性再拆。</span></li>
+</ol><div class="sect-h" id="ch1-s6">第六节 极限存在准则 两个重要极限<span class="pgx">1.6 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch1-s6-p1"><b>夹逼准则</b>
+<span class="kd">若 g(x) ≤ f(x) ≤ h(x)，且 lim g = lim h = A，则 lim f = A。用于 n 项和：把分母放大、缩小到同一形式，再乘项数 n（例 10）。</span></li>
+<li id="ch1-s6-p2"><b>单调有界准则</b>
+<span class="kd">单调递增有上界（或单调递减有下界）的数列必有极限。递推数列 a<sub>n+1</sub> = f(a<sub>n</sub>) 的标准三步：证有界 → 证单调 → 设极限为 A 代入递推式解方程。</span></li>
+<li id="ch1-s6-p3"><b>第一个重要极限</b>
+<span class="kd"><span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">sin x</span><span class="d">x</span></span> = 1；推广 <span class="lm">lim<span class="s">φ→0</span></span> <span class="fr"><span class="n">sin φ</span><span class="d">φ</span></span> = 1。由此 tan x/x → 1，arcsin x/x → 1，<span class="fr"><span class="n">1 − cos x</span><span class="d">x²</span></span> → <span class="fr"><span class="n">1</span><span class="d">2</span></span>。</span></li>
+<li id="ch1-s6-p4"><b>第二个重要极限</b>
+<span class="kd"><span class="lm">lim<span class="s">x→∞</span></span> (1 + <span class="fr"><span class="n">1</span><span class="d">x</span></span>)<sup>x</sup> = e；等价形式 <span class="lm">lim<span class="s">x→0</span></span> (1 + x)<sup>1/x</sup> = e。推广：lim(1 + φ)<sup>1/φ</sup> = e（φ → 0），lim(1 + 1/φ)<sup>φ</sup> = e（φ → ∞）。</span></li>
+<li id="ch1-s6-p5"><b>1<sup>∞</sup> 型三步</b>
+<span class="kd">写成 (1 + u)<sup>v</sup>（u → 0），原式 = [(1 + u)<sup>1/u</sup>]<sup>uv</sup> → e<sup>lim uv</sup>；速算：指数上算 lim v(u − 1)（或 lim v·u），结果就是 e 的指数。</span></li>
+<li id="ch1-s6-p6"><b>三组必会结果</b>
+<span class="kd">lim<sub>n→∞</sub>(1 + 3/(2n+1))<sup>2n</sup> = e³；lim<sub>x→0</sub>(cos 2x)<sup>1/x²</sup> = e<sup>−2</sup>；lim<sub>x→∞</sub>((x²+1)/(x²−1))<sup>x²</sup> = e²。</span></li>
+</ol><div class="sect-h" id="ch1-s7">第七节 无穷小的比较<span class="pgx">1.7 · 7 条</span></div>
+<ol class="kpt">
+<li id="ch1-s7-p1"><b>阶的定义</b>
+<span class="kd">同一过程中 α → 0、β → 0 且 α ≠ 0：lim β/α = 0 ⇒ β 是 α 的高阶无穷小，记 β = o(α)；= ∞ ⇒ 低阶；= C ≠ 0 ⇒ 同阶；= 1 ⇒ 等价，记 α ~ β；lim β/α<sup>k</sup> = C ≠ 0 ⇒ β 是 α 的 k 阶无穷小。</span></li>
+<li id="ch1-s7-p2"><b>等价无穷小（x → 0）</b>
+<span class="kd">sin x ~ tan x ~ arcsin x ~ arctan x ~ ln(1 + x) ~ e<sup>x</sup> − 1 ~ x；1 − cos x ~ x²/2；(1 + x)<sup>α</sup> − 1 ~ αx；a<sup>x</sup> − 1 ~ x ln a。</span></li>
+<li id="ch1-s7-p3"><b>常用的差</b>
+<span class="kd">tan x − x ~ x³/3；x − sin x ~ x³/6；tan x − sin x ~ x³/2；x − ln(1 + x) ~ x²/2；√(1 + x²) − 1 ~ x²/2（后两条由基本表推出来）。</span></li>
+<li id="ch1-s7-p4"><b>替换原则</b>
+<span class="kd">乘除因子可以直接换：lim sin 2x/(3x) = 2/3；<b>加减项不能随便换</b>，要提公因式、通分、有理化，化出乘积再换：tan x − sin x = tan x(1 − cos x)。</span></li>
+<li id="ch1-s7-p5"><b>和差取大</b>
+<span class="kd">若 β = o(α)，则 α ± β ~ α。例如 x → 0 时 sin x/(x³ + 3x) ~ x/(3x) = 1/3。</span></li>
+<li id="ch1-s7-p6"><b>真题落点</b>
+<span class="kd">期中选 1：ln(1 + x²) ~ x² 是唯一与 x² 等价的；填 3：tan x − x ~ x³/3；小测填 4：1 − cos 2x ~ 2x²，与 x² 同阶但不等价；小测简答 5：全部换成乘积后约分得 3。</span></li>
+<li id="ch1-s7-p7"><b>典型错误</b>
+<span class="kd">lim<sub>x→0</sub> (1 − cos x)/x² 写成 0（忘了系数 1/2）；在加法里同时替换：sin x − x 换成 x − x = 0（实际 ~ −x³/6，不是 0）。</span></li>
+</ol><div class="sect-h" id="ch1-s8">第八节 函数的连续性与间断点<span class="pgx">1.8 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch1-s8-p1"><b>连续的定义</b>
+<span class="kd">f 在 x<sub>0</sub> 连续 ⇔ lim<sub>x→x<sub>0</sub></sub> f(x) = f(x<sub>0</sub>)，等价于左极限 = 右极限 = 函数值。三者任一被破坏就不连续。</span></li>
+<li id="ch1-s8-p2"><b>间断点四大类</b>
+<span class="kd">第一类（左右极限都存在）：左右相等 → <b>可去间断点</b>，不等 → <b>跳跃间断点</b>；第二类（至少一侧不存在）：极限为 ∞ → <b>无穷间断点</b>，来回振荡无极限 → <b>振荡间断点</b>（sin(1/x) 在 x = 0）。</span></li>
+<li id="ch1-s8-p3"><b>找间断点的顺序</b>
+<span class="kd">先列可疑点：分母为零、对数真数 ≤ 0、分段接缝、函数无定义的点；再逐个算左右极限，按上面的表定类型。</span></li>
+<li id="ch1-s8-p4"><b>可去间断点</b>
+<span class="kd">(x² − 1)/(x − 1) 在 x = 1：无定义，但 x ≠ 1 时等于 x + 1，极限为 2 ⇒ 可去（期中填 1）。(x² − 4)/(x − 2) 在 x = 2 同理（小测填 5）。</span></li>
+<li id="ch1-s8-p5"><b>分段函数连续求参数</b>
+<span class="kd">在分界点分别算左极限、右极限、函数值，令三者相等。小测填 6：f(x) = {(e<sup>ax</sup> − 1)/x, x &lt; 0；2, x = 0；sin(bx)/x, x &gt; 0} 在 x = 0 连续 ⇒ 左极限 a = 右极限 b = f(0) = 2。</span></li>
+<li id="ch1-s8-p6"><b>易混点</b>
+<span class="kd">分母为零只是「可疑」，约分后极限存在就是可去；tan x 在 x = π/2 两侧都趋于 ∞，是无穷间断点；极限不存在 ≠ 不连续（还要看是否等于函数值）。</span></li>
+</ol><div class="sect-h" id="ch1-s9">第九节 连续函数的运算与初等函数的连续性<span class="pgx">1.9 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch1-s9-p1"><b>连续函数的四则与复合</b>
+<span class="kd">在某点连续的有限个函数，和、差、积、商（分母不为 0）仍在该点连续；内层连续、外层连续 ⇒ 复合函数连续。</span></li>
+<li id="ch1-s9-p2"><b>初等函数的连续性</b>
+<span class="kd">基本初等函数在定义区间内连续，一切初等函数在其定义区间内都连续。所以定义区间内的极限可以直接代入函数值。</span></li>
+<li id="ch1-s9-p3"><b>极限与函数符号交换</b>
+<span class="kd">lim f(g(x)) = f(lim g(x))（外层在极限点连续）。幂指函数 u<sup>v</sup> = e<sup>v ln u</sup>，于是 lim u<sup>v</sup> = e<sup>lim v ln u</sup>。</span></li>
+<li id="ch1-s9-p4"><b>闭区间上连续函数的性质</b>
+<span class="kd">有界性；最值定理（闭区间上连续 ⇒ 必有最大值 M 与最小值 m）；零点定理（f(a)·f(b) &lt; 0 ⇒ 存在 ξ ∈ (a, b) 使 f(ξ) = 0）；介值定理（μ 介于 f(a)、f(b) 之间 ⇒ 存在 ξ 使 f(ξ) = μ）。</span></li>
+<li id="ch1-s9-p5"><b>用零点定理证方程有根</b>
+<span class="kd">① 移项构造 f(x)；② 说明 f 在 [a, b] 连续；③ 算 f(a)、f(b) 异号；④ 下结论「由零点定理，存在 ξ ∈ (a, b) 使 f(ξ) = 0」。要证唯一，再加一步：f 严格单调。</span></li>
+<li id="ch1-s9-p6"><b>适用范围</b>
+<span class="kd">零点定理、最值定理只对<b>闭区间上的连续函数</b>成立：1/x 在 (0, 1) 内无上界、也无最大值；零点定理只说「至少一个」，唯一性要另证。</span></li>
+</ol>
+</div><div class="mod">
+<h3><span class="mtag">M3</span>典型例题<span class="msub">先点「遮住解答」自己做，再展开对照</span></h3>
+<div class="eg">
+<div class="eg-h"><span class="eg-n">例 1</span><span class="eg-lv">基础</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">n→∞</span></span> (1 + <span class="fr"><span class="n">3</span><span class="d">2n+1</span></span>)<sup>2n</sup>。<span class="qz-tag">小测简答 1</span></p>
+<div class="eg-s"><b>解　</b>这是 1<sup>∞</sup> 型：u = <span class="fr"><span class="n">3</span><span class="d">2n+1</span></span> → 0，v = 2n。指数上算 lim v·u = lim <span class="fr"><span class="n">6n</span><span class="d">2n+1</span></span> = 3，所以原式 = <b>e³</b>。<br>写法：原式 = lim [(1 + <span class="fr"><span class="n">3</span><span class="d">2n+1</span></span>)<sup>(2n+1)/3</sup>]<sup>3·2n/(2n+1)</sup> = e<sup>3</sup>。</div>
+<p class="eg-t">先确认 u → 0、v → ∞，才是 1<sup>∞</sup>；指数上只用算 lim v(u − 1)，别把 2n 和 3/(2n+1) 约错。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 2</span><span class="eg-lv">1∞ 型</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">x→0</span></span> (cos 2x)<sup>1/x²</sup>。<span class="qz-tag">小测简答 3</span></p>
+<div class="eg-s"><b>解　</b>底数 → 1、指数 → ∞，是 1<sup>∞</sup>。令 u = cos 2x − 1 ~ −<span class="fr"><span class="n">(2x)²</span><span class="d">2</span></span> = −2x²。<br>原式 = e<sup>lim u/x²</sup> = e<sup>lim (−2x²)/x²</sup> = <b>e<sup>−2</sup></b>。</div>
+<p class="eg-t">cos 2x − 1 = −(1 − cos 2x) ~ −(2x)²/2；符号别丢。也可以取对数：lim ln(cos 2x)/x² = lim (cos 2x − 1)/x² = −2。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 3</span><span class="eg-lv">等价替换</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">(1 − cos 2x)(e<sup>3x</sup> − 1)</span><span class="d">x² ln(1 + 2x)</span></span>。<span class="qz-tag">小测简答 5</span></p>
+<div class="eg-s"><b>解　</b>分子、分母全是乘除因子，逐个换：1 − cos 2x ~ 2x²，e<sup>3x</sup> − 1 ~ 3x，ln(1 + 2x) ~ 2x。<br>原式 = lim <span class="fr"><span class="n">2x² · 3x</span><span class="d">x² · 2x</span></span> = <b>3</b>。</div>
+<p class="eg-t">乘积结构才能逐项替换；先数清分子分母的次数（都是 3 次），系数比就是答案。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 4</span><span class="eg-lv">∞−∞</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">x→+∞</span></span> (√(x² + 6x + 1) − x)。<span class="qz-tag">小测填 3</span></p>
+<div class="eg-s"><b>解　</b>∞ − ∞ 型，先有理化：原式 = lim <span class="fr"><span class="n">(x² + 6x + 1) − x²</span><span class="d">√(x² + 6x + 1) + x</span></span> = lim <span class="fr"><span class="n">6x + 1</span><span class="d">√(x² + 6x + 1) + x</span></span>。<br>上下同除 x（x &gt; 0，√(x²) = x）：= lim <span class="fr"><span class="n">6 + 1/x</span><span class="d">√(1 + 6/x + 1/x²) + 1</span></span> = <span class="fr"><span class="n">6</span><span class="d">2</span></span> = <b>3</b>。</div>
+<p class="eg-t">根号里是 x²：x → +∞ 时 √(x²) = x；若 x → −∞ 则 √(x²) = −x，答案会变，务必先看方向。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 5</span><span class="eg-lv">等价替换</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">x sin x</span><span class="d">√(1 − x²) − 1</span></span>。<span class="qz-tag">小测简答 2</span></p>
+<div class="eg-s"><b>解　</b>分子 x sin x ~ x²；分母有理化：√(1 − x²) − 1 = <span class="fr"><span class="n">(1 − x²) − 1</span><span class="d">√(1 − x²) + 1</span></span> = <span class="fr"><span class="n">−x²</span><span class="d">√(1 − x²) + 1</span></span> ~ −<span class="fr"><span class="n">x²</span><span class="d">2</span></span>。<br>原式 = lim <span class="fr"><span class="n">x²</span><span class="d">−x²/2</span></span> = <b>−2</b>。</div>
+<p class="eg-t">也可用 (1 + u)<sup>α</sup> − 1 ~ αu（u = −x², α = 1/2）直接得 −x²/2；分母是根式差先有理化更稳。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 6</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">(1 + x²)<sup>sin x</sup> − 1</span><span class="d">x³</span></span>。<span class="qz-tag">期中计算 3(1)</span></p>
+<div class="eg-s"><b>解　</b>幂指函数先写成 e 的指数：令 A(x) = sin x·ln(1 + x²)，则 (1 + x²)<sup>sin x</sup> = e<sup>A(x)</sup>。<br>x → 0 时 A(x) ~ x·x² = x³ → 0，所以 e<sup>A</sup> − 1 ~ A。<br>原式 = lim <span class="fr"><span class="n">A(x)</span><span class="d">x³</span></span> = lim <span class="fr"><span class="n">sin x · ln(1 + x²)</span><span class="d">x³</span></span> = 1 × 1 = <b>1</b>。</div>
+<p class="eg-t">关键两步：u<sup>v</sup> = e<sup>v ln u</sup>；e<sup>A</sup> − 1 ~ A（A → 0）。写成 (e<sup>A</sup> − 1)/A · A/x³ 更不容易被扣步骤分。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 7</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">e<sup>2x</sup> − 2e<sup>x</sup> + 1</span><span class="d">√(1 + x²) − 1</span></span>。<span class="qz-tag">期中计算 3(2)</span></p>
+<div class="eg-s"><b>解　</b>分子配方：e<sup>2x</sup> − 2e<sup>x</sup> + 1 = (e<sup>x</sup> − 1)² ~ x²。<br>分母：√(1 + x²) − 1 = <span class="fr"><span class="n">x²</span><span class="d">√(1 + x²) + 1</span></span> ~ <span class="fr"><span class="n">x²</span><span class="d">2</span></span>。<br>原式 = lim <span class="fr"><span class="n">x²</span><span class="d">x²/2</span></span> = <b>2</b>。</div>
+<p class="eg-t">看到 e<sup>2x</sup>、e<sup>x</sup>、常数，先想完全平方 (e<sup>x</sup> − 1)²；分母是根式差用有理化。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 8</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">x³ sin(1/x)</span><span class="d">1 − cos x</span></span>。<span class="qz-tag">期中填 2</span></p>
+<div class="eg-s"><b>解　</b>拆成两块：<span class="fr"><span class="n">x³ sin(1/x)</span><span class="d">1 − cos x</span></span> = <span class="fr"><span class="n">x²</span><span class="d">1 − cos x</span></span> · x sin(1/x)。<br>第一块 x²/(x²/2) → 2；第二块 x sin(1/x) → 0（无穷小 × 有界量）。<br>所以原式 = 2 × 0 = <b>0</b>。</div>
+<p class="eg-t">sin(1/x) 在 x → 0 时极限不存在，但有界；不能把「极限不存在」直接判成整式极限不存在。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 9</span><span class="eg-lv">分段连续</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 f(x) = {(e<sup>ax</sup> − 1)/x, x &lt; 0；2, x = 0；sin(bx)/x, x &gt; 0} 在 x = 0 处连续，求 a、b。<span class="qz-tag">小测填 6 同型</span></p>
+<div class="eg-s"><b>解　</b>左极限：x → 0<sup>−</sup> 时 <span class="fr"><span class="n">e<sup>ax</sup> − 1</span><span class="d">x</span></span> → a（凑 (e<sup>ax</sup> − 1)/(ax) → 1）；<br>右极限：x → 0<sup>+</sup> 时 <span class="fr"><span class="n">sin(bx)</span><span class="d">x</span></span> → b（凑 sin(bx)/(bx) → 1）；<br>连续要求左极限 = 右极限 = f(0)：a = b = <b>2</b>。</div>
+<p class="eg-t">分段点连续：三段相等，缺一不可；两个极限都是「标准极限的变形」，先把系数凑成 1。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 10</span><span class="eg-lv">夹逼</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">n→∞</span></span> (<span class="fr"><span class="n">1</span><span class="d">√(n²+1)</span></span> + <span class="fr"><span class="n">1</span><span class="d">√(n²+2)</span></span> + … + <span class="fr"><span class="n">1</span><span class="d">√(n²+n)</span></span>)。</p>
+<div class="eg-s"><b>解　</b>共 n 项。最小项 <span class="fr"><span class="n">1</span><span class="d">√(n²+n)</span></span>，最大项 <span class="fr"><span class="n">1</span><span class="d">√(n²+1)</span></span>，所以<br><span class="fr"><span class="n">n</span><span class="d">√(n²+n)</span></span> ≤ 原式 ≤ <span class="fr"><span class="n">n</span><span class="d">√(n²+1)</span></span>。<br>左端 → 1，右端 → 1，由夹逼准则，原式 = <b>1</b>。</div>
+<p class="eg-t">n 项和的夹逼：项数 n 别丢；两端必须趋于同一个数才能夹住。</p>
+</div>
+</div><div class="mod">
+<h3><span class="mtag">M4</span>易错点与对点自测<span class="msub">扣分常从这里开始；自测先做再展开</span></h3>
+<div class="sect-h">易错清单<span class="pgx">按期中/小测失分点整理</span></div><ul class="pit">
+<li><b>等价替换只在乘除因子里成立。</b>加减里替换会丢同阶项：tan x − sin x 先提公因式成 tan x(1 − cos x)，再换得 x³/2。</li>
+<li><b>1<sup>∞</sup> 不是 1。</b>底数 → 1、指数 → ∞ 是未定式；用 e<sup>lim v(u−1)</sup> 或取对数，别直接写 1。</li>
+<li><b>分段点、|x|、arctan(1/x)、e<sup>1/x</sup>：必须分左右。</b>左右极限相等才是极限存在，判断连续、可导同理。</li>
+<li><b>「有界」是收敛的必要不充分条件</b>（反例 (−1)<sup>n</sup>）；<b>「连续」是可导的必要不充分条件</b>（反例 |x|）。</li>
+<li><b>无穷小是变量不是数；无穷大一定无界，无界不一定是无穷大</b>（x sin x）。</li>
+<li><b>分母为零先约分再定类型：</b>能约掉是可去间断点，约不掉且趋于 ∞ 才是无穷间断点。</li>
+<li><b>用定义证极限的格式分：</b>∀ε &gt; 0、取 δ（或 N）、当 … 时、有 … &lt; ε、由定义得证，一步都不能省。</li>
+</ul><div class="sect-h">对点自测<span class="pgx">5 题 · 先动笔再展开</span></div><div class="exset">
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 1</span>先自己做，再展开答案</div>
+<p class="ex-q">求 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">tan x − sin x</span><span class="d">x³</span></span>。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>tan x − sin x = tan x(1 − cos x)，tan x ~ x，1 − cos x ~ x²/2，所以分子 ~ x³/2，原式 = <b>1/2</b>。</p>
+<p class="ex-t">不能写成 (x − x)/x³ = 0；加减项必须先化乘积。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 2</span>先自己做，再展开答案</div>
+<p class="ex-q">求 <span class="lm">lim<span class="s">x→0</span></span> (1 + 2x)<sup>1/x</sup>。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>1<sup>∞</sup> 型：原式 = lim [(1 + 2x)<sup>1/(2x)</sup>]² = e²。</p>
+<p class="ex-t">把 1/x 看成 2·1/(2x)，凑出标准形式 (1 + u)<sup>1/u</sup>。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 3</span>先自己做，再展开答案</div>
+<p class="ex-q">设 f(x) = x sin(1/x)（x ≠ 0），f(0) = 0。讨论 f 在 x = 0 处是否连续、是否可导。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>连续：lim<sub>x→0</sub> x sin(1/x) = 0 = f(0)（无穷小 × 有界），所以连续。<br>可导：f′(0) = lim<sub>x→0</sub> [f(x) − f(0)]/x = lim<sub>x→0</sub> sin(1/x)，极限不存在，所以不可导。</p>
+<p class="ex-t">这是「连续但不可导」的经典例子；可导必须用定义算差商。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 4</span>先自己做，再展开答案</div>
+<p class="ex-q">证明方程 x = cos x 在 (0, 1) 内有且仅有一个根。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>令 f(x) = x − cos x，在 [0, 1] 连续；f(0) = −1 &lt; 0，f(1) = 1 − cos 1 &gt; 0，由零点定理存在 ξ ∈ (0, 1) 使 f(ξ) = 0。<br>又 f′(x) = 1 + sin x &gt; 0，f 在 [0, 1] 严格单调递增，所以根唯一。</p>
+<p class="ex-t">「有且仅有」必须写两步：零点定理管存在，单调性管唯一。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 5</span>先自己做，再展开答案</div>
+<p class="ex-q">用 ε–δ 定义证明 <span class="lm">lim<span class="s">x→2</span></span> (2x − 1) = 3。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>对任意 ε &gt; 0，取 δ = ε/2。当 0 &lt; |x − 2| &lt; δ 时，<br>|(2x − 1) − 3| = 2|x − 2| &lt; 2δ = ε。<br>由极限定义，lim<sub>x→2</sub>(2x − 1) = 3。</p>
+<p class="ex-t">δ 由不等式反解：|2(x − 2)| &lt; ε ⇒ |x − 2| &lt; ε/2；最后要回到定义句式。</p></div>
+</details>
+</div>
+</div>
+</div>
+</section>
+<section class="unit mth" id="ch2" data-unit="ch2" data-title="导数与微分">
+<div class="uhead">
+  <div class="uno">02</div>
+  <div class="ut"><h2 class="u2t">导数与微分<span class="uzh">第 2 章 · 5 节 · 期中 32 分</span></h2>
+  <p class="usub">课件 5 节　·　期中已考 32 分　·　核心：求导法则 / 复合与隐函数 / 参数方程 / 微分</p></div>
+  <div class="ubadges"><button class="btn-done" type="button" data-unit="ch2">标记已学</button></div>
+</div>
+<div class="mod qk" id="ch2-qk">
+<h3><span class="mtag">M0</span>15 分钟速览<span class="msub">先看这一块，再决定要不要逐节细读</span></h3>
+<div class="qk-grid">
+<div class="qk-c"><b>必背三条</b><ol><li>导数定义与几何意义：f′(x<sub>0</sub>) = <span class="lm">lim<span class="s">Δx→0</span></span> <span class="fr"><span class="n">f(x<sub>0</sub>+Δx) − f(x<sub>0</sub>)</span><span class="d">Δx</span></span>，几何上是切线斜率 k = f′(x<sub>0</sub>)</li><li>复合函数链式法则：y = f(u)、u = g(x) ⇒ <span class="fr"><span class="n">dy</span><span class="d">dx</span></span> = f′(u)·g′(x)，由外向内逐层求导再相乘</li><li>参数方程：<span class="fr"><span class="n">dy</span><span class="d">dx</span></span> = <span class="fr"><span class="n">y′(t)</span><span class="d">x′(t)</span></span>；二阶导 <span class="fr"><span class="n">d²y</span><span class="d">dx²</span></span> = <span class="fr"><span class="n">d/dt [ y′(t)/x′(t) ]</span><span class="d">x′(t)</span></span>（不是 y″/x″）</li></ol></div>
+<div class="qk-c"><b>高频失分</b><p><b>参数方程的二阶导</b>不是 y″(t)/x″(t)：先对一阶导（t 的函数）求导，再除以 x′(t)。</p><p><b>求 dy 的答案要带 dx</b>：dy = y′ dx；期中填 4 的答案里漏写 dx 直接扣分。</p><p><b>隐函数求导时 y 是 x 的函数</b>：对 xy 求导得 y + xy′，对 y² 求导得 2yy′；幂指函数先取对数。</p><p class="qk-time">建议学时　3–4 小时</p></div>
+<div class="qk-c"><b>期中怎么考</b><ul class="qk-v"><li><span class="qk-vt">单选/判断：可导与连续、分段可导</span><span class="qk-vd">6 分</span></li><li><span class="qk-vt">选择/填空：复合求导、隐函数、幂指函数微分</span><span class="qk-vd">16 分</span></li><li><span class="qk-vt">计算：参数方程一阶、二阶导</span><span class="qk-vd">10 分</span></li><li><span class="qk-vt">备用：导数定义极限变形、切线方程</span><span class="qk-vd">小题常客</span></li></ul></div>
+</div>
+</div>
+<p class="lead">第 2 章是「算」的章节：把基本导数表背到条件反射，再按类型套方法。期中卷在这里出了 32 分——两道判断/选择考概念（可导与连续、分段点），两道填空考隐函数与幂指函数微分，一道 10 分大题考参数方程的一阶、二阶导。<b>本章没有证明题</b>，分数全靠步骤规范。</p><div class="mod">
+<h3><span class="mtag">M1</span>节与必会<span class="msub">按教学大纲与课件节次 · 这一节必须会什么、期末怎么考</span></h3>
+<table class="sectbl"><colgroup><col style="width:26%"><col style="width:39%"><col style="width:35%"></colgroup><thead><tr><th>节</th><th>必须会</th><th>期末怎么考</th></tr></thead><tbody><tr><td><a href="#ch2-s1">第一节 导数概念</a><span class="pg">2.1</span></td><td>导数定义、左右导数、几何意义、可导与连续的关系</td><td>判 2：连续 ⇒ 可导（×）；选 2：可导是连续的充分条件；选 3：分段点可导性</td></tr><tr><td><a href="#ch2-s2">第二节 函数的求导法则</a><span class="pg">2.2</span></td><td>四则、复合链式、反函数、基本导数表</td><td>选 4：y = ln(1 + sin x²) 求导；所有计算题的第一步</td></tr><tr><td><a href="#ch2-s3">第三节 高阶导数</a><span class="pg">2.3</span></td><td>二阶与 n 阶导、常用 n 阶公式、莱布尼茨公式</td><td>参数方程二阶导要用到；小题可能问 sin x、e<sup>ax</sup> 的 n 阶导</td></tr><tr><td><a href="#ch2-s4">第四节 隐函数及参数方程求导</a><span class="pg">2.4</span></td><td>隐函数求导、对数求导法、参数方程一阶与二阶导</td><td>填 4、填 5、计 1（共 18 分）：本章分值最重的一节</td></tr><tr><td><a href="#ch2-s5">第五节 函数的微分</a><span class="pg">2.5</span></td><td>微分定义、几何意义、一阶微分形式不变性、近似计算</td><td>填 4 的答案要写成 dy = … dx；隐式方程整体求微分</td></tr></tbody></table>
+</div><div class="mod">
+<h3><span class="mtag">M2</span>逐节知识点<span class="msub">按课件节次 · 定义 / 条件 / 公式 / 套路</span></h3>
+<div class="sect-h" id="ch2-s1">第一节 导数概念<span class="pgx">2.1 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch2-s1-p1"><b>导数定义</b>
+<span class="kd">f′(x<sub>0</sub>) = lim<sub>Δx→0</sub> [f(x<sub>0</sub>+Δx) − f(x<sub>0</sub>)]/Δx = lim<sub>x→x<sub>0</sub></sub> [f(x) − f(x<sub>0</sub>)]/(x − x<sub>0</sub>)。左导数 f′<sub>−</sub>(x<sub>0</sub>)、右导数 f′<sub>+</sub>(x<sub>0</sub>) 都存在且相等 ⇔ 可导。</span></li>
+<li id="ch2-s1-p2"><b>几何意义</b>
+<span class="kd">f′(x<sub>0</sub>) 是曲线 y = f(x) 在 (x<sub>0</sub>, f(x<sub>0</sub>)) 处切线斜率：切线 y − f(x<sub>0</sub>) = f′(x<sub>0</sub>)(x − x<sub>0</sub>)；法线 y − f(x<sub>0</sub>) = −<span class="fr"><span class="n">1</span><span class="d">f′(x<sub>0</sub>)</span></span>(x − x<sub>0</sub>)（f′(x<sub>0</sub>) ≠ 0）。</span></li>
+<li id="ch2-s1-p3"><b>可导与连续</b>
+<span class="kd">可导 ⇒ 连续；连续不一定可导（|x| 在 x = 0 处连续但不可导）。所以「连续」是可导的<b>必要不充分</b>条件（期中判 2 ×、选 2 B）。</span></li>
+<li id="ch2-s1-p4"><b>用定义求导的三种场合</b>
+<span class="kd">① 分段函数在分界点；② 含绝对值、根号的尖点；③ 抽象函数 f′(x<sub>0</sub>) 的极限变形。例：lim<sub>h→0</sub> [f(x<sub>0</sub>+2h) − f(x<sub>0</sub>−h)]/h = 2f′(x<sub>0</sub>) + f′(x<sub>0</sub>) = 3f′(x<sub>0</sub>)。</span></li>
+<li id="ch2-s1-p5"><b>分段函数可导的判定</b>
+<span class="kd">先判连续（左右极限 = 函数值），再用定义分别算左右导数，二者相等才可导。期中选 3：f(x) = {e<sup>x</sup> − 1, x ≥ 0；x² − x, x &lt; 0}，f′<sub>+</sub>(0) = 1、f′<sub>−</sub>(0) = −1 ⇒ 连续但不可导（C）。</span></li>
+<li id="ch2-s1-p6"><b>奇偶性、周期性与导数</b>
+<span class="kd">可导奇函数的导数是偶函数，可导偶函数的导数是奇函数；周期函数的导数仍是同周期的周期函数。</span></li>
+</ol><div class="sect-h" id="ch2-s2">第二节 函数的求导法则<span class="pgx">2.2 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch2-s2-p1"><b>四则求导</b>
+<span class="kd">(u ± v)′ = u′ ± v′；(uv)′ = u′v + uv′；(<span class="fr"><span class="n">u</span><span class="d">v</span></span>)′ = <span class="fr"><span class="n">u′v − uv′</span><span class="d">v²</span></span>（v ≠ 0）；(Cu)′ = Cu′。</span></li>
+<li id="ch2-s2-p2"><b>基本导数表（必背）</b>
+<span class="kd">(C)′ = 0；(x<sup>μ</sup>)′ = μx<sup>μ−1</sup>；(a<sup>x</sup>)′ = a<sup>x</sup> ln a；(e<sup>x</sup>)′ = e<sup>x</sup>；(log<sub>a</sub>x)′ = 1/(x ln a)；(ln x)′ = 1/x；(sin x)′ = cos x；(cos x)′ = −sin x；(tan x)′ = sec²x；(cot x)′ = −csc²x；(sec x)′ = sec x tan x；(csc x)′ = −csc x cot x。</span></li>
+<li id="ch2-s2-p3"><b>反三角与反函数</b>
+<span class="kd">(arcsin x)′ = 1/√(1 − x²)；(arccos x)′ = −1/√(1 − x²)；(arctan x)′ = 1/(1 + x²)；(arccot x)′ = −1/(1 + x²)。反函数求导：dy/dx = 1/(dx/dy)。</span></li>
+<li id="ch2-s2-p4"><b>复合函数链式法则</b>
+<span class="kd">y = f(u)、u = g(x) ⇒ dy/dx = f′(u)·g′(x)，由外向内逐层求导再相乘。期中选 4：y = ln(1 + sin x²) ⇒ y′ = <span class="fr"><span class="n">2x cos x²</span><span class="d">1 + sin x²</span></span>（A）。</span></li>
+<li id="ch2-s2-p5"><b>先化简再求导</b>
+<span class="kd">根式有理化、假分式拆分、对数恒等式化简之后再求导。例：y = 1/(√(x + 1) + √(x − 1)) 先有理化成 (√(x + 1) − √(x − 1))/2。</span></li>
+<li id="ch2-s2-p6"><b>三个易错点</b>
+<span class="kd">(ln|x|)′ = 1/x（x ≠ 0）；(sin²x)′ = 2 sin x cos x（内层 cos x 别漏）；三项乘积 (uvw)′ = u′vw + uv′w + uvw′，逐项只导一个。</span></li>
+</ol><div class="sect-h" id="ch2-s3">第三节 高阶导数<span class="pgx">2.3 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch2-s3-p1"><b>高阶导数的定义</b>
+<span class="kd">f″(x) = (f′(x))′，记 y″、f″(x)、d²y/dx²；n 阶导数记 y<sup>(n)</sup> 或 f<sup>(n)</sup>(x)。求 n 阶导就是连续求导 n 次（低阶）或找规律（高阶）。</span></li>
+<li id="ch2-s3-p2"><b>四个必背的 n 阶导</b>
+<span class="kd">(e<sup>ax</sup>)<sup>(n)</sup> = a<sup>n</sup>e<sup>ax</sup>；(sin x)<sup>(n)</sup> = sin(x + nπ/2)；(cos x)<sup>(n)</sup> = cos(x + nπ/2)；(ln(1 + x))<sup>(n)</sup> = (−1)<sup>n−1</sup><span class="fr"><span class="n">(n−1)!</span><span class="d">(1+x)<sup>n</sup></span></span>；(1/(1+x))<sup>(n)</sup> = (−1)<sup>n</sup> n!/(1+x)<sup>n+1</sup>。</span></li>
+<li id="ch2-s3-p3"><b>多项式</b>
+<span class="kd">(x<sup>n</sup>)<sup>(n)</sup> = n!，(x<sup>n</sup>)<sup>(n+1)</sup> = 0；次数低于 n 的多项式 n 阶导为 0。</span></li>
+<li id="ch2-s3-p4"><b>莱布尼茨公式（了解）</b>
+<span class="kd">(uv)<sup>(n)</sup> = Σ<sub>k=0..n</sub> C<sub>n</sub><sup>k</sup> u<sup>(k)</sup>v<sup>(n−k)</sup>。当一个因子是低次多项式（如 x²e<sup>2x</sup>）时只保留 k = 0, 1, 2 三项，是求高阶导的快捷方式。</span></li>
+<li id="ch2-s3-p5"><b>与参数方程的联系</b>
+<span class="kd">参数方程的二阶导 d²y/dx² 就是对一阶导再求一次导（对 t 求），再除以 x′(t)，见 2.4 节与例 1。</span></li>
+<li id="ch2-s3-p6"><b>计算策略</b>
+<span class="kd">能化简先化简；指数/三角函数平移用公式；乘积有一个多项式因子用莱布尼茨；分式用部分分式或改写 (1+x)<sup>−1</sup> 型。</span></li>
+</ol><div class="sect-h" id="ch2-s4">第四节 隐函数及由参数方程所确定的函数的导数<span class="pgx">2.4 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch2-s4-p1"><b>隐函数求导</b>
+<span class="kd">方程 F(x, y) = 0 两边对 x 求导，把 y 看成 y(x)：遇到 y 的项乘 y′，遇到 xy 这类乘积用乘法法则。解出 y′ 即可。期中填 5：x² + xy + y² = 3 ⇒ 2x + y + xy′ + 2yy′ = 0 ⇒ y′ = −<span class="fr"><span class="n">2x + y</span><span class="d">x + 2y</span></span>。</span></li>
+<li id="ch2-s4-p2"><b>对数求导法</b>
+<span class="kd">适用于幂指函数 u<sup>v</sup>、多个因子的乘积 / 商 / 根式：两边取 ln 化成加减，再对 x 求导，最后回代 y。</span></li>
+<li id="ch2-s4-p3"><b>幂指函数的导数</b>
+<span class="kd">y = u(x)<sup>v(x)</sup> ⇒ y′ = y[v′ ln u + v·u′/u]。期中填 4：y = (2 + cos x)<sup>x</sup> ⇒ y′ = (2 + cos x)<sup>x</sup>[ln(2 + cos x) − <span class="fr"><span class="n">x sin x</span><span class="d">2 + cos x</span></span>]。</span></li>
+<li id="ch2-s4-p4"><b>参数方程一阶导</b>
+<span class="kd">x = φ(t)、y = ψ(t) 可导且 φ′(t) ≠ 0 ⇒ <span class="fr"><span class="n">dy</span><span class="d">dx</span></span> = <span class="fr"><span class="n">ψ′(t)</span><span class="d">φ′(t)</span></span>。</span></li>
+<li id="ch2-s4-p5"><b>参数方程二阶导</b>
+<span class="kd"><span class="fr"><span class="n">d²y</span><span class="d">dx²</span></span> = <span class="fr"><span class="n">d/dt</span><span class="d">dx/dt</span></span>(<span class="fr"><span class="n">ψ′(t)</span><span class="d">φ′(t)</span></span>) = <span class="fr"><span class="n">ψ″(t)φ′(t) − ψ′(t)φ″(t)</span><span class="d">[φ′(t)]³</span></span>。期中计算 1：x = t − sin t，y = 1 − cos t ⇒ dy/dx = sin t/(1 − cos t)，d²y/dx² = −1/(1 − cos t)²。</span></li>
+<li id="ch2-s4-p6"><b>最常见的错</b>
+<span class="kd">把 d²y/dx² 写成 y″(t)/x″(t)（错！）；求完一阶导对 t 求导后忘记再除以 x′(t)。正确流程只有一条：<b>d/dt（一阶导）÷ x′(t)</b>。</span></li>
+</ol><div class="sect-h" id="ch2-s5">第五节 函数的微分<span class="pgx">2.5 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch2-s5-p1"><b>微分定义</b>
+<span class="kd">Δy = AΔx + o(Δx)（A 与 Δx 无关）⇒ f 在 x<sub>0</sub> 可微，dy = AΔx = f′(x<sub>0</sub>)dx。一元函数可微 ⇔ 可导。</span></li>
+<li id="ch2-s5-p2"><b>几何意义</b>
+<span class="kd">dy 是切线纵坐标的增量，Δy 是曲线纵坐标的增量；Δy = dy + o(Δx)，|Δx| 很小时 Δy ≈ dy（以直代曲）。</span></li>
+<li id="ch2-s5-p3"><b>一阶微分形式不变性</b>
+<span class="kd">无论 u 是自变量还是中间变量，dy = f′(u)du 都成立。对隐式方程可以整体求微分：d(y sin x) − d(cos(x − y)) = 0 直接解出 dy（例 9）。</span></li>
+<li id="ch2-s5-p4"><b>微分运算法则</b>
+<span class="kd">d(u ± v) = du ± dv；d(uv) = v du + u dv；d(u/v) = (v du − u dv)/v²；与求导法则一一对应。</span></li>
+<li id="ch2-s5-p5"><b>近似计算</b>
+<span class="kd">f(x<sub>0</sub> + Δx) ≈ f(x<sub>0</sub>) + f′(x<sub>0</sub>)Δx；常用：e<sup>x</sup> ≈ 1 + x，ln(1 + x) ≈ x，sin x ≈ x，(1 + x)<sup>α</sup> ≈ 1 + αx（|x| 很小）。</span></li>
+<li id="ch2-s5-p6"><b>答题规范</b>
+<span class="kd">求 dy 的答案必须写成「dy = … dx」。期中填 4 的答案是 2<sup>π/2</sup>(ln 2 − π/4)dx，漏掉 dx 不得分。</span></li>
+</ol>
+</div><div class="mod">
+<h3><span class="mtag">M3</span>典型例题<span class="msub">先点「遮住解答」自己做，再展开对照</span></h3>
+<div class="eg">
+<div class="eg-h"><span class="eg-n">例 1</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">已知曲线由参数方程 x = t − sin t，y = 1 − cos t（0 &lt; t &lt; 2π）确定，求 <span class="fr"><span class="n">dy</span><span class="d">dx</span></span> 和 <span class="fr"><span class="n">d²y</span><span class="d">dx²</span></span>。<span class="qz-tag">期中计算 1 · 10 分</span></p>
+<div class="eg-s"><b>解　</b>求导：<span class="fr"><span class="n">dx</span><span class="d">dt</span></span> = 1 − cos t ≠ 0（0 &lt; t &lt; 2π），<span class="fr"><span class="n">dy</span><span class="d">dt</span></span> = sin t。<br>一阶：<span class="fr"><span class="n">dy</span><span class="d">dx</span></span> = <span class="fr"><span class="n">dy/dt</span><span class="d">dx/dt</span></span> = <span class="fr"><span class="n">sin t</span><span class="d">1 − cos t</span></span>。<br>二阶：<span class="fr"><span class="n">d²y</span><span class="d">dx²</span></span> = <span class="fr"><span class="n">d</span><span class="d">dx</span></span>(<span class="fr"><span class="n">sin t</span><span class="d">1 − cos t</span></span>) = <span class="fr"><span class="n"><span class="fr"><span class="n">cos t(1 − cos t) − sin²t</span><span class="d">(1 − cos t)²</span></span></span><span class="d">1 − cos t</span></span><br>= <span class="fr"><span class="n">cos t − 1</span><span class="d">(1 − cos t)³</span></span> = <b>−<span class="fr"><span class="n">1</span><span class="d">(1 − cos t)²</span></span></b>。</div>
+<p class="eg-t">二阶导的格式分最多：必须写「对 t 求导 ÷ (dx/dt)」。也可先化成一阶导 = cot(t/2) 再求导，结果一样但更快。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 2</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 y = (2 + cos x)<sup>x</sup>，求 dy|<sub>x=π/2</sub>。<span class="qz-tag">期中填 4</span></p>
+<div class="eg-s"><b>解　</b>两边取对数：ln y = x ln(2 + cos x)。<br>对 x 求导：<span class="fr"><span class="n">y′</span><span class="d">y</span></span> = ln(2 + cos x) − <span class="fr"><span class="n">x sin x</span><span class="d">2 + cos x</span></span>，<br>所以 y′ = (2 + cos x)<sup>x</sup>[ln(2 + cos x) − <span class="fr"><span class="n">x sin x</span><span class="d">2 + cos x</span></span>]。<br>代入 x = <span class="fr"><span class="n">π</span><span class="d">2</span></span>：cos = 0，sin = 1，y = 2<sup>π/2</sup>，y′ = 2<sup>π/2</sup>(ln 2 − <span class="fr"><span class="n">π</span><span class="d">4</span></span>)。<br>故 dy = <b>2<sup>π/2</sup>(ln 2 − <span class="fr"><span class="n">π</span><span class="d">4</span></span>)dx</b>。</div>
+<p class="eg-t">幂指函数一步都不能省：取对数 → 隐式求导 → 回代 y → 最后乘 dx。答案是 dy，不是 y′。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 3</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 y = y(x) 由 x² + xy + y² = 3 确定，求 <span class="fr"><span class="n">dy</span><span class="d">dx</span></span>。<span class="qz-tag">期中填 5</span></p>
+<div class="eg-s"><b>解　</b>两边对 x 求导（y 是 x 的函数）：<br>2x + (y + xy′) + 2yy′ = 0<br>⇒ (x + 2y)y′ = −(2x + y)<br>⇒ y′ = <b>−<span class="fr"><span class="n">2x + y</span><span class="d">x + 2y</span></span></b>（x + 2y ≠ 0 处）。</div>
+<p class="eg-t">xy 的导数是 y + xy′（乘积法则），y² 的导数是 2yy′（链式），这两处是唯一易错点。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 4</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 f(x) = {e<sup>x</sup> − 1, x ≥ 0；x² − x, x &lt; 0}，判断 f 在 x = 0 处（ ）。<br>(A) 间断且不可导　(B) 连续且可导　(C) 连续但不可导　(D) 可导但不连续<span class="qz-tag">期中选 3</span></p>
+<div class="eg-s"><b>解　</b>连续：f(0) = e<sup>0</sup> − 1 = 0；右极限 lim<sub>x→0<sup>+</sup></sub>(e<sup>x</sup> − 1) = 0；左极限 lim<sub>x→0<sup>−</sup></sub>(x² − x) = 0。三者相等 ⇒ 连续。<br>右导数：lim<sub>x→0<sup>+</sup></sub> <span class="fr"><span class="n">(e<sup>x</sup> − 1) − 0</span><span class="d">x</span></span> = 1；<br>左导数：lim<sub>x→0<sup>−</sup></sub> <span class="fr"><span class="n">(x² − x) − 0</span><span class="d">x</span></span> = lim<sub>x→0<sup>−</sup></sub>(x − 1) = −1。<br>左右导数不等 ⇒ 不可导。选 <b>(C)</b>。</div>
+<p class="eg-t">分段点可导三步：先算函数值与左右极限（连续），再用定义算左右导数；不能用求导公式直接代。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 5</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 y = ln(1 + sin x²)，求 y′。<span class="qz-tag">期中选 4</span></p>
+<div class="eg-s"><b>解　</b>由外向内三层：ln u → u = 1 + sin v → v = x²。<br>y′ = <span class="fr"><span class="n">1</span><span class="d">1 + sin x²</span></span> · cos x² · 2x = <b><span class="fr"><span class="n">2x cos x²</span><span class="d">1 + sin x²</span></span></b>（选 A）。</div>
+<p class="eg-t">链式法则每一层都要乘：最内层 x² 的导数是 2x，最容易被漏掉。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 6</span><span class="eg-lv">导数定义</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 f′(x<sub>0</sub>) 存在，求 <span class="lm">lim<span class="s">h→0</span></span> <span class="fr"><span class="n">f(x<sub>0</sub> + 2h) − f(x<sub>0</sub> − h)</span><span class="d">h</span></span>。</p>
+<div class="eg-s"><b>解　</b>拆成两段凑定义：<br>原式 = lim <span class="fr"><span class="n">f(x<sub>0</sub> + 2h) − f(x<sub>0</sub>)</span><span class="d">2h</span></span>·2 + lim <span class="fr"><span class="n">f(x<sub>0</sub>) − f(x<sub>0</sub> − h)</span><span class="d">h</span></span><br>= 2f′(x<sub>0</sub>) + lim <span class="fr"><span class="n">f(x<sub>0</sub> − h) − f(x<sub>0</sub>)</span><span class="d">−h</span></span> = 2f′(x<sub>0</sub>) + f′(x<sub>0</sub>) = <b>3f′(x<sub>0</sub>)</b>。</div>
+<p class="eg-t">增量的系数要配对：+2h 配 2，−h 配 +1（因为差商分子是 f(x<sub>0</sub>) − f(x<sub>0</sub>−h)）。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 7</span><span class="eg-lv">对数求导</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 y = x<sup>sin x</sup>（x &gt; 0），求 y′。</p>
+<div class="eg-s"><b>解　</b>两边取对数：ln y = sin x · ln x。<br>求导：<span class="fr"><span class="n">y′</span><span class="d">y</span></span> = cos x · ln x + <span class="fr"><span class="n">sin x</span><span class="d">x</span></span>。<br>回代：y′ = <b>x<sup>sin x</sup>(cos x ln x + <span class="fr"><span class="n">sin x</span><span class="d">x</span></span>)</b>。</div>
+<p class="eg-t">底数和指数都含 x：既不是幂函数也不是指数函数，必须取对数（或写 e<sup>sin x ln x</sup>）。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 8</span><span class="eg-lv">切线</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求曲线 y = x² 的经过点 (0, −4) 的切线方程。</p>
+<div class="eg-s"><b>解　</b>点 (0, −4) 不在曲线上，先设切点 (a, a²)：斜率 k = 2a，切线 y − a² = 2a(x − a)。<br>代入 (0, −4)：−4 − a² = −2a² ⇒ a² = 4 ⇒ a = ±2。<br>a = 2：y − 4 = 4(x − 2) ⇒ <b>y = 4x − 4</b>；a = −2：y − 4 = −4(x + 2) ⇒ <b>y = −4x − 4</b>。</div>
+<p class="eg-t">「在点 P 处的切线」P 是切点；「过点 P 的切线」P 不一定在曲线上，必须设切点，通常有两条。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 9</span><span class="eg-lv">隐式微分</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 y sin x − cos(x − y) = 0，求 dy。</p>
+<div class="eg-s"><b>解　</b>整体求微分（一阶微分形式不变性）：<br>d(y sin x) = sin x dy + y cos x dx；d(cos(x − y)) = −sin(x − y)(dx − dy)。<br>代入并整理：<br>[sin x − sin(x − y)]dy + [y cos x + sin(x − y)]dx = 0<br>⇒ dy = <b>−<span class="fr"><span class="n">y cos x + sin(x − y)</span><span class="d">sin x − sin(x − y)</span></span> dx</b>。</div>
+<p class="eg-t">d(cos(x − y)) 里 (x − y) 是内层，微分是 dx − dy，符号最容易错；整理时把 dy 和 dx 分别归拢。</p>
+</div>
+</div><div class="mod">
+<h3><span class="mtag">M4</span>易错点与对点自测<span class="msub">扣分常从这里开始；自测先做再展开</span></h3>
+<div class="sect-h">易错清单<span class="pgx">按期中/小测失分点整理</span></div><ul class="pit">
+<li><b>参数方程二阶导</b>不是 y″(t)/x″(t)：先对一阶导（t 的函数）求导，再除以 x′(t)。</li>
+<li><b>求 dy 必须写 dx。</b>dy = y′dx 是微分，y′ 只是导数；Δy = dy + o(Δx)，两者不相等。</li>
+<li><b>隐函数求导时 y 是 x 的函数：</b>(xy)′ = y + xy′，(y²)′ = 2yy′；幂指函数 u<sup>v</sup> 先取对数。</li>
+<li><b>分段点可导性必须用定义</b>：先看连续，再算左右导数；「可导 ⇒ 连续」反之不成立。</li>
+<li><b>导数定义题的增量要配对</b>：[f(x<sub>0</sub>+2h) − f(x<sub>0</sub>−h)]/h → 3f′(x<sub>0</sub>)，不是 1f′ 也不是 2f′。</li>
+<li><b>(ln|x|)′ = 1/x；复合最内层别漏</b>：ln(1 + sin x²) 的最内层导数是 2x。</li>
+<li><b>切线问题分清「在点」与「过点」：</b>过点要设切点，通常解出两条切线。</li>
+</ul><div class="sect-h">对点自测<span class="pgx">4 题 · 先动笔再展开</span></div><div class="exset">
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 1</span>先自己做，再展开答案</div>
+<p class="ex-q">求 y = ln cos(e<sup>x</sup>) 的导数 y′。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>由外向内：ln u → u = cos v → v = e<sup>x</sup>。<br>y′ = <span class="fr"><span class="n">1</span><span class="d">cos(e<sup>x</sup>)</span></span>·(−sin(e<sup>x</sup>))·e<sup>x</sup> = <b>−e<sup>x</sup> tan(e<sup>x</sup>)</b>。</p>
+<p class="ex-t">三层链式，最内层 e<sup>x</sup> 的导数还是 e<sup>x</sup>；把 1/cos 写成 sec 也可以。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 2</span>先自己做，再展开答案</div>
+<p class="ex-q">设 y = y(x) 由 e<sup>y</sup> + xy − e = 0 确定，求 y′(0)。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>x = 0 时 e<sup>y</sup> = e ⇒ y = 1。<br>两边对 x 求导：e<sup>y</sup>y′ + y + xy′ = 0。<br>代入 (0, 1)：e·y′(0) + 1 + 0 = 0 ⇒ y′(0) = <b>−1/e</b>。</p>
+<p class="ex-t">先代 x = 0 求出切点对应的 y 值，再代进导数方程，比解出一般 y′ 快得多。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 3</span>先自己做，再展开答案</div>
+<p class="ex-q">求参数方程 x = t²，y = t³（t ≠ 0）确定的函数的 <span class="fr"><span class="n">dy</span><span class="d">dx</span></span> 与 <span class="fr"><span class="n">d²y</span><span class="d">dx²</span></span>。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>dy/dx = (3t²)/(2t) = 3t/2。<br>d²y/dx² = <span class="fr"><span class="n">d/dt (3t/2)</span><span class="d">dx/dt</span></span> = <span class="fr"><span class="n">3/2</span><span class="d">2t</span></span> = <b>3/(4t)</b>。</p>
+<p class="ex-t">二阶导的答案仍是 t 的函数；验证：与公式 [y″x′ − y′x″]/(x′)³ = (6t·2t − 3t²·2)/(2t)³ = 6t²/8t³ = 3/(4t) 一致。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 4</span>先自己做，再展开答案</div>
+<p class="ex-q">求曲线 y = x³ 在点 (1, 1) 处的切线方程。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>y′ = 3x²，在 x = 1 处 k = 3。<br>切线：y − 1 = 3(x − 1)，即 <b>y = 3x − 2</b>。</p>
+<p class="ex-t">点在曲线上，直接代；若改成「过点 (1, 1) 的切线」且该点不在曲线上，就要设切点。</p></div>
+</details>
+</div>
+</div>
+</div>
+</section>
+<section class="unit mth" id="ch3" data-unit="ch3" data-title="中值定理与导数应用">
+<div class="uhead">
+  <div class="uno">03</div>
+  <div class="ut"><h2 class="u2t">中值定理与导数应用<span class="uzh">第 3 章 · 4 节 · 期中 32 分</span></h2>
+  <p class="usub">课件 4 节（3.1 / 3.2 / 3.4 / 3.5）　·　期中已考 32 分　·　核心：中值定理证明 / 洛必达 / 单调凹凸 / 极值最值</p></div>
+  <div class="ubadges"><button class="btn-done" type="button" data-unit="ch3">标记已学</button></div>
+</div>
+<div class="mod qk" id="ch3-qk">
+<h3><span class="mtag">M0</span>15 分钟速览<span class="msub">先看这一块，再决定要不要逐节细读</span></h3>
+<div class="qk-grid">
+<div class="qk-c"><b>必背三条</b><ol><li>拉格朗日中值定理：f 在 [a, b] 连续、在 (a, b) 可导 ⇒ 存在 ξ ∈ (a, b)，f(b) − f(a) = f′(ξ)(b − a)；罗尔定理是 f(a) = f(b) 的特例</li><li>洛必达法则：0/0 或 ∞/∞ 型，lim <span class="fr"><span class="n">f(x)</span><span class="d">g(x)</span></span> = lim <span class="fr"><span class="n">f′(x)</span><span class="d">g′(x)</span></span>；先化简、每步验型，f′/g′ 极限不存在时失效</li><li>单调与凹凸：f′ &gt; 0 ⇒ 增，f′ &lt; 0 ⇒ 减；f″ &gt; 0 ⇒ 凹（向上弯），f″ &lt; 0 ⇒ 凸（向下弯）；f″ 在 x<sub>0</sub> 两侧变号 ⇒ (x<sub>0</sub>, f(x<sub>0</sub>)) 是拐点</li></ol></div>
+<div class="qk-c"><b>高频失分</b><p><b>中值定理证明不写条件</b>（闭区间连续、开区间可导）直接扣步骤分；ξ、η 必须写在开区间内。</p><p><b>拐点是点，不是数：</b>必须写完整坐标 (x<sub>0</sub>, f(x<sub>0</sub>))，并且验证 f″ 在两侧变号；f″(x<sub>0</sub>) = 0 不一定是拐点。</p><p><b>洛必达不是万能的：</b>先确认 0/0 或 ∞/∞；对 (x + sin x)/x 求导后极限不存在，但原极限等于 1。</p><p class="qk-time">建议学时　4–5 小时</p></div>
+<div class="qk-c"><b>期中怎么考</b><ul class="qk-v"><li><span class="qk-vt">判断：驻点与极值（3.5）</span><span class="qk-vd">2 分</span></li><li><span class="qk-vt">计算：拉格朗日中值定理双区间证明</span><span class="qk-vd">10 分</span></li><li><span class="qk-vt">计算：单调、极值、凹凸、拐点（综合）</span><span class="qk-vd">20 分</span></li><li><span class="qk-vt">小题：洛必达、中值定理条件辨析</span><span class="qk-vd">选择/填空</span></li></ul></div>
+</div>
+</div>
+<p class="lead">第 3 章是「导数拿来用」：先用中值定理把函数值和导数值连起来（证明题），再用导数判断函数的单调、凹凸、极值（计算大题）。期中卷 32 分全部落在这两块：一道 10 分的中值定理证明、一道 20 分的三次函数综合分析、一道极值概念判断。<b>3.3 泰勒公式、3.6 图形描绘、3.7 曲率不在大纲里</b>，不用看。</p><div class="mod">
+<h3><span class="mtag">M1</span>节与必会<span class="msub">按教学大纲与课件节次 · 这一节必须会什么、期末怎么考</span></h3>
+<table class="sectbl"><colgroup><col style="width:26%"><col style="width:39%"><col style="width:35%"></colgroup><thead><tr><th>节</th><th>必须会</th><th>期末怎么考</th></tr></thead><tbody><tr><td><a href="#ch3-s1">第一节 微分中值定理</a><span class="pg">3.1</span></td><td>罗尔、拉格朗日、柯西定理的条件与结论；构造辅助函数；证不等式与等式</td><td>期中计算 2（10 分）：在 [0, 1/2]、[1/2, 1] 上各用一次拉格朗日</td></tr><tr><td><a href="#ch3-s2">第二节 洛必达法则</a><span class="pg">3.2</span></td><td>0/0 与 ∞/∞ 型；0·∞、∞−∞、0<sup>0</sup>、1<sup>∞</sup> 的化归；失效情形</td><td>极限小题的工具；与等价无穷小配合，先化简再求导</td></tr><tr><td><a href="#ch3-s4">第四节 函数的单调性与曲线的凹凸性</a><span class="pg">3.4</span></td><td>用 f′ 判单调、用 f″ 判凹凸、求拐点</td><td>期中计算 4(2)（约 10 分）：凹/凸区间与拐点，必须列表或写清符号</td></tr><tr><td><a href="#ch3-s5">第五节 函数的极值与最大值最小值</a><span class="pg">3.5</span></td><td>极值的必要条件、第一/第二充分条件、闭区间最值、应用</td><td>期中判 4（驻点 ≠ 极值）、计算 4(1)（约 10 分）：单调区间与极值</td></tr></tbody></table>
+</div><div class="mod">
+<h3><span class="mtag">M2</span>逐节知识点<span class="msub">按课件节次 · 定义 / 条件 / 公式 / 套路</span></h3>
+<div class="sect-h" id="ch3-s1">第一节 微分中值定理<span class="pgx">3.1 · 7 条</span></div>
+<ol class="kpt">
+<li id="ch3-s1-p1"><b>费马引理</b>
+<span class="kd">若 f 在 x<sub>0</sub> 处可导且取得极值，则 f′(x<sub>0</sub>) = 0。几何意义：可导的极值点处切线水平。它是罗尔定理的证明工具。</span></li>
+<li id="ch3-s1-p2"><b>罗尔定理</b>
+<span class="kd">f 在 [a, b] 连续、在 (a, b) 可导、f(a) = f(b) ⇒ 存在 ξ ∈ (a, b) 使 f′(ξ) = 0。三个条件缺一不可（如 f(x) = x 在 [0, 1]；f(x) = |x| 在 [−1, 1]）。</span></li>
+<li id="ch3-s1-p3"><b>拉格朗日中值定理</b>
+<span class="kd">f 在 [a, b] 连续、在 (a, b) 可导 ⇒ 存在 ξ ∈ (a, b) 使 f(b) − f(a) = f′(ξ)(b − a)；也写成 f(b) = f(a) + f′(a + θ(b − a))(b − a)，0 &lt; θ &lt; 1。</span></li>
+<li id="ch3-s1-p4"><b>两个推论</b>
+<span class="kd">在区间 I 上 f′(x) ≡ 0 ⇒ f 为常数；f′ = g′ ⇒ f = g + C。用来证恒等式：设 f(x) = arcsin x + arccos x，f′(x) ≡ 0 ⇒ f 为常数，代 x = 0 得 f ≡ π/2。</span></li>
+<li id="ch3-s1-p5"><b>柯西中值定理</b>
+<span class="kd">f、g 在 [a, b] 连续、在 (a, b) 可导且 g′(x) ≠ 0 ⇒ 存在 ξ ∈ (a, b)，<span class="fr"><span class="n">f(b) − f(a)</span><span class="d">g(b) − g(a)</span></span> = <span class="fr"><span class="n">f′(ξ)</span><span class="d">g′(ξ)</span></span>。它是洛必达法则的理论依据（大纲只要求了解）。</span></li>
+<li id="ch3-s1-p6"><b>构造辅助函数的三条线索</b>
+<span class="kd">① 结论是 f′(ξ) + g′(ξ)f(ξ) = 0 ⇒ 令 F(x) = f(x)e<sup>g(x)</sup>；② ξf′(ξ) + nf(ξ) = 0 ⇒ F(x) = x<sup>n</sup>f(x)；③ 要证的式子形如 f′(ξ) = k 或 f′(ξ) = 2ξ·[f(1) − f(0)]，把不含 ξ 的项凑成一个函数的导数，令 F(x) = f(x) − x²[f(1) − f(0)]（例 7）。</span></li>
+<li id="ch3-s1-p7"><b>双中值与分区间</b>
+<span class="kd">结论里同时出现 ξ、η，或给定了 1/2 这类分点 ⇒ 把区间切开，每一段各用一次中值定理，再把两式相加/相减。期中计算 2 就是标准型（例 1）。</span></li>
+</ol><div class="sect-h" id="ch3-s2">第二节 洛必达法则<span class="pgx">3.2 · 7 条</span></div>
+<ol class="kpt">
+<li id="ch3-s2-p1"><b>0/0 型</b>
+<span class="kd">lim f = lim g = 0；在 x<sub>0</sub> 的去心邻域内 f、g 可导且 g′ ≠ 0；lim f′/g′ 存在（或为 ∞）⇒ lim f/g = lim f′/g′。用之前先确认是 0/0。</span></li>
+<li id="ch3-s2-p2"><b>∞/∞ 型</b>
+<span class="kd">lim f = lim g = ∞（x → x<sub>0</sub>、x → ∞、单侧都成立），条件同上，结论同 0/0 型。</span></li>
+<li id="ch3-s2-p3"><b>其他未定式的化归</b>
+<span class="kd">0·∞ → 取倒数放分母：f·g = f/(1/g) 或 g/(1/f)；∞ − ∞ → 通分、有理化、提公因式；0<sup>0</sup>、1<sup>∞</sup>、∞<sup>0</sup> → 取对数 y = e<sup>v ln u</sup>，先算指数上的 0·∞。</span></li>
+<li id="ch3-s2-p4"><b>正确的使用顺序</b>
+<span class="kd">先做等价替换、四则运算、提出非零因子，把式子化到最简，再用洛必达；每求一次导都要检查是否仍是未定式，一旦不是就停。</span></li>
+<li id="ch3-s2-p5"><b>失效的情形</b>
+<span class="kd">lim f′/g′ 不存在（如振荡）时，洛必达法则<b>不能得出任何结论</b>，原极限可能仍然存在。例：lim<sub>x→∞</sub> (x + sin x)/x = 1，但 (1 + cos x) 的极限不存在；改用 1 + sin x/x → 1。</span></li>
+<li id="ch3-s2-p6"><b>数列极限怎么办</b>
+<span class="kd">数列是离散变量，不能直接求导用洛必达；先改写为函数极限 lim<sub>x→+∞</sub> f(x)，算完再回到 n → ∞。</span></li>
+<li id="ch3-s2-p7"><b>与等价无穷小配合</b>
+<span class="kd">lim<sub>x→0</sub> <span class="fr"><span class="n">tan x − x</span><span class="d">x − sin x</span></span> = lim <span class="fr"><span class="n">x³/3</span><span class="d">x³/6</span></span> = 2；用洛必达也可：(sec²x − 1)/(1 − cos x) ~ x²/(x²/2) = 2。两套工具谁快用谁。</span></li>
+</ol><div class="sect-h" id="ch3-s4">第四节 函数的单调性与曲线的凹凸性<span class="pgx">3.4 · 6 条</span></div>
+<ol class="kpt">
+<li id="ch3-s4-p1"><b>单调性的判定</b>
+<span class="kd">f 在区间 I 上可导：f′(x) &gt; 0 ⇒ f 在 I 上严格增；f′(x) &lt; 0 ⇒ 严格减（个别点 f′ = 0 不影响）。求法：定义域 → 求 f′ 的零点与不存在的点 → 划分区间 → 判 f′ 符号 → 写单调区间。</span></li>
+<li id="ch3-s4-p2"><b>凹凸性的判定</b>
+<span class="kd">f″(x) &gt; 0 ⇒ 曲线是<b>凹</b>的（向上弯曲）；f″(x) &lt; 0 ⇒ 曲线是<b>凸</b>的（向下弯曲）。按课件与期中答案的口径：凹区间对应 f″ &gt; 0，凸区间对应 f″ &lt; 0，答卷上写清楚「凹区间 / 凸区间」。</span></li>
+<li id="ch3-s4-p3"><b>拐点的定义</b>
+<span class="kd">凹凸性的分界点 (x<sub>0</sub>, f(x<sub>0</sub>))：f″(x<sub>0</sub>) = 0 或 f″(x<sub>0</sub>) 不存在，且 f″ 在 x<sub>0</sub> 左右两侧<b>变号</b>，同时 f 在该点连续。拐点是坐标点，必须写完整。</span></li>
+<li id="ch3-s4-p4"><b>求凹凸区间与拐点的步骤</b>
+<span class="kd">定义域 → 求 f″ → 找 f″ = 0 与 f″ 不存在的点 → 列表判 f″ 在各区间的符号 → 写凹区间、凸区间与拐点坐标。</span></li>
+<li id="ch3-s4-p5"><b>两个经典例</b>
+<span class="kd">y = x<sup>1/3</sup>：f″ = −2/(9x<sup>5/3</sup>) 在 x = 0 不存在，x &lt; 0 时 f″ &gt; 0（凹），x &gt; 0 时 f″ &lt; 0（凸）⇒ 拐点 (0, 0)（例 8）。y = 3x⁴ − 4x³ + 1：f″ = 12x(3x − 2) ⇒ 拐点 (0, 1) 与 (2/3, 11/27)。</span></li>
+<li id="ch3-s4-p6"><b>期中计算 4 的完整结果</b>
+<span class="kd">f(x) = 2x³ − 3x² − 12x + 5：f′ = 6(x + 1)(x − 2)，f″ = 12(x − 1/2)。增区间 (−∞, −1)、(2, +∞)，减区间 (−1, 2)；凸区间 (−∞, 1/2)，凹区间 (1/2, +∞)，拐点 (1/2, −3/2)（例 2）。</span></li>
+</ol><div class="sect-h" id="ch3-s5">第五节 函数的极值与最大值最小值<span class="pgx">3.5 · 7 条</span></div>
+<ol class="kpt">
+<li id="ch3-s5-p1"><b>极值的定义与必要条件</b>
+<span class="kd">f 在 x<sub>0</sub> 的某邻域内恒有 f(x) ≤ f(x<sub>0</sub>)（或 ≥）称极大（小）值。可导的极值点必有 f′(x<sub>0</sub>) = 0（驻点）。注意：驻点不一定是极值点（x³ 在 0），极值点也可能不可导（|x| 在 0）。</span></li>
+<li id="ch3-s5-p2"><b>第一充分条件</b>
+<span class="kd">f 在 x<sub>0</sub> 连续，在去心邻域可导：x 由小到大经过 x<sub>0</sub> 时，f′ 由正变负 ⇒ 极大值；由负变正 ⇒ 极小值；不变号 ⇒ 不是极值。</span></li>
+<li id="ch3-s5-p3"><b>第二充分条件</b>
+<span class="kd">f′(x<sub>0</sub>) = 0 且 f″(x<sub>0</sub>) ≠ 0：f″(x<sub>0</sub>) &lt; 0 ⇒ 极大值；f″(x<sub>0</sub>) &gt; 0 ⇒ 极小值。f″(x<sub>0</sub>) = 0 时失效（x³、x⁴ 在 0 处），必须回到第一条件。</span></li>
+<li id="ch3-s5-p4"><b>求极值的标准步骤</b>
+<span class="kd">定义域 → f′ → 求驻点与 f′ 不存在的点 → 列表判 f′ 符号（或用二阶导）→ 写「在 x = … 处取极大（小）值 …」。</span></li>
+<li id="ch3-s5-p5"><b>闭区间上的最值</b>
+<span class="kd">连续函数在 [a, b] 上的最值只可能在驻点、f′ 不存在的点、端点 a、b 处取到：全部算出比较即可。实际问题中若驻点唯一，它就是要找的最值点。</span></li>
+<li id="ch3-s5-p6"><b>证明不等式与方程根的个数</b>
+<span class="kd">不等式：移项构造函数 → 求导判单调或求最值 → 与端点/特殊点的值比较（例 6）。方程根：零点定理证存在，单调性或极值符号证唯一。</span></li>
+<li id="ch3-s5-p7"><b>期中卷的两个落点</b>
+<span class="kd">判 4：f′(x<sub>0</sub>) = 0 不能推出极值，反例 f(x) = x³ 在 x = 0。计算 4(1)：f(x) = 2x³ − 3x² − 12x + 5 在 x = −1 处取极大值 f(−1) = 12，在 x = 2 处取极小值 f(2) = −15。</span></li>
+</ol>
+</div><div class="mod">
+<h3><span class="mtag">M3</span>典型例题<span class="msub">先点「遮住解答」自己做，再展开对照</span></h3>
+<div class="eg">
+<div class="eg-h"><span class="eg-n">例 1</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 f(x) 在 [0, 1] 上连续、在 (0, 1) 内可导，且 f(0) = 0、f(1) = 1。证明：存在 ξ ∈ (0, 1/2) 和 η ∈ (1/2, 1)，使 f′(ξ) + f′(η) = 2。<span class="qz-tag">期中计算 2 · 10 分</span></p>
+<div class="eg-s"><b>解　</b>结论里的 1/2 提示把 [0, 1] 分成两段，各用一次拉格朗日中值定理。<br>① 在 [0, 1/2] 上：f 连续、在 (0, 1/2) 可导，存在 ξ ∈ (0, 1/2)，<br>f′(ξ) = <span class="fr"><span class="n">f(1/2) − f(0)</span><span class="d">1/2 − 0</span></span> = 2f(1/2)。<br>② 在 [1/2, 1] 上：同理存在 η ∈ (1/2, 1)，<br>f′(η) = <span class="fr"><span class="n">f(1) − f(1/2)</span><span class="d">1 − 1/2</span></span> = 2[1 − f(1/2)]。<br>两式相加：f′(ξ) + f′(η) = 2f(1/2) + 2[1 − f(1/2)] = 2。证毕。</div>
+<p class="eg-t">三个得分点：分区间、每段都写「满足拉格朗日中值定理的条件」、相加消去 f(1/2)。结论里的常数 2 就是两段长度 1/2 的倒数。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 2</span><span class="eg-lv">期中真题</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">已知 f(x) = 2x³ − 3x² − 12x + 5，求：(1) 单调区间及极值；(2) 凹凸区间及拐点。<span class="qz-tag">期中计算 4 · 20 分</span></p>
+<div class="eg-s"><b>解　</b><b>(1)</b> f′(x) = 6x² − 6x − 12 = 6(x + 1)(x − 2)。令 f′ = 0 得 x = −1、x = 2。<table><thead><tr><th>x</th><th>(−∞, −1)</th><th>−1</th><th>(−1, 2)</th><th>2</th><th>(2, +∞)</th></tr></thead><tbody><tr><td>f′(x)</td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td></tr><tr><td>f(x)</td><td>↗</td><td>极大 12</td><td>↘</td><td>极小 −15</td><td>↗</td></tr></tbody></table>所以单调递增区间为 (−∞, −1)、(2, +∞)，单调递减区间为 (−1, 2)。<br>极大值 f(−1) = 2(−1) − 3(1) + 12 + 5 = 12；极小值 f(2) = 16 − 12 − 24 + 5 = −15。<br><b>(2)</b> f″(x) = 12x − 6 = 12(x − 1/2)。当 x &lt; 1/2 时 f″ &lt; 0（凸）；当 x &gt; 1/2 时 f″ &gt; 0（凹）。<br>凸区间 (−∞, 1/2)，凹区间 (1/2, +∞)；f(1/2) = 1/4 − 3/4 − 6 + 5 = −3/2，所以拐点为 <b>(1/2, −3/2)</b>。</div>
+<p class="eg-t">先写 f′ 的因式分解，再列表；极值必须写「在 x = … 处取极大（小）值 …」；拐点写坐标。凹/凸按课件口径：f″ &gt; 0 凹，f″ &lt; 0 凸。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 3</span><span class="eg-lv">洛必达</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求下列极限：(1) <span class="lm">lim<span class="s">x→0<sup>+</sup></span></span> x ln x；(2) <span class="lm">lim<span class="s">x→π/2</span></span> (sec x − tan x)。</p>
+<div class="eg-s"><b>解　</b>(1) 0·∞ 型，把 x 写成 1/(1/x)：<span class="fr"><span class="n">ln x</span><span class="d">1/x</span></span> → <span class="fr"><span class="n">1/x</span><span class="d">−1/x²</span></span> = −x → 0，所以原式 = <b>0</b>。<br>(2) ∞ − ∞ 型，先通分：<span class="fr"><span class="n">1 − sin x</span><span class="d">cos x</span></span>（0/0），分子分母求导：<span class="fr"><span class="n">−cos x</span><span class="d">−sin x</span></span> → 0（x → π/2<sup>−</sup>）；也可先化 <span class="fr"><span class="n">cos x</span><span class="d">1 + sin x</span></span> → 0。原式 = <b>0</b>。</div>
+<p class="eg-t">0·∞ 把对数放分子、幂函数取倒数放分母（对数求导后会变简单）；∞ − ∞ 先通分或有理化，再判断型。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 4</span><span class="eg-lv">0⁰ 型</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">x→0<sup>+</sup></span></span> x<sup>x</sup>。</p>
+<div class="eg-s"><b>解　</b>0<sup>0</sup> 型，取对数：x<sup>x</sup> = e<sup>x ln x</sup>。由例 3(1)，lim<sub>x→0<sup>+</sup></sub> x ln x = 0，所以原式 = e<sup>0</sup> = <b>1</b>。</div>
+<p class="eg-t">幂指函数未定式的固定流程：写成 e<sup>v ln u</sup>，先算指数上的极限，再放回 e 的指数。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 5</span><span class="eg-lv">失效情形</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">判断：用洛必达法则求 <span class="lm">lim<span class="s">x→∞</span></span> <span class="fr"><span class="n">x + sin x</span><span class="d">x</span></span> 是否可行？</p>
+<div class="eg-s"><b>解　</b>不可行。求导后 <span class="fr"><span class="n">1 + cos x</span><span class="d">1</span></span> 的极限不存在（振荡），洛必达法则失效，不能说明原极限不存在。<br>正确做法：<span class="fr"><span class="n">x + sin x</span><span class="d">x</span></span> = 1 + <span class="fr"><span class="n">sin x</span><span class="d">x</span></span> → 1 + 0 = <b>1</b>。</div>
+<p class="eg-t">洛必达的三个前提之一是「lim f′/g′ 存在（或为 ∞）」。求导后振荡就立即停手，换四则运算或有界性。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 6</span><span class="eg-lv">证不等式</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">证明：当 x &gt; 0 时，<span class="fr"><span class="n">x</span><span class="d">1 + x</span></span> &lt; ln(1 + x) &lt; x。</p>
+<div class="eg-s"><b>解　</b>设 f(t) = ln(1 + t)，它在 [0, x] 上连续、在 (0, x) 内可导。<br>由拉格朗日中值定理，存在 ξ ∈ (0, x)，使 ln(1 + x) − ln 1 = f′(ξ)·x = <span class="fr"><span class="n">x</span><span class="d">1 + ξ</span></span>。<br>因为 0 &lt; ξ &lt; x，所以 1 &lt; 1 + ξ &lt; 1 + x，从而 <span class="fr"><span class="n">1</span><span class="d">1 + x</span></span> &lt; <span class="fr"><span class="n">1</span><span class="d">1 + ξ</span></span> &lt; 1。<br>乘 x &gt; 0 得 <span class="fr"><span class="n">x</span><span class="d">1 + x</span></span> &lt; ln(1 + x) &lt; x。</div>
+<p class="eg-t">「常数变区间」：把 ξ 夹在 0 与 x 之间，再把 1/(1 + ξ) 放大、缩小；这是中值定理证不等式的标准套路。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 7</span><span class="eg-lv">构造辅助函数</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 f 在 [0, 1] 上连续、在 (0, 1) 内可导，证明：至少存在一点 ξ ∈ (0, 1)，使 f′(ξ) = 2ξ[f(1) − f(0)]。</p>
+<div class="eg-s"><b>解　</b>把结论移项：f′(ξ) − 2ξ[f(1) − f(0)] = 0。这提示构造 F(x) = f(x) − x²[f(1) − f(0)]。<br>F 在 [0, 1] 连续、在 (0, 1) 可导，且 F(0) = f(0)，F(1) = f(1) − [f(1) − f(0)] = f(0)。<br>F(0) = F(1)，由罗尔定理，存在 ξ ∈ (0, 1) 使 F′(ξ) = 0，即 f′(ξ) − 2ξ[f(1) − f(0)] = 0，也就是 f′(ξ) = 2ξ[f(1) − f(0)]。</div>
+<p class="eg-t">含 f(1) − f(0) 的项是常数，积分回去是 x²[f(1) − f(0)]；构造辅助函数的口诀：把结论写成「某个函数的导数 = 0」。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 8</span><span class="eg-lv">拐点</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求曲线 y = x<sup>1/3</sup> 的拐点。</p>
+<div class="eg-s"><b>解　</b>y′ = <span class="fr"><span class="n">1</span><span class="d">3</span></span>x<sup>−2/3</sup>，y″ = −<span class="fr"><span class="n">2</span><span class="d">9</span></span>x<sup>−5/3</sup>。<br>x = 0 处 y″ 不存在，但 y 在 x = 0 连续。当 x &lt; 0 时 x<sup>−5/3</sup> &lt; 0 ⇒ y″ &gt; 0（凹）；当 x &gt; 0 时 x<sup>−5/3</sup> &gt; 0 ⇒ y″ &lt; 0（凸）。<br>y″ 在 x = 0 两侧变号，所以拐点是 <b>(0, 0)</b>。</div>
+<p class="eg-t">拐点也可能出现在二阶导数不存在的点；只要 f 连续且 f″ 两侧变号即可。y = x<sup>1/3</sup> 在 x = 0 处还是垂直切线。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 9</span><span class="eg-lv">极值第一条件</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求函数 f(x) = (x − 1)x<sup>2/3</sup> 的极值。</p>
+<div class="eg-s"><b>解　</b>f′(x) = x<sup>2/3</sup> + <span class="fr"><span class="n">2</span><span class="d">3</span></span>(x − 1)x<sup>−1/3</sup> = <span class="fr"><span class="n">5x − 2</span><span class="d">3x<sup>1/3</sup></span></span>（x ≠ 0）。<br>可能极值点：驻点 x = 2/5，不可导点 x = 0。<br>x &lt; 0 时 f′ &gt; 0；0 &lt; x &lt; 2/5 时 f′ &lt; 0；x &gt; 2/5 时 f′ &gt; 0。<br>所以 x = 0 处取极大值 f(0) = 0；x = 2/5 处取极小值 f(2/5) = −<span class="fr"><span class="n">3</span><span class="d">5</span></span>·(<span class="fr"><span class="n">2</span><span class="d">5</span></span>)<sup>2/3</sup>。</div>
+<p class="eg-t">极值点要同时检查驻点和不可导点；x = 0 处 f′ 不存在但 f 连续且 f′ 变号，所以是极大值点。</p>
+</div>
+</div><div class="mod">
+<h3><span class="mtag">M4</span>易错点与对点自测<span class="msub">扣分常从这里开始；自测先做再展开</span></h3>
+<div class="sect-h">易错清单<span class="pgx">按期中失分点整理</span></div><ul class="pit">
+<li><b>中值定理的格式：</b>先写「f 在 [a, b] 连续、在 (a, b) 可导」，再由拉格朗日（或罗尔）得「存在 ξ ∈ (a, b) 使 …」，条件与开区间都不能省。</li>
+<li><b>结论里出现两个中值或 1/2 分点 ⇒ 分区间</b>：两段各用一次中值定理，再相加 / 相减消去中间项。</li>
+<li><b>洛必达先验型、每步化简、失效就换。</b>lim f′/g′ 不存在不代表原极限不存在；(x + sin x)/x 就是反例。</li>
+<li><b>单调区间写清增/减，用开区间</b>；列表时 f′ = 0 的点单独一列。</li>
+<li><b>拐点写坐标并验证两侧变号：</b>f″(x<sub>0</sub>) = 0 不一定是拐点（y = x⁴ 在 0）；f″ 不存在的点也可能是拐点（y = x<sup>1/3</sup>）。</li>
+<li><b>凹凸口径按课件：</b>f″ &gt; 0 为凹、f″ &lt; 0 为凸；答卷写「凹区间 / 凸区间」，避免只说「向上/向下」。</li>
+<li><b>极值第二充分条件在 f″ = 0 时失效</b>；闭区间最值要比较驻点、不可导点和端点。</li>
+<li><b>f′(x<sub>0</sub>) = 0 是极值的必要不充分条件</b>（期中判 4）；极值点也可能出现在 f′ 不存在的点。</li>
+</ul><div class="sect-h">对点自测<span class="pgx">4 题 · 先动笔再展开</span></div><div class="exset">
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 1</span>先自己做，再展开答案</div>
+<p class="ex-q">求 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">tan x − x</span><span class="d">x − sin x</span></span>。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>等价无穷小：tan x − x ~ x³/3，x − sin x ~ x³/6，原式 = (x³/3)/(x³/6) = <b>2</b>。<br>也可洛必达：(sec²x − 1)/(1 − cos x) = tan²x/(1 − cos x) ~ x²/(x²/2) = 2。</p>
+<p class="ex-t">两种方法都行，但用洛必达后要配合等价替换化简，否则越求越繁。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 2</span>先自己做，再展开答案</div>
+<p class="ex-q">求曲线 y = 3x⁴ − 4x³ + 1 的凹凸区间及拐点。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>y′ = 12x³ − 12x²，y″ = 36x² − 24x = 12x(3x − 2)。令 y″ = 0 得 x = 0、x = 2/3。<br>x &lt; 0 时 y″ &gt; 0；0 &lt; x &lt; 2/3 时 y″ &lt; 0；x &gt; 2/3 时 y″ &gt; 0。<br>凹区间 (−∞, 0)、(2/3, +∞)，凸区间 (0, 2/3)。<br>y(0) = 1，y(2/3) = 11/27，所以拐点为 <b>(0, 1)</b> 与 <b>(2/3, 11/27)</b>。</p>
+<p class="ex-t">y″ = 12x(3x − 2) 有两个零点，且两侧都变号，所以有两个拐点；不要漏掉 x = 0。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 3</span>先自己做，再展开答案</div>
+<p class="ex-q">证明：当 x &gt; 1 时，2√x &gt; 3 − <span class="fr"><span class="n">1</span><span class="d">x</span></span>。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>令 f(x) = 2√x − 3 + <span class="fr"><span class="n">1</span><span class="d">x</span></span>，则 f(1) = 0，<br>f′(x) = <span class="fr"><span class="n">1</span><span class="d">√x</span></span> − <span class="fr"><span class="n">1</span><span class="d">x²</span></span> = <span class="fr"><span class="n">x<sup>3/2</sup> − 1</span><span class="d">x²</span></span> &gt; 0（x &gt; 1）。<br>所以 f 在 [1, +∞) 上严格递增，x &gt; 1 时 f(x) &gt; f(1) = 0，即 2√x &gt; 3 − 1/x。</p>
+<p class="ex-t">证不等式移项构造函数 → 求导判单调 → 与端点值比较；端点取等号，开区间严格大于。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 4</span>先自己做，再展开答案</div>
+<p class="ex-q">求 f(x) = x³ − 3x 在 [−2, 3] 上的最大值与最小值。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>f′(x) = 3x² − 3 = 3(x − 1)(x + 1)，驻点 x = ±1。<br>比较：f(−2) = −2，f(−1) = 2，f(1) = −2，f(3) = 18。<br>最大值 <b>18</b>（x = 3 处），最小值 <b>−2</b>（x = −2 与 x = 1 处）。</p>
+<p class="ex-t">闭区间最值 = 所有驻点、不可导点、端点函数值比大小；最小值可以在两个点同时取到。</p></div>
+</details>
+</div>
+</div>
+</div>
+</section>
+<section class="unit mth" id="ch4" data-unit="ch4" data-title="不定积分">
+<div class="uhead">
+  <div class="uno">04</div>
+  <div class="ut"><h2 class="u2t">不定积分<span class="uzh">第 4 章 · 3 节 · 期中未考</span></h2>
+  <p class="usub">课件 3 节（4.1 / 4.2 / 4.3）　·　期中未考，期末新增　·　核心：基本积分表 / 凑微分 / 分部积分</p></div>
+  <div class="ubadges"><button class="btn-done" type="button" data-unit="ch4">标记已学</button></div>
+</div>
+<div class="mod qk" id="ch4-qk">
+<h3><span class="mtag">M0</span>15 分钟速览<span class="msub">先看这一块，再决定要不要逐节细读</span></h3>
+<div class="qk-grid">
+<div class="qk-c"><b>必背三条</b><ol><li>基本积分表（反过来背导数表）：∫x<sup>μ</sup>dx = <span class="fr"><span class="n">x<sup>μ+1</sup></span><span class="d">μ+1</span></span> + C（μ ≠ −1），∫<span class="fr"><span class="n">dx</span><span class="d">x</span></span> = ln|x| + C，∫e<sup>x</sup>dx = e<sup>x</sup> + C，∫sin x dx = −cos x + C，∫cos x dx = sin x + C，∫sec²x dx = tan x + C，∫<span class="fr"><span class="n">dx</span><span class="d">1+x²</span></span> = arctan x + C，∫<span class="fr"><span class="n">dx</span><span class="d">√(1−x²)</span></span> = arcsin x + C</li><li>第一类换元（凑微分）：∫f(φ(x))φ′(x)dx = ∫f(u)du；常用凑法：x dx = <span class="fr"><span class="n">1</span><span class="d">2</span></span>d(x²)，<span class="fr"><span class="n">dx</span><span class="d">x</span></span> = d ln|x|，e<sup>x</sup>dx = de<sup>x</sup>，cos x dx = d sin x</li><li>分部积分：∫u dv = uv − ∫v du；选 u 的顺序「反对幂三指」（反三角、对数、幂、三角、指数），前者为 u，后者为 dv</li></ol></div>
+<div class="qk-c"><b>高频失分</b><p><b>不定积分的结果必须写 +C</b>；漏掉绝对值（∫dx/x = ln|x| + C）与漏掉系数 1/2 是最常见的两处失分。</p><p><b>第二类换元最后要回代：</b>t 换回 x（画直角三角形）；第一类换元不必回代但要标清 u 是谁。</p><p><b>分部积分 u 与 dv 选反</b>（如 ∫x arctan x dx 取 u = arctan x）；循环型两次分部后移项，最后补 +C。</p><p class="qk-time">建议学时　4–5 小时</p></div>
+<div class="qk-c"><b>期末怎么考</b><ul class="qk-v"><li><span class="qk-vt">计算：直接积分 / 凑微分 / 分部（期末新增）</span><span class="qk-vd">约 12–16 分</span></li><li><span class="qk-vt">填空/选择：基本积分表、凑微分</span><span class="qk-vd">小题常客</span></li><li><span class="qk-vt">抽象型：已知原函数求 ∫x f′(x)dx</span><span class="qk-vd">证明/计算备用</span></li></ul></div>
+</div>
+</div>
+<p class="lead">第 4 章期中没有考，<b>期末一定会出现</b>，而且是第 5 章的前提——定积分最后都要靠原函数算出来。这一章不需要「聪明」，需要的是两样东西：基本积分表能默写，以及看到被积函数能立刻判断用哪条路。大纲只要求「掌握第一类换元和分部」、第二类换元「了解」，但三角代换、根式代换在例题和后续极限题里反复出现，建议一起掌握。</p><div class="mod">
+<h3><span class="mtag">M1</span>节与必会<span class="msub">按教学大纲与课件节次 · 这一节必须会什么、期末怎么考</span></h3>
+<table class="sectbl"><colgroup><col style="width:26%"><col style="width:39%"><col style="width:35%"></colgroup><thead><tr><th>节</th><th>必须会</th><th>期末怎么考</th></tr></thead><tbody><tr><td><a href="#ch4-s1">第一节 不定积分的概念与性质</a><span class="pg">4.1</span></td><td>原函数与不定积分的关系、线性性质、基本积分表、直接积分法</td><td>填空/选择：基本积分表；计算第一步：拆项、展开成表中形式</td></tr><tr><td><a href="#ch4-s2">第二节 换元积分法</a><span class="pg">4.2</span></td><td>第一类（凑微分，掌握）；第二类（三角代换、根式代换、倒代换，了解）</td><td>计算主力：∫dx/[x(1+2ln x)] 型凑微分；√(a²−x²) 型三角代换</td></tr><tr><td><a href="#ch4-s3">第三节 分部积分法</a><span class="pg">4.3</span></td><td>∫u dv = uv − ∫v du；反对幂三指；循环型；抽象函数型</td><td>计算常客：x ln x、x arctan x、e<sup>x</sup> sin x、已知原函数求积分</td></tr></tbody></table>
+</div><div class="mod">
+<h3><span class="mtag">M2</span>逐节知识点<span class="msub">按课件节次 · 定义 / 条件 / 公式 / 套路</span></h3>
+<div class="sect-h" id="ch4-s1">第一节 不定积分的概念与性质<span class="pgx">4.1 · 7 条</span></div>
+<ol class="kpt">
+<li id="ch4-s1-p1"><b>原函数与不定积分</b>
+<span class="kd">若 F′(x) = f(x)，称 F(x) 是 f(x) 的一个原函数；f 的全体原函数 F(x) + C 叫 f 的不定积分，记 ∫f(x)dx = F(x) + C。连续函数一定有原函数。</span></li>
+<li id="ch4-s1-p2"><b>求导与积分的互逆关系</b>
+<span class="kd">(∫f(x)dx)′ = f(x)；d∫f(x)dx = f(x)dx；∫F′(x)dx = F(x) + C；∫dF(x) = F(x) + C。求导与不定积分互为逆运算（相差一个常数）。</span></li>
+<li id="ch4-s1-p3"><b>线性性质</b>
+<span class="kd">∫[k<sub>1</sub>f(x) + k<sub>2</sub>g(x)]dx = k<sub>1</sub>∫f(x)dx + k<sub>2</sub>∫g(x)dx（k<sub>1</sub>、k<sub>2</sub> 为常数）。结果只写一个 +C。</span></li>
+<li id="ch4-s1-p4"><b>基本积分表（必背）</b>
+<span class="kd">∫k dx = kx + C；∫x<sup>μ</sup>dx = x<sup>μ+1</sup>/(μ+1) + C（μ ≠ −1）；∫dx/x = ln|x| + C；∫e<sup>x</sup>dx = e<sup>x</sup> + C；∫a<sup>x</sup>dx = a<sup>x</sup>/ln a + C；∫sin x dx = −cos x + C；∫cos x dx = sin x + C；∫sec²x dx = tan x + C；∫csc²x dx = −cot x + C；∫sec x tan x dx = sec x + C；∫csc x cot x dx = −csc x + C；∫dx/(1+x²) = arctan x + C；∫dx/√(1−x²) = arcsin x + C。</span></li>
+<li id="ch4-s1-p5"><b>扩展积分表（凑微分常用）</b>
+<span class="kd">∫tan x dx = −ln|cos x| + C；∫cot x dx = ln|sin x| + C；∫sec x dx = ln|sec x + tan x| + C；∫csc x dx = ln|csc x − cot x| + C；∫dx/(a²+x²) = (1/a)arctan(x/a) + C；∫dx/√(a²−x²) = arcsin(x/a) + C；∫dx/(x²−a²) = (1/2a)ln|(x−a)/(x+a)| + C；∫dx/√(x²±a²) = ln|x + √(x²±a²)| + C。</span></li>
+<li id="ch4-s1-p6"><b>直接积分三步</b>
+<span class="kd">① 恒等变形：拆项、展开、三角恒等式，把被积函数化成表中的项；② 逐项套表；③ 整理并写 +C。例：∫sin²x cos²x dx = <span class="fr"><span class="n">1</span><span class="d">4</span></span>∫sin²2x dx = <span class="fr"><span class="n">1</span><span class="d">8</span></span>∫(1 − cos 4x)dx = <span class="fr"><span class="n">x</span><span class="d">8</span></span> − <span class="fr"><span class="n">sin 4x</span><span class="d">32</span></span> + C。</span></li>
+<li id="ch4-s1-p7"><b>积不出初等函数的例子（了解）</b>
+<span class="kd">e<sup>−x²</sup>、sin x/x、1/ln x 的原函数存在（被积函数连续），但不是初等函数；题目不会要求把它们「积出来」，遇到要想到交换积分次序或变上限处理。</span></li>
+</ol><div class="sect-h" id="ch4-s2">第二节 换元积分法<span class="pgx">4.2 · 7 条</span></div>
+<ol class="kpt">
+<li id="ch4-s2-p1"><b>第一类换元公式（凑微分）</b>
+<span class="kd">设 f(u) 有原函数，u = φ(x) 可导 ⇒ ∫f(φ(x))φ′(x)dx = ∫f(u)du = F(φ(x)) + C。方向：把 φ′(x)dx 凑成 du，不必回代。</span></li>
+<li id="ch4-s2-p2"><b>常用凑微分</b>
+<span class="kd">dx = d(x + b)；x dx = <span class="fr"><span class="n">1</span><span class="d">2</span></span>d(x²)；x²dx = <span class="fr"><span class="n">1</span><span class="d">3</span></span>d(x³)；<span class="fr"><span class="n">dx</span><span class="d">x</span></span> = d ln|x|；<span class="fr"><span class="n">dx</span><span class="d">x²</span></span> = −d(<span class="fr"><span class="n">1</span><span class="d">x</span></span>)；<span class="fr"><span class="n">dx</span><span class="d">√x</span></span> = 2d√x；e<sup>x</sup>dx = de<sup>x</sup>；cos x dx = d sin x；sin x dx = −d cos x；sec²x dx = d tan x；<span class="fr"><span class="n">dx</span><span class="d">1+x²</span></span> = d arctan x；<span class="fr"><span class="n">dx</span><span class="d">√(1−x²)</span></span> = d arcsin x。</span></li>
+<li id="ch4-s2-p3"><b>先恒等变形再凑</b>
+<span class="kd">∫tan x dx = −∫<span class="fr"><span class="n">d cos x</span><span class="d">cos x</span></span> = −ln|cos x| + C；∫sec⁶x dx = ∫(tan²x + 1)²d(tan x)；∫sin²x cos⁵x dx = ∫sin²x(1 − sin²x)²d(sin x)；sin²x cos²x 用降幂或积化和差。</span></li>
+<li id="ch4-s2-p4"><b>第二类换元（了解）</b>
+<span class="kd">x = ψ(t) 单调可导且 ψ′(t) ≠ 0 ⇒ ∫f(x)dx = ∫f(ψ(t))ψ′(t)dt，算完把 t 用 ψ<sup>−1</sup>(x) 回代；三角代换时用直角三角形回代。</span></li>
+<li id="ch4-s2-p5"><b>三种三角代换</b>
+<span class="kd">√(a² − x²)：令 x = a sin t（t ∈ [−π/2, π/2]）；√(a² + x²)：令 x = a tan t（t ∈ (−π/2, π/2)）；√(x² − a²)：令 x = a sec t。例：∫√(a² − x²)dx = <span class="fr"><span class="n">a²</span><span class="d">2</span></span>arcsin<span class="fr"><span class="n">x</span><span class="d">a</span></span> + <span class="fr"><span class="n">x</span><span class="d">2</span></span>√(a² − x²) + C。</span></li>
+<li id="ch4-s2-p6"><b>根式代换、倒代换与配方</b>
+<span class="kd">带 √(ax + b) 令 t = √(ax + b)（如 ∫(x + 2)/√(2x + 1)dx 令 t = √(2x + 1)）；分母次数高用倒代换 x = 1/t；二次三项式先配方：∫dx/(x² + 2x + 3) = ∫d(x + 1)/[(x + 1)² + 2] = <span class="fr"><span class="n">1</span><span class="d">√2</span></span>arctan<span class="fr"><span class="n">x + 1</span><span class="d">√2</span></span> + C。</span></li>
+<li id="ch4-s2-p7"><b>例：根式代换</b>
+<span class="kd">求 ∫<span class="fr"><span class="n">x + 2</span><span class="d">√(2x + 1)</span></span>dx：令 t = √(2x + 1)，则 x = (t² − 1)/2，dx = t dt，被积函数化为 (t² + 3)/2。积分得 t³/6 + 3t/2 + C，再用 t = √(2x + 1) 回代。</span></li>
+</ol><div class="sect-h" id="ch4-s3">第三节 分部积分法<span class="pgx">4.3 · 7 条</span></div>
+<ol class="kpt">
+<li id="ch4-s3-p1"><b>分部积分公式</b>
+<span class="kd">∫u dv = uv − ∫v du，即 ∫u(x)v′(x)dx = u(x)v(x) − ∫u′(x)v(x)dx。由乘积求导公式 (uv)′ = u′v + uv′ 两边积分移项得到。</span></li>
+<li id="ch4-s3-p2"><b>选取 u 与 dv 的原则</b>
+<span class="kd">① v 容易求出；② ∫v du 比 ∫u dv 容易算。口诀「<b>反对幂三指</b>」：反三角、对数、幂函数、三角函数、指数函数，排在前的作 u，排在后的作 dv。</span></li>
+<li id="ch4-s3-p3"><b>三类常见题型</b>
+<span class="kd"><b>幂 × 三角/指数</b>：u = 幂函数（∫x cos x dx、∫x²sin x dx、∫x e<sup>x</sup>dx）；<b>幂 × 对数/反三角</b>：u = 对数或反三角（∫x ln x dx、∫x arctan x dx）；<b>只有对数/反三角</b>：u = 它，dv = dx（∫ln x dx = x ln x − x + C，∫arctan x dx = x arctan x − ½ln(1 + x²) + C）。</span></li>
+<li id="ch4-s3-p4"><b>循环型</b>
+<span class="kd">∫e<sup>x</sup> sin x dx、∫e<sup>x</sup> cos x dx、∫sec³x dx：连续两次分部后右边再次出现原积分，移项解出，最后补 +C。两次分部设 u 的「类型」必须一致（都设三角，或都设指数）。</span></li>
+<li id="ch4-s3-p5"><b>抽象函数型</b>
+<span class="kd">已知 f(x) 的一个原函数是 F(x)，则 ∫x f′(x)dx = ∫x df(x) = x f(x) − ∫f(x)dx = x f(x) − F(x) + C。例 10：F(x) = (cos x)/x ⇒ ∫x f′(x)dx = −sin x − <span class="fr"><span class="n">2cos x</span><span class="d">x</span></span> + C。</span></li>
+<li id="ch4-s3-p6"><b>表格法（快速计算 / 检查）</b>
+<span class="kd">对 ∫P(x)e<sup>ax</sup>dx 型：一列写 P(x) 逐次求导直到 0，另一列写 e<sup>ax</sup> 逐次积分，符号 + − + − … 交错相乘相加。草稿纸和选择题很好用，大题仍建议写分部步骤。</span></li>
+<li id="ch4-s3-p7"><b>三个必练结果</b>
+<span class="kd">∫x ln x dx = <span class="fr"><span class="n">1</span><span class="d">2</span></span>x²ln x − <span class="fr"><span class="n">1</span><span class="d">4</span></span>x² + C；∫x arctan x dx = <span class="fr"><span class="n">1</span><span class="d">2</span></span>(x² + 1)arctan x − <span class="fr"><span class="n">x</span><span class="d">2</span></span> + C；∫<span class="fr"><span class="n">ln cos x</span><span class="d">cos²x</span></span>dx = tan x·ln cos x + tan x − x + C。</span></li>
+</ol>
+</div><div class="mod">
+<h3><span class="mtag">M3</span>典型例题<span class="msub">先点「遮住解答」自己做，再展开对照</span></h3>
+<div class="eg">
+<div class="eg-h"><span class="eg-n">例 1</span><span class="eg-lv">直接积分</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 ∫<span class="fr"><span class="n">dx</span><span class="d">x²(1 + x²)</span></span>。<span class="qz-tag">4.1 例 7 同型</span></p>
+<div class="eg-s"><b>解　</b>拆项：<span class="fr"><span class="n">1</span><span class="d">x²(1 + x²)</span></span> = <span class="fr"><span class="n">(1 + x²) − x²</span><span class="d">x²(1 + x²)</span></span> = <span class="fr"><span class="n">1</span><span class="d">x²</span></span> − <span class="fr"><span class="n">1</span><span class="d">1 + x²</span></span>。<br>原式 = ∫(x<sup>−2</sup> − <span class="fr"><span class="n">1</span><span class="d">1 + x²</span></span>)dx = <b>−<span class="fr"><span class="n">1</span><span class="d">x</span></span> − arctan x + C</b>。</div>
+<p class="eg-t">分母是两个因子的乘积、分子是它们的差/和时，优先拆项；拆完逐项套表。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 2</span><span class="eg-lv">三角恒等</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 ∫<span class="fr"><span class="n">dx</span><span class="d">sin²x cos²x</span></span>。<span class="qz-tag">4.1 例 10 同型</span></p>
+<div class="eg-s"><b>解　</b>用 sin²x + cos²x = 1 拆分子：<span class="fr"><span class="n">1</span><span class="d">sin²x cos²x</span></span> = <span class="fr"><span class="n">sin²x + cos²x</span><span class="d">sin²x cos²x</span></span> = <span class="fr"><span class="n">1</span><span class="d">cos²x</span></span> + <span class="fr"><span class="n">1</span><span class="d">sin²x</span></span> = sec²x + csc²x。<br>原式 = tan x − cot x + C。</div>
+<p class="eg-t">三角有理式先看能不能用 sin² + cos² = 1 拆；∫sec²x = tan x，∫csc²x = −cot x（负号别丢）。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 3</span><span class="eg-lv">降幂</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 ∫sin²x cos²x dx。<span class="qz-tag">4.2 例 13 同型</span></p>
+<div class="eg-s"><b>解　</b>先降幂：sin x cos x = <span class="fr"><span class="n">1</span><span class="d">2</span></span>sin 2x ⇒ sin²x cos²x = <span class="fr"><span class="n">1</span><span class="d">4</span></span>sin²2x = <span class="fr"><span class="n">1</span><span class="d">8</span></span>(1 − cos 4x)。<br>原式 = <span class="fr"><span class="n">1</span><span class="d">8</span></span>∫(1 − cos 4x)dx = <b><span class="fr"><span class="n">x</span><span class="d">8</span></span> − <span class="fr"><span class="n">sin 4x</span><span class="d">32</span></span> + C</b>。</div>
+<p class="eg-t">偶次幂的 sin/cos 乘积用倍角降幂；∫cos 4x dx = ¼sin 4x，系数别漏。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 4</span><span class="eg-lv">凑微分</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 ∫<span class="fr"><span class="n">dx</span><span class="d">x(1 + 2ln x)</span></span>。<span class="qz-tag">4.2 例 6</span></p>
+<div class="eg-s"><b>解　</b>注意到 <span class="fr"><span class="n">dx</span><span class="d">x</span></span> = d ln x，而 d(1 + 2ln x) = 2<span class="fr"><span class="n">dx</span><span class="d">x</span></span>，所以 <span class="fr"><span class="n">dx</span><span class="d">x</span></span> = <span class="fr"><span class="n">1</span><span class="d">2</span></span>d(1 + 2ln x)。<br>原式 = <span class="fr"><span class="n">1</span><span class="d">2</span></span>∫<span class="fr"><span class="n">d(1 + 2ln x)</span><span class="d">1 + 2ln x</span></span> = <b><span class="fr"><span class="n">1</span><span class="d">2</span></span>ln|1 + 2ln x| + C</b>。</div>
+<p class="eg-t">凑微分的核心是「多退少补」：先写成 d(1 + 2ln x)，再把多出来的系数 2 补成 1/2。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 5</span><span class="eg-lv">凑微分</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 ∫sec⁶x dx。<span class="qz-tag">4.2 例 8 同型</span></p>
+<div class="eg-s"><b>解　</b>sec⁶x = (sec²x)²·sec²x = (tan²x + 1)²·sec²x，且 sec²x dx = d(tan x)。<br>原式 = ∫(tan⁴x + 2tan²x + 1)d(tan x) = <b><span class="fr"><span class="n">1</span><span class="d">5</span></span>tan⁵x + <span class="fr"><span class="n">2</span><span class="d">3</span></span>tan³x + tan x + C</b>。</div>
+<p class="eg-t">正割偶次幂：留一个 sec²x 凑 d(tan x)，其余用 sec² = 1 + tan² 换成 tan。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 6</span><span class="eg-lv">配方</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 ∫<span class="fr"><span class="n">dx</span><span class="d">x² + 2x + 3</span></span>。<span class="qz-tag">4.2 例 20 同型</span></p>
+<div class="eg-s"><b>解　</b>配方：x² + 2x + 3 = (x + 1)² + 2，且 d(x + 1) = dx。<br>原式 = ∫<span class="fr"><span class="n">d(x + 1)</span><span class="d">(x + 1)² + (√2)²</span></span> = <b><span class="fr"><span class="n">1</span><span class="d">√2</span></span>arctan<span class="fr"><span class="n">x + 1</span><span class="d">√2</span></span> + C</b>。</div>
+<p class="eg-t">二次三项式分母一律先配方，再用 ∫du/(u² + a²) = (1/a)arctan(u/a) + C。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 7</span><span class="eg-lv">分部</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 ∫x ln x dx。<span class="qz-tag">4.3 例 2</span></p>
+<div class="eg-s"><b>解　</b>按「反对幂三指」：ln x 是对数，排幂函数前，取 u = ln x，dv = x dx = d(<span class="fr"><span class="n">1</span><span class="d">2</span></span>x²)。<br>原式 = <span class="fr"><span class="n">1</span><span class="d">2</span></span>x²ln x − <span class="fr"><span class="n">1</span><span class="d">2</span></span>∫x²·<span class="fr"><span class="n">1</span><span class="d">x</span></span>dx = <b><span class="fr"><span class="n">1</span><span class="d">2</span></span>x²ln x − <span class="fr"><span class="n">1</span><span class="d">4</span></span>x² + C</b>。</div>
+<p class="eg-t">对数函数作 u（求导后变 1/x 变简单），幂函数凑进 dv；负号与 1/2 系数别丢。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 8</span><span class="eg-lv">分部</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 ∫x arctan x dx。<span class="qz-tag">4.3 例 3</span></p>
+<div class="eg-s"><b>解　</b>u = arctan x，dv = x dx = d(x²/2)。<br>原式 = <span class="fr"><span class="n">1</span><span class="d">2</span></span>x²arctan x − <span class="fr"><span class="n">1</span><span class="d">2</span></span>∫<span class="fr"><span class="n">x²</span><span class="d">1 + x²</span></span>dx<br>= <span class="fr"><span class="n">1</span><span class="d">2</span></span>x²arctan x − <span class="fr"><span class="n">1</span><span class="d">2</span></span>∫(1 − <span class="fr"><span class="n">1</span><span class="d">1 + x²</span></span>)dx<br>= <span class="fr"><span class="n">1</span><span class="d">2</span></span>x²arctan x − <span class="fr"><span class="n">x</span><span class="d">2</span></span> + <span class="fr"><span class="n">1</span><span class="d">2</span></span>arctan x + C = <b><span class="fr"><span class="n">1</span><span class="d">2</span></span>(x² + 1)arctan x − <span class="fr"><span class="n">x</span><span class="d">2</span></span> + C</b>。</div>
+<p class="eg-t">反三角作 u；剩下的 ∫x²/(1 + x²)dx 用「加 1 减 1」拆成 1 − 1/(1 + x²)。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 9</span><span class="eg-lv">循环分部</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 ∫e<sup>x</sup> sin x dx。<span class="qz-tag">4.3 例 4</span></p>
+<div class="eg-s"><b>解　</b>第一次：u = sin x，dv = e<sup>x</sup>dx ⇒ ∫e<sup>x</sup>sin x dx = e<sup>x</sup>sin x − ∫e<sup>x</sup>cos x dx。<br>第二次对 ∫e<sup>x</sup>cos x dx 仍设 u = cos x：= e<sup>x</sup>cos x + ∫e<sup>x</sup>sin x dx。<br>代回：I = e<sup>x</sup>sin x − e<sup>x</sup>cos x − I ⇒ 2I = e<sup>x</sup>(sin x − cos x) ⇒ I = <b><span class="fr"><span class="n">e<sup>x</sup></span><span class="d">2</span></span>(sin x − cos x) + C</b>。</div>
+<p class="eg-t">循环型：两次分部的 u 都取三角函数（或都取指数），得到 I = … − I 再移项；移项后除 2，最后别忘了 +C。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 10</span><span class="eg-lv">抽象函数</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">已知 f(x) 的一个原函数是 <span class="fr"><span class="n">cos x</span><span class="d">x</span></span>，求 ∫x f′(x)dx。<span class="qz-tag">4.3 例 8</span></p>
+<div class="eg-s"><b>解　</b>不要先求 f′！分部：∫x f′(x)dx = ∫x df(x) = x f(x) − ∫f(x)dx。<br>由题意 ∫f(x)dx = <span class="fr"><span class="n">cos x</span><span class="d">x</span></span> + C<sub>0</sub>，且 f(x) = (<span class="fr"><span class="n">cos x</span><span class="d">x</span></span>)′。<br>所以原式 = x·(<span class="fr"><span class="n">cos x</span><span class="d">x</span></span>)′ − <span class="fr"><span class="n">cos x</span><span class="d">x</span></span> + C = −sin x − <span class="fr"><span class="n">cos x</span><span class="d">x</span></span> − <span class="fr"><span class="n">cos x</span><span class="d">x</span></span> + C = <b>−sin x − <span class="fr"><span class="n">2cos x</span><span class="d">x</span></span> + C</b>。</div>
+<p class="eg-t">看到「f(x) 的一个原函数是 …」：∫f(x)dx 就是那个函数 +C，f(x) 是它的导数；用分部把 f′ 转成 f。</p>
+</div>
+</div><div class="mod">
+<h3><span class="mtag">M4</span>易错点与对点自测<span class="msub">扣分常从这里开始；自测先做再展开</span></h3>
+<div class="sect-h">易错清单<span class="pgx">按积分常见失分点整理</span></div><ul class="pit">
+<li><b>忘写 +C。</b>不定积分的结果是函数族；同一个题里出现多个积分，合并成最后一个 +C。</li>
+<li><b>∫dx/x = ln|x| + C，∫tan x dx = −ln|cos x| + C：</b>绝对值不能丢（x 可能为负）。</li>
+<li><b>凑微分的系数与符号：</b>x dx = ½d(x²)，dx/x² = −d(1/x)，e<sup>−x</sup>dx = −de<sup>−x</sup>；「多退少补」别只退不补。</li>
+<li><b>第二类换元：</b>三角代换要设限保证单调，最后必须回代 x（画直角三角形）；根式代换 t = √(ax + b) 要同时换 dx。</li>
+<li><b>分部积分按「反对幂三指」选 u；</b>循环型两次分部 u 的类型一致，移项后记得 +C。</li>
+<li><b>复杂分式先恒等变形</b>（拆项、配方、三角恒等式），硬凑微分容易绕远。</li>
+<li><b>原函数存在 ≠ 原函数是初等函数：</b>连续函数一定有原函数；e<sup>−x²</sup>、sin x/x 积不出初等函数。</li>
+</ul><div class="sect-h">对点自测<span class="pgx">5 题 · 先动笔再展开</span></div><div class="exset">
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 1</span>先自己做，再展开答案</div>
+<p class="ex-q">求 ∫<span class="fr"><span class="n">(x − 2)²</span><span class="d">x</span></span>dx。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>展开拆分：<span class="fr"><span class="n">(x − 2)²</span><span class="d">x</span></span> = x − 4 + <span class="fr"><span class="n">4</span><span class="d">x</span></span>。<br>原式 = <span class="fr"><span class="n">x²</span><span class="d">2</span></span> − 4x + 4ln|x| + C。</p>
+<p class="ex-t">假分式先做多项式除法或展开拆项，再逐项积分。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 2</span>先自己做，再展开答案</div>
+<p class="ex-q">求 ∫<span class="fr"><span class="n">dx</span><span class="d">x(x² + 1)</span></span>。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>拆项：<span class="fr"><span class="n">1</span><span class="d">x(x² + 1)</span></span> = <span class="fr"><span class="n">1</span><span class="d">x</span></span> − <span class="fr"><span class="n">x</span><span class="d">x² + 1</span></span>。<br>原式 = ln|x| − <span class="fr"><span class="n">1</span><span class="d">2</span></span>ln(x² + 1) + C（第二项凑 ½d(x² + 1)）。</p>
+<p class="ex-t">x² + 1 恒正，ln 不必加绝对值；系数 1/2 来自 x dx = ½d(x²)。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 3</span>先自己做，再展开答案</div>
+<p class="ex-q">求 ∫x e<sup>x</sup>dx。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>u = x，dv = e<sup>x</sup>dx = de<sup>x</sup>：原式 = x e<sup>x</sup> − ∫e<sup>x</sup>dx = (x − 1)e<sup>x</sup> + C。</p>
+<p class="ex-t">「幂 × 指数」取幂函数为 u，一次分部就结束。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 4</span>先自己做，再展开答案</div>
+<p class="ex-q">求 ∫ln x dx。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>u = ln x，dv = dx：原式 = x ln x − ∫x·<span class="fr"><span class="n">1</span><span class="d">x</span></span>dx = x ln x − x + C。</p>
+<p class="ex-t">只有对数（或反三角）时，dv = dx 是标准做法。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 5</span>先自己做，再展开答案</div>
+<p class="ex-q">求 ∫√(a² − x²)dx（a &gt; 0）。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>令 x = a sin t，t ∈ [−π/2, π/2]，dx = a cos t dt，√(a² − x²) = a cos t。<br>原式 = a²∫cos²t dt = <span class="fr"><span class="n">a²</span><span class="d">2</span></span>∫(1 + cos 2t)dt = <span class="fr"><span class="n">a²</span><span class="d">2</span></span>(t + <span class="fr"><span class="n">1</span><span class="d">2</span></span>sin 2t) + C = <span class="fr"><span class="n">a²</span><span class="d">2</span></span>t + <span class="fr"><span class="n">a²</span><span class="d">2</span></span>sin t cos t + C。<br>回代 sin t = x/a，cos t = √(a² − x²)/a，t = arcsin(x/a)：<br>原式 = <span class="fr"><span class="n">a²</span><span class="d">2</span></span>arcsin<span class="fr"><span class="n">x</span><span class="d">a</span></span> + <span class="fr"><span class="n">x</span><span class="d">2</span></span>√(a² − x²) + C。</p>
+<p class="ex-t">第二类换元的标准流程：设 t → 化简 → 积分 → 画三角形回代；sin 2t = 2 sin t cos t 再回代更方便。</p></div>
+</details>
+</div>
+</div>
+</div>
+</section>
+<section class="unit mth" id="ch5" data-unit="ch5" data-title="定积分">
+<div class="uhead">
+  <div class="uno">05</div>
+  <div class="ut"><h2 class="u2t">定积分<span class="uzh">第 5 章 · 3 节 · 期中未考</span></h2>
+  <p class="usub">课件 3 节（5.1 / 5.2 / 5.3）　·　期中未考，期末新增　·　核心：变上限求导 / 牛顿–莱布尼茨 / 换元换限 / 分部</p></div>
+  <div class="ubadges"><button class="btn-done" type="button" data-unit="ch5">标记已学</button></div>
+</div>
+<div class="mod qk" id="ch5-qk">
+<h3><span class="mtag">M0</span>15 分钟速览<span class="msub">先看这一块，再决定要不要逐节细读</span></h3>
+<div class="qk-grid">
+<div class="qk-c"><b>必背三条</b><ol><li>牛顿–莱布尼茨公式：f 在 [a, b] 连续，F′ = f ⇒ ∫<sub>a</sub><sup>b</sup> f(x)dx = F(b) − F(a)</li><li>变限积分求导：<span class="fr"><span class="n">d</span><span class="d">dx</span></span> ∫<sub>a</sub><sup>φ(x)</sup> f(t)dt = f(φ(x))φ′(x)；上下限都是函数时 = f(φ)φ′ − f(ψ)ψ′</li><li>定积分换元：换元必换限（上限对上限、下限对下限），不回代；对称区间「偶倍奇零」</li></ol></div>
+<div class="qk-c"><b>高频失分</b><p><b>换元不换限</b>是本章第一号失分点；只凑微分（配元）时不换限，两种写法别混。</p><p><b>分段函数、含绝对值的被积函数</b>必须按零点拆区间后逐段用 N-L，不能直接代。</p><p><b>变上限求导：</b>上限是复合函数要乘 φ′(x)；被积函数里含 x 时先提出 x 或换元，再求导。</p><p class="qk-time">建议学时　4–5 小时</p></div>
+<div class="qk-c"><b>期末怎么考</b><ul class="qk-v"><li><span class="qk-vt">计算：N-L、换元、分部（期末新增）</span><span class="qk-vd">约 12–16 分</span></li><li><span class="qk-vt">变上限：求导、极限、单调性证明</span><span class="qk-vd">重点 · 易出证明</span></li><li><span class="qk-vt">性质：比较大小、估值（小题）</span><span class="qk-vd">选择/填空</span></li></ul></div>
+</div>
+</div>
+<p class="lead">第 5 章把「积分」从一个函数族变成一个数：∫<sub>a</sub><sup>b</sup> f(x)dx 是和式极限，也是面积（带符号）。它和第 4 章的区别一句话——<b>不定积分是函数族（带 +C），定积分是一个数</b>。期末里这一章最值得投入的是两件事：变上限函数怎么求导，以及 N-L 公式配合换元、分部怎么算对。</p><div class="mod">
+<h3><span class="mtag">M1</span>节与必会<span class="msub">按教学大纲与课件节次 · 这一节必须会什么、期末怎么考</span></h3>
+<table class="sectbl"><colgroup><col style="width:26%"><col style="width:39%"><col style="width:35%"></colgroup><thead><tr><th>节</th><th>必须会</th><th>期末怎么考</th></tr></thead><tbody><tr><td><a href="#ch5-s1">第一节 定积分的概念与性质</a><span class="pg">5.1</span></td><td>和式极限定义、可积条件、几何意义、性质、估值、积分中值定理</td><td>选择/填空：比较积分大小、估值；和式极限转定积分</td></tr><tr><td><a href="#ch5-s2">第二节 微积分基本公式</a><span class="pg">5.2</span></td><td>变上限函数及其导数、牛顿–莱布尼茨公式</td><td>核心：变上限 + 洛必达求极限、N-L 计算、单调性证明（例 3、4）</td></tr><tr><td><a href="#ch5-s3">第三节 定积分的换元法和分部积分法</a><span class="pg">5.3</span></td><td>换元必换限、配元不换限、偶倍奇零、定积分分部</td><td>计算题主角：三角代换、根式代换、分段函数、分部带上下限</td></tr></tbody></table>
+</div><div class="mod">
+<h3><span class="mtag">M2</span>逐节知识点<span class="msub">按课件节次 · 定义 / 条件 / 公式 / 套路</span></h3>
+<div class="sect-h" id="ch5-s1">第一节 定积分的概念与性质<span class="pgx">5.1 · 7 条</span></div>
+<ol class="kpt">
+<li id="ch5-s1-p1"><b>定积分的定义</b>
+<span class="kd">分割、近似、求和、取极限：∫<sub>a</sub><sup>b</sup> f(x)dx = lim<sub>λ→0</sub> Σ<sub>i=1..n</sub> f(ξ<sub>i</sub>)Δx<sub>i</sub>，其中 λ = max Δx<sub>i</sub>。定积分只与 f 和区间 [a, b] 有关，与积分变量的字母无关。</span></li>
+<li id="ch5-s1-p2"><b>可积的充分条件</b>
+<span class="kd">f 在 [a, b] 上连续 ⇒ 可积；f 在 [a, b] 上有界且只有有限个间断点 ⇒ 可积。几何意义：曲线与 x 轴之间各部分面积的<b>代数和</b>（上方为正、下方为负）。</span></li>
+<li id="ch5-s1-p3"><b>线性与区间可加</b>
+<span class="kd">∫<sub>a</sub><sup>b</sup>[k<sub>1</sub>f + k<sub>2</sub>g]dx = k<sub>1</sub>∫<sub>a</sub><sup>b</sup>f dx + k<sub>2</sub>∫<sub>a</sub><sup>b</sup>g dx；∫<sub>a</sub><sup>b</sup>f = ∫<sub>a</sub><sup>c</sup>f + ∫<sub>c</sub><sup>b</sup>f（c 可在 [a, b] 内或外）；∫<sub>a</sub><sup>a</sup>f = 0，∫<sub>a</sub><sup>b</sup>f = −∫<sub>b</sub><sup>a</sup>f。</span></li>
+<li id="ch5-s1-p4"><b>保序性与绝对值不等式</b>
+<span class="kd">在 [a, b] 上 f(x) ≥ 0 ⇒ ∫<sub>a</sub><sup>b</sup>f ≥ 0；f(x) ≤ g(x) ⇒ ∫<sub>a</sub><sup>b</sup>f ≤ ∫<sub>a</sub><sup>b</sup>g；|∫<sub>a</sub><sup>b</sup>f| ≤ ∫<sub>a</sub><sup>b</sup>|f|。</span></li>
+<li id="ch5-s1-p5"><b>估值定理</b>
+<span class="kd">m ≤ f(x) ≤ M ⇒ m(b − a) ≤ ∫<sub>a</sub><sup>b</sup>f(x)dx ≤ M(b − a)（a &lt; b）。证明不等式或估算积分值的标准工具（例 2）。</span></li>
+<li id="ch5-s1-p6"><b>积分中值定理</b>
+<span class="kd">f 在 [a, b] 连续 ⇒ 存在 ξ ∈ [a, b]，使 ∫<sub>a</sub><sup>b</sup>f(x)dx = f(ξ)(b − a)。f 在 [a, b] 上的平均值 = <span class="fr"><span class="n">1</span><span class="d">b − a</span></span>∫<sub>a</sub><sup>b</sup> f(x)dx。</span></li>
+<li id="ch5-s1-p7"><b>和式极限转定积分</b>
+<span class="kd">lim<sub>n→∞</sub> <span class="fr"><span class="n">1</span><span class="d">n</span></span> Σ<sub>i=1..n</sub> f(<span class="fr"><span class="n">i</span><span class="d">n</span></span>) = ∫<sub>0</sub><sup>1</sup> f(x)dx。步骤：提 1/n → 凑 i/n → 写出 f 与区间 → 算积分。例：lim <span class="fr"><span class="n">1<sup>p</sup> + 2<sup>p</sup> + … + n<sup>p</sup></span><span class="d">n<sup>p+1</sup></span></span> = ∫<sub>0</sub><sup>1</sup>x<sup>p</sup>dx = <span class="fr"><span class="n">1</span><span class="d">p+1</span></span>（p &gt; −1）。</span></li>
+</ol><div class="sect-h" id="ch5-s2">第二节 微积分基本公式<span class="pgx">5.2 · 7 条</span></div>
+<ol class="kpt">
+<li id="ch5-s2-p1"><b>变上限函数</b>
+<span class="kd">Φ(x) = ∫<sub>a</sub><sup>x</sup> f(t)dt；若 f 在 [a, b] 连续，则 Φ 在 [a, b] 可导且 Φ′(x) = f(x)（原函数存在定理）。几何上，这证明了连续函数的原函数一定存在。</span></li>
+<li id="ch5-s2-p2"><b>变限求导公式</b>
+<span class="kd"><span class="fr"><span class="n">d</span><span class="d">dx</span></span> ∫<sub>a</sub><sup>φ(x)</sup> f(t)dt = f(φ(x))·φ′(x)；<span class="fr"><span class="n">d</span><span class="d">dx</span></span> ∫<sub>ψ(x)</sub><sup>φ(x)</sup> f(t)dt = f(φ(x))φ′(x) − f(ψ(x))ψ′(x)；<span class="fr"><span class="n">d</span><span class="d">dx</span></span> ∫<sub>x</sub><sup>b</sup> f(t)dt = −f(x)。</span></li>
+<li id="ch5-s2-p3"><b>被积函数含 x 的处理</b>
+<span class="kd">∫<sub>0</sub><sup>x</sup>(x − t)f(t)dt = x∫<sub>0</sub><sup>x</sup>f(t)dt − ∫<sub>0</sub><sup>x</sup>t f(t)dt（先把 x 提出来，再求导）；或令 u = x − t 换元，把 x 移出被积函数。</span></li>
+<li id="ch5-s2-p4"><b>变上限 + 洛必达</b>
+<span class="kd">分子是变上限积分的 0/0 型极限：分子按变限公式求导、分母照常求导，再化简。例 3：lim<sub>x→0</sub> (∫<sub>0</sub><sup>cos x</sup> e<sup>−t²</sup>dt)/x² = <span class="fr"><span class="n">1</span><span class="d">2e</span></span>。</span></li>
+<li id="ch5-s2-p5"><b>变上限 + 单调性</b>
+<span class="kd">F(x) = ∫<sub>0</sub><sup>x</sup> t f(t)dt ⁄ ∫<sub>0</sub><sup>x</sup> f(t)dt（f 连续且 f &gt; 0）：F′ = f(x)∫<sub>0</sub><sup>x</sup>(x − t)f(t)dt ⁄ (∫<sub>0</sub><sup>x</sup>f)² &gt; 0 ⇒ F 单调递增（例 4）。</span></li>
+<li id="ch5-s2-p6"><b>牛顿–莱布尼茨公式</b>
+<span class="kd">设 f 在 [a, b] 连续，F 是 f 在 [a, b] 上的任一原函数 ⇒ ∫<sub>a</sub><sup>b</sup> f(x)dx = F(b) − F(a) = [F(x)]<sub>a</sub><sup>b</sup>。它把定积分（数）与原函数（函数）连了起来。</span></li>
+<li id="ch5-s2-p7"><b>使用前提与分段</b>
+<span class="kd">N-L 要求被积函数在 [a, b] 上可积且有原函数。含绝对值、分段函数、分母在区间内为零（如 ∫<sub>−1</sub><sup>1</sup> dx/x² 不能直接算）时，先按分界点把区间拆开，再逐段使用 N-L 相加。</span></li>
+</ol><div class="sect-h" id="ch5-s3">第三节 定积分的换元法和分部积分法<span class="pgx">5.3 · 8 条</span></div>
+<ol class="kpt">
+<li id="ch5-s3-p1"><b>定积分换元公式</b>
+<span class="kd">设 x = φ(t) 在 [α, β]（或 [β, α]）上连续可导，φ(α) = a、φ(β) = b，且 φ(t) 的值落在 [a, b] 内 ⇒ ∫<sub>a</sub><sup>b</sup> f(x)dx = ∫<sub>α</sub><sup>β</sup> f(φ(t))φ′(t)dt。</span></li>
+<li id="ch5-s3-p2"><b>换元必换限，配元不换限</b>
+<span class="kd">令 x = φ(t)：下限 a 对应 t = α、上限 b 对应 t = β，算完<b>不必回代</b>；只凑微分（如 ∫<sub>0</sub><sup>π/2</sup> cos⁵x sin x dx = −∫<sub>0</sub><sup>π/2</sup> cos⁵x d cos x）时上下限仍是 x 的值，不换限。</span></li>
+<li id="ch5-s3-p3"><b>对称区间：偶倍奇零</b>
+<span class="kd">f 在 [−a, a] 连续：f 为偶函数 ⇒ ∫<sub>−a</sub><sup>a</sup> f = 2∫<sub>0</sub><sup>a</sup> f；f 为奇函数 ⇒ ∫<sub>−a</sub><sup>a</sup> f = 0。动手前先查奇偶（例 7）。</span></li>
+<li id="ch5-s3-p4"><b>周期函数与常用值</b>
+<span class="kd">f 以 T 为周期且连续 ⇒ ∫<sub>a</sub><sup>a+T</sup> f = ∫<sub>0</sub><sup>T</sup> f。常用：∫<sub>0</sub><sup>π</sup> sin x dx = 2；∫<sub>0</sub><sup>2π</sup> sin x dx = 0；∫<sub>0</sub><sup>2π</sup>|sin x|dx = 4；∫<sub>0</sub><sup>a</sup>√(a² − x²)dx = πa²/4；∫<sub>0</sub><sup>π/2</sup> cos⁵x sin x dx = 1/6。</span></li>
+<li id="ch5-s3-p5"><b>定积分的分部积分</b>
+<span class="kd">∫<sub>a</sub><sup>b</sup> u(x)v′(x)dx = [u(x)v(x)]<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> u′(x)v(x)dx；先把 uv 在上下限处相减，再处理剩下的积分（例 11）。</span></li>
+<li id="ch5-s3-p6"><b>换元 + 分部（两块一起用）</b>
+<span class="kd">∫<sub>1</sub><sup>e</sup> sin(ln x)dx：令 t = ln x ⇒ ∫<sub>0</sub><sup>1</sup> e<sup>t</sup> sin t dt = <span class="fr"><span class="n">e(sin 1 − cos 1) + 1</span><span class="d">2</span></span>；∫<sub>0</sub><sup>1</sup> e<sup>√x</sup>dx：令 t = √x ⇒ 2∫<sub>0</sub><sup>1</sup> t e<sup>t</sup>dt = 2（例 9、10）。</span></li>
+<li id="ch5-s3-p7"><b>分段函数与平移代换</b>
+<span class="kd">∫<sub>1</sub><sup>4</sup> f(x − 2)dx：令 t = x − 2 ⇒ ∫<sub>−1</sub><sup>2</sup> f(t)dt，再按 f 的分段点把区间拆开逐段积分（例 12）。</span></li>
+<li id="ch5-s3-p8"><b>误差与符号检查</b>
+<span class="kd">定积分的结果是数，不带 +C；换元后不要回代 x；若被积函数在区间上为负，结果可以是负数（面积要另取绝对值）。</span></li>
+</ol>
+</div><div class="mod">
+<h3><span class="mtag">M3</span>典型例题<span class="msub">先点「遮住解答」自己做，再展开对照</span></h3>
+<div class="eg">
+<div class="eg-h"><span class="eg-n">例 1</span><span class="eg-lv">和式极限</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">用定积分表示极限 <span class="lm">lim<span class="s">n→∞</span></span> <span class="fr"><span class="n">1<sup>p</sup> + 2<sup>p</sup> + … + n<sup>p</sup></span><span class="d">n<sup>p+1</sup></span></span>，并求值（p &gt; −1）。<span class="qz-tag">5.1 例 2</span></p>
+<div class="eg-s"><b>解　</b>原式 = lim<sub>n→∞</sub> <span class="fr"><span class="n">1</span><span class="d">n</span></span> Σ<sub>i=1..n</sub> (<span class="fr"><span class="n">i</span><span class="d">n</span></span>)<sup>p</sup> = ∫<sub>0</sub><sup>1</sup> x<sup>p</sup>dx = [<span class="fr"><span class="n">x<sup>p+1</sup></span><span class="d">p+1</span></span>]<sub>0</sub><sup>1</sup> = <b><span class="fr"><span class="n">1</span><span class="d">p+1</span></span></b>。</div>
+<p class="eg-t">和式极限三步：提 1/n → 把剩余部分写成 i/n 的函数 → 确定区间 [0, 1]；p = 1 时就是 1/2，可用来验算。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 2</span><span class="eg-lv">估值</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">证明：1 ≤ ∫<sub>0</sub><sup>π/2</sup> <span class="fr"><span class="n">sin x</span><span class="d">x</span></span> dx ≤ <span class="fr"><span class="n">π</span><span class="d">2</span></span>。<span class="qz-tag">5.1 例 3</span></p>
+<div class="eg-s"><b>解　</b>设 f(x) = <span class="fr"><span class="n">sin x</span><span class="d">x</span></span>，x ∈ (0, π/2)。f′(x) = <span class="fr"><span class="n">x cos x − sin x</span><span class="d">x²</span></span> &lt; 0（因为 tan x &gt; x），所以 f 单调递减。<br>于是 f(π/2) &lt; f(x) &lt; f(0<sup>+</sup>)，即 <span class="fr"><span class="n">2</span><span class="d">π</span></span> &lt; <span class="fr"><span class="n">sin x</span><span class="d">x</span></span> &lt; 1。<br>在 [0, π/2] 上积分（区间长 π/2）：<span class="fr"><span class="n">2</span><span class="d">π</span></span>·<span class="fr"><span class="n">π</span><span class="d">2</span></span> ≤ 原式 ≤ 1·<span class="fr"><span class="n">π</span><span class="d">2</span></span>，即 <b>1 ≤ 原式 ≤ π/2</b>。</div>
+<p class="eg-t">估值两步：先求被积函数在区间上的最大、最小值（求导判单调）；再乘区间长度 b − a。端点 f(0) 无定义要取极限 f(0<sup>+</sup>) = 1。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 3</span><span class="eg-lv">变上限</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">求 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">∫<sub>0</sub><sup>cos x</sup> e<sup>−t²</sup>dt</span><span class="d">x²</span></span>。<span class="qz-tag">5.2 例 1</span></p>
+<div class="eg-s"><b>解　</b>0/0 型，用洛必达：分子求导 = e<sup>−cos²x</sup>·(cos x)′ = −e<sup>−cos²x</sup>sin x；分母求导 = 2x。<br>原式 = lim<sub>x→0</sub> <span class="fr"><span class="n">−e<sup>−cos²x</sup> sin x</span><span class="d">2x</span></span> = <span class="fr"><span class="n">e<sup>−1</sup></span><span class="d">2</span></span> = <b><span class="fr"><span class="n">1</span><span class="d">2e</span></span></b>。</div>
+<p class="eg-t">上限是 cos x，求导时必须乘 (cos x)′ = −sin x；再与分母的 2x 约成 sin x/(2x) → 1/2。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 4</span><span class="eg-lv">变上限证明</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 f(x) 在 [0, +∞) 内连续且 f(x) &gt; 0，证明 F(x) = <span class="fr"><span class="n">∫<sub>0</sub><sup>x</sup> t f(t)dt</span><span class="d">∫<sub>0</sub><sup>x</sup> f(t)dt</span></span> 在 (0, +∞) 内单调递增。<span class="qz-tag">5.2 例 3</span></p>
+<div class="eg-s"><b>解　</b>F′(x) = <span class="fr"><span class="n">x f(x)∫<sub>0</sub><sup>x</sup> f(t)dt − f(x)∫<sub>0</sub><sup>x</sup> t f(t)dt</span><span class="d">(∫<sub>0</sub><sup>x</sup> f(t)dt)²</span></span><br>= <span class="fr"><span class="n">f(x)∫<sub>0</sub><sup>x</sup> (x − t)f(t)dt</span><span class="d">(∫<sub>0</sub><sup>x</sup> f(t)dt)²</span></span>。<br>因 f &gt; 0，且 x &gt; 0 时 ∫<sub>0</sub><sup>x</sup>(x − t)f(t)dt &gt; 0，故 F′(x) &gt; 0，F 在 (0, +∞) 单调递增。</div>
+<p class="eg-t">变上限积分的商的求导 + 把积分号下的 x 提出来：∫<sub>0</sub><sup>x</sup>(x − t)f(t)dt 的被积函数非负且不恒为零，所以积分 &gt; 0。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 5</span><span class="eg-lv">N-L</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">计算 ∫<sub>−1</sub><sup>√3</sup> <span class="fr"><span class="n">dx</span><span class="d">1 + x²</span></span>。<span class="qz-tag">5.2 例 4</span></p>
+<div class="eg-s"><b>解　</b>原式 = [arctan x]<sub>−1</sub><sup>√3</sup> = arctan√3 − arctan(−1) = <span class="fr"><span class="n">π</span><span class="d">3</span></span> − (−<span class="fr"><span class="n">π</span><span class="d">4</span></span>) = <b><span class="fr"><span class="n">7π</span><span class="d">12</span></span></b>。</div>
+<p class="eg-t">直接套公式；注意 arctan(−1) = −π/4，减去负数变加号。若上限是 3 而不是 √3，答案就不是 7π/12——别背答案，背公式。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 6</span><span class="eg-lv">三角代换</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">计算 ∫<sub>0</sub><sup>a</sup> √(a² − x²)dx（a &gt; 0）。<span class="qz-tag">5.3 例 1</span></p>
+<div class="eg-s"><b>解　</b>令 x = a sin t，dx = a cos t dt；x: 0 → a 对应 t: 0 → π/2。<br>原式 = ∫<sub>0</sub><sup>π/2</sup> a²cos²t dt = <span class="fr"><span class="n">a²</span><span class="d">2</span></span>∫<sub>0</sub><sup>π/2</sup>(1 + cos 2t)dt = <span class="fr"><span class="n">a²</span><span class="d">2</span></span>[t + <span class="fr"><span class="n">1</span><span class="d">2</span></span>sin 2t]<sub>0</sub><sup>π/2</sup> = <b><span class="fr"><span class="n">πa²</span><span class="d">4</span></span></b>。</div>
+<p class="eg-t">这是四分之一圆的面积，结果可用来检查；换元后上下限换成 t 的值，最后不再回代 x。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 7</span><span class="eg-lv">根式代换</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">计算 ∫<sub>0</sub><sup>4</sup> <span class="fr"><span class="n">x + 2</span><span class="d">√(2x + 1)</span></span>dx。<span class="qz-tag">5.3 例 2</span></p>
+<div class="eg-s"><b>解　</b>令 t = √(2x + 1)，则 x = <span class="fr"><span class="n">t² − 1</span><span class="d">2</span></span>，dx = t dt；x: 0 → 4 对应 t: 1 → 3。<br>原式 = ∫<sub>1</sub><sup>3</sup> <span class="fr"><span class="n">(t² − 1)/2 + 2</span><span class="d">t</span></span>·t dt = <span class="fr"><span class="n">1</span><span class="d">2</span></span>∫<sub>1</sub><sup>3</sup>(t² + 3)dt<br>= <span class="fr"><span class="n">1</span><span class="d">2</span></span>[<span class="fr"><span class="n">t³</span><span class="d">3</span></span> + 3t]<sub>1</sub><sup>3</sup> = <span class="fr"><span class="n">1</span><span class="d">2</span></span>[(9 + 9) − (<span class="fr"><span class="n">1</span><span class="d">3</span></span> + 3)] = <b><span class="fr"><span class="n">22</span><span class="d">3</span></span></b>。</div>
+<p class="eg-t">根式代换 t = √(2x+1) 同时换掉 dx（dx = t dt）；上下限 x 的值换成 t 的值 1 → 3。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 8</span><span class="eg-lv">偶倍奇零</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">计算 ∫<sub>−5</sub><sup>5</sup> <span class="fr"><span class="n">x³ sin²x</span><span class="d">x⁴ + 2x² + 1</span></span>dx。<span class="qz-tag">5.3 例 4</span></p>
+<div class="eg-s"><b>解　</b>被积函数 f(x) = <span class="fr"><span class="n">x³ sin²x</span><span class="d">(x² + 1)²</span></span>：f(−x) = −f(x)，是奇函数；区间 [−5, 5] 关于原点对称。<br>所以原式 = <b>0</b>。</div>
+<p class="eg-t">对称区间第一反应：查奇偶。分母 x⁴ + 2x² + 1 是偶函数，x³ 是奇函数，sin²x 是偶函数 ⇒ 整体为奇。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 9</span><span class="eg-lv">换元+分部</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">计算 ∫<sub>1</sub><sup>e</sup> sin(ln x)dx。<span class="qz-tag">5.3 例 8</span></p>
+<div class="eg-s"><b>解　</b>令 t = ln x，则 x = e<sup>t</sup>，dx = e<sup>t</sup>dt；x: 1 → e 对应 t: 0 → 1。<br>原式 = ∫<sub>0</sub><sup>1</sup> e<sup>t</sup> sin t dt。两次分部（例 4.3-9 的定积分版）：<br>= <span class="fr"><span class="n">1</span><span class="d">2</span></span>[e<sup>t</sup>(sin t − cos t)]<sub>0</sub><sup>1</sup> = <span class="fr"><span class="n">e(sin 1 − cos 1) + 1</span><span class="d">2</span></span>。</div>
+<p class="eg-t">换元后变成标准循环型；分部时 [uv]<sub>a</sub><sup>b</sup> 要代入上下限，最后减下限时代入 t = 0 得 −(−1) = +1。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 10</span><span class="eg-lv">换元+分部</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">计算 ∫<sub>0</sub><sup>1</sup> e<sup>√x</sup>dx。<span class="qz-tag">5.3 例 9</span></p>
+<div class="eg-s"><b>解　</b>令 t = √x，则 x = t²，dx = 2t dt；x: 0 → 1 对应 t: 0 → 1。<br>原式 = 2∫<sub>0</sub><sup>1</sup> t e<sup>t</sup>dt = 2[t e<sup>t</sup> − e<sup>t</sup>]<sub>0</sub><sup>1</sup> = 2[(e − e) − (0 − 1)] = <b>2</b>。</div>
+<p class="eg-t">e<sup>√x</sup> 不能直接积：先换元去根号，再分部；注意 (t − 1)e<sup>t</sup> 在 1 处为 0、在 0 处为 −1。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 11</span><span class="eg-lv">分部</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">计算 ∫<sub>0</sub><sup>1/2</sup> arcsin x dx。<span class="qz-tag">5.3 例 7</span></p>
+<div class="eg-s"><b>解　</b>u = arcsin x，dv = dx ⇒ v = x。<br>原式 = [x arcsin x]<sub>0</sub><sup>1/2</sup> − ∫<sub>0</sub><sup>1/2</sup> <span class="fr"><span class="n">x</span><span class="d">√(1 − x²)</span></span>dx<br>= <span class="fr"><span class="n">1</span><span class="d">2</span></span>·<span class="fr"><span class="n">π</span><span class="d">6</span></span> + [√(1 − x²)]<sub>0</sub><sup>1/2</sup> = <span class="fr"><span class="n">π</span><span class="d">12</span></span> + <span class="fr"><span class="n">√3</span><span class="d">2</span></span> − 1。</div>
+<p class="eg-t">∫x/√(1 − x²)dx = −√(1 − x²) + C（凑微分：x dx = −½d(1 − x²)）；代入上下限时注意减去 √1 = 1。</p>
+</div><div class="eg">
+<div class="eg-h"><span class="eg-n">例 12</span><span class="eg-lv">分段函数</span><b>题目</b><button class="chip act" type="button" data-veil>遮住解答</button></div>
+<p class="eg-q">设 f(x) = {<span class="fr"><span class="n">1</span><span class="d">1 + cos x</span></span>, −π &lt; x &lt; 0；x e<sup>−x²</sup>, x ≥ 0}，计算 ∫<sub>1</sub><sup>4</sup> f(x − 2)dx。<span class="qz-tag">5.3 例 10</span></p>
+<div class="eg-s"><b>解　</b>令 t = x − 2，则 dx = dt；x: 1 → 4 对应 t: −1 → 2。<br>原式 = ∫<sub>−1</sub><sup>2</sup> f(t)dt = ∫<sub>−1</sub><sup>0</sup> <span class="fr"><span class="n">dt</span><span class="d">1 + cos t</span></span> + ∫<sub>0</sub><sup>2</sup> t e<sup>−t²</sup>dt。<br>第一段：∫<sub>−1</sub><sup>0</sup> <span class="fr"><span class="n">1</span><span class="d">2</span></span>sec²<span class="fr"><span class="n">t</span><span class="d">2</span></span>dt = [tan<span class="fr"><span class="n">t</span><span class="d">2</span></span>]<sub>−1</sub><sup>0</sup> = tan<span class="fr"><span class="n">1</span><span class="d">2</span></span>；<br>第二段：−<span class="fr"><span class="n">1</span><span class="d">2</span></span>[e<sup>−t²</sup>]<sub>0</sub><sup>2</sup> = <span class="fr"><span class="n">1 − e<sup>−4</sup></span><span class="d">2</span></span>。<br>所以原式 = <b>tan<span class="fr"><span class="n">1</span><span class="d">2</span></span> + <span class="fr"><span class="n">1 − e<sup>−4</sup></span><span class="d">2</span></span></b>。</div>
+<p class="eg-t">分段函数的定积分：先换元（t = x − 2）把 x 的区间变成 t 的区间，再按 f 的分段点 0 拆开；1/(1 + cos t) = ½sec²(t/2) 是半角公式。</p>
+</div>
+</div><div class="mod">
+<h3><span class="mtag">M4</span>易错点与对点自测<span class="msub">扣分常从这里开始；自测先做再展开</span></h3>
+<div class="sect-h">易错清单<span class="pgx">按定积分常见失分点整理</span></div><ul class="pit">
+<li><b>换元必换限：</b>令 x = φ(t) 后上下限同时换成 t 的值，且不必回代；只凑微分（配元）时上下限仍是 x 的值，两种写法别混。</li>
+<li><b>用 N-L 前先检查被积函数：</b>含绝对值、分段函数、区间内有分母零点（如 1/x 跨 0）必须先拆区间，否则结果荒谬（如 ∫<sub>−1</sub><sup>1</sup> dx/x² 不能直接算）。</li>
+<li><b>变限求导：</b>上限是复合函数 φ(x) 要乘 φ′(x)；∫<sub>x</sub><sup>b</sup> 求导带负号；被积函数含 x 时先提出 x 或换元。</li>
+<li><b>对称区间先看奇偶：</b>偶倍奇零；奇偶不明显时用 x = −t 换元拆半区间。</li>
+<li><b>定积分的结果是一个数，不是函数：</b>不带 +C；换元后不要画蛇添足回代 x。</li>
+<li><b>面积是 ∫|f| 不是 ∫f：</b>∫<sub>0</sub><sup>2π</sup> sin x dx = 0，但曲线与 x 轴围成的面积是 4。</li>
+<li><b>和式极限：</b>先提 1/n，再凑 i/n；f 与区间 [0, 1] 要写对，别把区间写成 [0, n]。</li>
+<li><b>区间可加性对 a、b、c 的位置没有要求：</b>c 在 [a, b] 外也成立（用于拆掉绝对值或分段点）。</li>
+</ul><div class="sect-h">对点自测<span class="pgx">4 题 · 先动笔再展开</span></div><div class="exset">
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 1</span>先自己做，再展开答案</div>
+<p class="ex-q">计算 ∫<sub>−2</sub><sup>2</sup> (x³ cos x + √(4 − x²))dx。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>拆成两项：x³ cos x 是奇函数，在对称区间上积分为 0；√(4 − x²) 是偶函数，积分 = 2∫<sub>0</sub><sup>2</sup>√(4 − x²)dx = 2·<span class="fr"><span class="n">π·4</span><span class="d">4</span></span> = <b>2π</b>。</p>
+<p class="ex-t">对称区间先分奇偶；∫<sub>0</sub><sup>a</sup>√(a² − x²)dx = πa²/4（四分之一圆）。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 2</span>先自己做，再展开答案</div>
+<p class="ex-q">计算 ∫<sub>0</sub><sup>π/2</sup> cos⁵x sin x dx。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>配元不换限：原式 = −∫<sub>0</sub><sup>π/2</sup> cos⁵x d(cos x) = −[<span class="fr"><span class="n">cos⁶x</span><span class="d">6</span></span>]<sub>0</sub><sup>π/2</sup> = 0 − (−<span class="fr"><span class="n">1</span><span class="d">6</span></span>) = <b><span class="fr"><span class="n">1</span><span class="d">6</span></span></b>。<br>也可令 t = cos x：x: 0 → π/2 对应 t: 1 → 0，得 ∫<sub>1</sub><sup>0</sup> t⁵(−dt) = ∫<sub>0</sub><sup>1</sup> t⁵dt = 1/6。</p>
+<p class="ex-t">两种写法等价：换元 t = cos x 时注意下限 1、上限 0，dt = −sin x dx 的负号正好把上下限翻回来。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 3</span>先自己做，再展开答案</div>
+<p class="ex-q">求 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">∫<sub>0</sub><sup>x</sup> sin t² dt</span><span class="d">x³</span></span>。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>0/0 型，洛必达：分子求导 = sin x²，分母求导 = 3x²。<br>原式 = lim<sub>x→0</sub> <span class="fr"><span class="n">sin x²</span><span class="d">3x²</span></span> = lim <span class="fr"><span class="n">x²</span><span class="d">3x²</span></span> = <b><span class="fr"><span class="n">1</span><span class="d">3</span></span></b>。</p>
+<p class="ex-t">上限是 x：∫<sub>0</sub><sup>x</sup> sin t²dt 求导就是 sin x²（把 t 换成上限）；再用 sin u ~ u。</p></div>
+</details>
+</div>
+<div class="ex">
+<div class="ex-h"><span class="ex-n">练 4</span>先自己做，再展开答案</div>
+<p class="ex-q">比较 ∫<sub>0</sub><sup>1</sup> x dx 与 ∫<sub>0</sub><sup>1</sup> ln(1 + x)dx 的大小。</p>
+<details class="ex-a"><summary>展开答案与解析</summary>
+<div class="ex-a-body"><p><b>解　</b>在 (0, 1] 上 x &gt; ln(1 + x)（例：f(x) = x − ln(1 + x)，f′(x) = 1 − 1/(1 + x) = x/(1 + x) &gt; 0，f(0) = 0）。<br>由保序性，∫<sub>0</sub><sup>1</sup>x dx &gt; ∫<sub>0</sub><sup>1</sup>ln(1 + x)dx（前者 = 1/2，后者 = 2ln2 − 1 ≈ 0.386）。</p>
+<p class="ex-t">比较积分先比较被积函数；作差求导判号是最稳的证法。</p></div>
+</details>
+</div>
+</div>
+</div>
+</section>
+<section class="unit mth" id="formulas" data-unit="formulas" data-title="必背速查">
+<div class="uhead">
+  <div class="uno">F</div>
+  <div class="ut"><h2 class="u2t">必背速查<span class="uzh">8 组表 · 可遮住自测</span></h2>
+  <p class="usub">等价无穷小 / 重要极限 / 导数表 / 积分表 / 定积分结论 / 中值定理与辅助函数 / 易混概念 / 求极限方法清单</p></div>
+  <div class="ubadges"><button class="btn-done" type="button" data-unit="formulas">标记已学</button></div>
+</div>
+<p class="lead">考前最后看的一页。右列是可以「遮住」的：点上面的「遮住右列自测」，右列公式会变模糊，鼠标移到某一行再显示——先在心里默写，再核对。也可以直接搜关键词（tan、arcsin、分部、偶倍奇零…）。</p><div class="mf-tools"><input id="mfMemoQ" type="search" placeholder="搜公式：tan、arcsin、分部、偶倍奇零…" autocomplete="off" aria-label="搜索公式"><span class="cnt" id="mfMemoMeta">共 0 条</span><button class="qz-btn" id="mfMemoClear" type="button" hidden>清空</button><button class="qz-btn" id="mfVeilBtn" type="button" aria-pressed="false">遮住右列自测</button></div><p class="mf-memo-tip">「遮住右列自测」会把左列考点与右列公式一起模糊掉；鼠标移到某一行（或点一下该格）就会显示。先默写，再核对。</p><div id="memoWrap"><div class="fxgrp" id="fx-g1">
+<h4>G1　等价无穷小（x → 0）<em>乘除因子可直接换；加减先化乘积</em></h4>
+<table class="memo"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>考点</th><th>公式 / 结论</th></tr></thead><tbody><tr data-mf="1"><td class="k">sin x，tan x，arcsin x，arctan x</td><td class="v">都 ~ x</td></tr><tr data-mf="1"><td class="k">ln(1 + x)</td><td class="v">~ x</td></tr><tr data-mf="1"><td class="k">e<sup>x</sup> − 1</td><td class="v">~ x</td></tr><tr data-mf="1"><td class="k">a<sup>x</sup> − 1</td><td class="v">~ x ln a</td></tr><tr data-mf="1"><td class="k">1 − cos x</td><td class="v">~ <span class="fr"><span class="n">x²</span><span class="d">2</span></span>；1 − cos 2x ~ 2x²</td></tr><tr data-mf="1"><td class="k">(1 + x)<sup>α</sup> − 1</td><td class="v">~ αx；√(1 + x²) − 1 ~ x²/2；(1 + x²)<sup>1/3</sup> − 1 ~ x²/3</td></tr><tr data-mf="1"><td class="k">tan x − x</td><td class="v">~ <span class="fr"><span class="n">x³</span><span class="d">3</span></span>（期中填 3 用到）</td></tr><tr data-mf="1"><td class="k">x − sin x</td><td class="v">~ <span class="fr"><span class="n">x³</span><span class="d">6</span></span></td></tr><tr data-mf="1"><td class="k">tan x − sin x</td><td class="v">~ <span class="fr"><span class="n">x³</span><span class="d">2</span></span>（提公因式：tan x(1 − cos x)）</td></tr><tr data-mf="1"><td class="k">x − ln(1 + x)</td><td class="v">~ <span class="fr"><span class="n">x²</span><span class="d">2</span></span></td></tr><tr data-mf="1"><td class="k">替换原则</td><td class="v">乘除直接换；加减先提公因式 / 通分 / 有理化；β = o(α) 时 α ± β ~ α</td></tr></tbody></table>
+</div><div class="fxgrp" id="fx-g2">
+<h4>G2　两个重要极限与 1<sup>∞</sup> 型<em>先认型，再套公式</em></h4>
+<table class="memo"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>考点</th><th>公式 / 结论</th></tr></thead><tbody><tr data-mf="1"><td class="k">第一个重要极限</td><td class="v"><span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">sin x</span><span class="d">x</span></span> = 1；由此 tan x/x → 1，arcsin x/x → 1，<span class="fr"><span class="n">1 − cos x</span><span class="d">x²</span></span> → <span class="fr"><span class="n">1</span><span class="d">2</span></span></td></tr><tr data-mf="1"><td class="k">第二个重要极限</td><td class="v"><span class="lm">lim<span class="s">x→∞</span></span> (1 + <span class="fr"><span class="n">1</span><span class="d">x</span></span>)<sup>x</sup> = e；<span class="lm">lim<span class="s">x→0</span></span> (1 + x)<sup>1/x</sup> = e</td></tr><tr data-mf="1"><td class="k">推广形式</td><td class="v">lim(1 + φ)<sup>1/φ</sup> = e（φ → 0）；lim(1 + 1/φ)<sup>φ</sup> = e（φ → ∞）</td></tr><tr data-mf="1"><td class="k">1<sup>∞</sup> 速算</td><td class="v">u → 1、v → ∞ 时：lim u<sup>v</sup> = e<sup>lim v(u − 1)</sup> = e<sup>lim v ln u</sup></td></tr><tr data-mf="1"><td class="k">三组必会结果</td><td class="v">lim(1 + 3/(2n+1))<sup>2n</sup> = e³；lim(cos 2x)<sup>1/x²</sup> = e<sup>−2</sup>；lim((x² + 1)/(x² − 1))<sup>x²</sup> = e²</td></tr><tr data-mf="1"><td class="k">夹逼准则</td><td class="v">g ≤ f ≤ h 且 lim g = lim h = A ⇒ lim f = A；n 项和先放缩分母，再乘项数 n</td></tr><tr data-mf="1"><td class="k">单调有界准则</td><td class="v">单调增有上界 / 单调减有下界 ⇒ 收敛；递推数列：证有界 → 证单调 → 设极限 A 解方程</td></tr></tbody></table>
+</div><div class="fxgrp" id="fx-g3">
+<h4>G3　导数公式与求导法则<em>基本导数表必须默写</em></h4>
+<table class="memo"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>考点</th><th>公式 / 结论</th></tr></thead><tbody><tr data-mf="1"><td class="k">常数与幂</td><td class="v">(C)′ = 0；(x<sup>μ</sup>)′ = μx<sup>μ−1</sup></td></tr><tr data-mf="1"><td class="k">指数</td><td class="v">(a<sup>x</sup>)′ = a<sup>x</sup> ln a；(e<sup>x</sup>)′ = e<sup>x</sup></td></tr><tr data-mf="1"><td class="k">对数</td><td class="v">(log<sub>a</sub>x)′ = 1/(x ln a)；(ln x)′ = 1/x；(ln|x|)′ = 1/x（x ≠ 0）</td></tr><tr data-mf="1"><td class="k">三角</td><td class="v">(sin x)′ = cos x；(cos x)′ = −sin x；(tan x)′ = sec²x；(cot x)′ = −csc²x；(sec x)′ = sec x tan x；(csc x)′ = −csc x cot x</td></tr><tr data-mf="1"><td class="k">反三角</td><td class="v">(arcsin x)′ = 1/√(1 − x²)；(arccos x)′ = −1/√(1 − x²)；(arctan x)′ = 1/(1 + x²)；(arccot x)′ = −1/(1 + x²)</td></tr><tr data-mf="1"><td class="k">四则</td><td class="v">(u ± v)′ = u′ ± v′；(uv)′ = u′v + uv′；(<span class="fr"><span class="n">u</span><span class="d">v</span></span>)′ = <span class="fr"><span class="n">u′v − uv′</span><span class="d">v²</span></span></td></tr><tr data-mf="1"><td class="k">复合与反函数</td><td class="v">[f(g(x))]′ = f′(g(x))·g′(x)；dy/dx = 1/(dx/dy)</td></tr><tr data-mf="1"><td class="k">隐函数与幂指</td><td class="v">F(x, y) = 0 两边对 x 求导（y 看作 y(x)）；y = u<sup>v</sup> ⇒ y′ = y(v′ ln u + v·u′/u)</td></tr><tr data-mf="1"><td class="k">参数方程</td><td class="v"><span class="fr"><span class="n">dy</span><span class="d">dx</span></span> = <span class="fr"><span class="n">y′(t)</span><span class="d">x′(t)</span></span>；<span class="fr"><span class="n">d²y</span><span class="d">dx²</span></span> = <span class="fr"><span class="n">y″x′ − y′x″</span><span class="d">(x′)³</span></span> = <span class="fr"><span class="n">d/dt(y′/x′)</span><span class="d">x′(t)</span></span></td></tr><tr data-mf="1"><td class="k">高阶导</td><td class="v">(e<sup>ax</sup>)<sup>(n)</sup> = a<sup>n</sup>e<sup>ax</sup>；(sin x)<sup>(n)</sup> = sin(x + nπ/2)；(cos x)<sup>(n)</sup> = cos(x + nπ/2)；(ln(1 + x))<sup>(n)</sup> = (−1)<sup>n−1</sup><span class="fr"><span class="n">(n − 1)!</span><span class="d">(1 + x)<sup>n</sup></span></span></td></tr><tr data-mf="1"><td class="k">莱布尼茨（了解）</td><td class="v">(uv)<sup>(n)</sup> = Σ C<sub>n</sub><sup>k</sup> u<sup>(k)</sup>v<sup>(n−k)</sup>；一个因子为 x² 时只留前三项</td></tr><tr data-mf="1"><td class="k">微分与近似</td><td class="v">dy = f′(x)dx；Δy = dy + o(Δx)；f(x<sub>0</sub> + Δx) ≈ f(x<sub>0</sub>) + f′(x<sub>0</sub>)Δx</td></tr></tbody></table>
+</div><div class="fxgrp" id="fx-g4">
+<h4>G4　积分公式与技巧<em>基本表 + 扩展表 + 凑微分 + 分部</em></h4>
+<table class="memo"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>考点</th><th>公式 / 结论</th></tr></thead><tbody><tr data-mf="1"><td class="k">幂与常数</td><td class="v">∫k dx = kx + C；∫x<sup>μ</sup>dx = <span class="fr"><span class="n">x<sup>μ+1</sup></span><span class="d">μ + 1</span></span> + C（μ ≠ −1）；∫<span class="fr"><span class="n">dx</span><span class="d">x</span></span> = ln|x| + C</td></tr><tr data-mf="1"><td class="k">指数</td><td class="v">∫e<sup>x</sup>dx = e<sup>x</sup> + C；∫a<sup>x</sup>dx = <span class="fr"><span class="n">a<sup>x</sup></span><span class="d">ln a</span></span> + C</td></tr><tr data-mf="1"><td class="k">三角</td><td class="v">∫sin x dx = −cos x + C；∫cos x dx = sin x + C；∫sec²x dx = tan x + C；∫csc²x dx = −cot x + C；∫sec x tan x dx = sec x + C；∫csc x cot x dx = −csc x + C</td></tr><tr data-mf="1"><td class="k">反三角型</td><td class="v">∫<span class="fr"><span class="n">dx</span><span class="d">1 + x²</span></span> = arctan x + C；∫<span class="fr"><span class="n">dx</span><span class="d">√(1 − x²)</span></span> = arcsin x + C</td></tr><tr data-mf="1"><td class="k">扩展</td><td class="v">∫tan x dx = −ln|cos x| + C；∫cot x dx = ln|sin x| + C；∫sec x dx = ln|sec x + tan x| + C；∫csc x dx = ln|csc x − cot x| + C</td></tr><tr data-mf="1"><td class="k">含 a 的公式</td><td class="v">∫<span class="fr"><span class="n">dx</span><span class="d">a² + x²</span></span> = <span class="fr"><span class="n">1</span><span class="d">a</span></span>arctan<span class="fr"><span class="n">x</span><span class="d">a</span></span> + C；∫<span class="fr"><span class="n">dx</span><span class="d">√(a² − x²)</span></span> = arcsin<span class="fr"><span class="n">x</span><span class="d">a</span></span> + C；∫<span class="fr"><span class="n">dx</span><span class="d">x² − a²</span></span> = <span class="fr"><span class="n">1</span><span class="d">2a</span></span>ln|<span class="fr"><span class="n">x − a</span><span class="d">x + a</span></span>| + C；∫<span class="fr"><span class="n">dx</span><span class="d">√(x² ± a²)</span></span> = ln|x + √(x² ± a²)| + C</td></tr><tr data-mf="1"><td class="k">常用凑微分</td><td class="v">x dx = ½d(x²)；x²dx = ⅓d(x³)；dx/x = d ln|x|；dx/x² = −d(1/x)；dx/√x = 2d√x；e<sup>x</sup>dx = de<sup>x</sup>；cos x dx = d sin x；sec²x dx = d tan x；dx/(1+x²) = d arctan x</td></tr><tr data-mf="1"><td class="k">分部积分</td><td class="v">∫u dv = uv − ∫v du；「反对幂三指」：反三角、对数、幂、三角、指数，前者为 u、后者为 dv</td></tr><tr data-mf="1"><td class="k">三个常用结果</td><td class="v">∫x ln x dx = ½x²ln x − ¼x² + C；∫x arctan x dx = ½(x² + 1)arctan x − x/2 + C；∫e<sup>x</sup>sin x dx = ½e<sup>x</sup>(sin x − cos x) + C；∫ln x dx = x ln x − x + C</td></tr><tr data-mf="1"><td class="k">三角代换</td><td class="v">√(a² − x²)：x = a sin t；√(a² + x²)：x = a tan t；√(x² − a²)：x = a sec t；最后画直角三角形回代</td></tr><tr data-mf="1"><td class="k">抽象函数</td><td class="v">已知 f 的一个原函数是 F(x)：∫x f′(x)dx = x f(x) − F(x) + C（不要先求 f′）</td></tr></tbody></table>
+</div><div class="fxgrp" id="fx-g5">
+<h4>G5　定积分核心结论<em>数，不是函数：不带 +C</em></h4>
+<table class="memo"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>考点</th><th>公式 / 结论</th></tr></thead><tbody><tr data-mf="1"><td class="k">牛顿–莱布尼茨</td><td class="v">f ∈ C[a, b]，F′ = f ⇒ ∫<sub>a</sub><sup>b</sup>f(x)dx = F(b) − F(a) = [F(x)]<sub>a</sub><sup>b</sup></td></tr><tr data-mf="1"><td class="k">变限求导</td><td class="v"><span class="fr"><span class="n">d</span><span class="d">dx</span></span>∫<sub>a</sub><sup>φ(x)</sup>f(t)dt = f(φ(x))φ′(x)；∫<sub>ψ(x)</sub><sup>φ(x)</sup> 求导 = f(φ)φ′ − f(ψ)ψ′；∫<sub>x</sub><sup>b</sup> 求导 = −f(x)</td></tr><tr data-mf="1"><td class="k">换元必换限</td><td class="v">x = φ(t)，φ(α) = a、φ(β) = b ⇒ ∫<sub>a</sub><sup>b</sup>f(x)dx = ∫<sub>α</sub><sup>β</sup>f(φ(t))φ′(t)dt；算完不回代</td></tr><tr data-mf="1"><td class="k">配元不换限</td><td class="v">∫f(φ(x))φ′(x)dx = ∫f(φ(x))dφ(x)，上下限仍是 x 的值</td></tr><tr data-mf="1"><td class="k">偶倍奇零</td><td class="v">f 为偶：∫<sub>−a</sub><sup>a</sup>f = 2∫<sub>0</sub><sup>a</sup>f；f 为奇：∫<sub>−a</sub><sup>a</sup>f = 0</td></tr><tr data-mf="1"><td class="k">周期函数</td><td class="v">f 以 T 为周期 ⇒ ∫<sub>a</sub><sup>a+T</sup>f = ∫<sub>0</sub><sup>T</sup>f</td></tr><tr data-mf="1"><td class="k">定积分分部</td><td class="v">∫<sub>a</sub><sup>b</sup>u v′dx = [uv]<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup>u′v dx</td></tr><tr data-mf="1"><td class="k">估值与绝对值</td><td class="v">m(b − a) ≤ ∫<sub>a</sub><sup>b</sup>f dx ≤ M(b − a)（a &lt; b）；|∫<sub>a</sub><sup>b</sup>f| ≤ ∫<sub>a</sub><sup>b</sup>|f|</td></tr><tr data-mf="1"><td class="k">积分中值定理</td><td class="v">f ∈ C[a, b] ⇒ ∃ξ ∈ [a, b]，∫<sub>a</sub><sup>b</sup>f(x)dx = f(ξ)(b − a)</td></tr><tr data-mf="1"><td class="k">和式极限</td><td class="v"><span class="lm">lim<span class="s">n→∞</span></span> <span class="fr"><span class="n">1</span><span class="d">n</span></span> Σ<sub>i=1..n</sub> f(<span class="fr"><span class="n">i</span><span class="d">n</span></span>) = ∫<sub>0</sub><sup>1</sup>f(x)dx；例 lim <span class="fr"><span class="n">Σ i<sup>p</sup></span><span class="d">n<sup>p+1</sup></span></span> = <span class="fr"><span class="n">1</span><span class="d">p + 1</span></span></td></tr><tr data-mf="1"><td class="k">常用值</td><td class="v">∫<sub>0</sub><sup>π</sup>sin x dx = 2；∫<sub>0</sub><sup>2π</sup>|sin x|dx = 4；∫<sub>0</sub><sup>a</sup>√(a² − x²)dx = πa²/4；∫<sub>0</sub><sup>π/2</sup>cos⁵x sin x dx = 1/6</td></tr></tbody></table>
+</div><div class="fxgrp" id="fx-g6">
+<h4>G6　中值定理与辅助函数<em>先写条件，再写结论</em></h4>
+<table class="memo"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>考点</th><th>公式 / 结论</th></tr></thead><tbody><tr data-mf="1"><td class="k">费马引理</td><td class="v">f 在 x<sub>0</sub> 可导且取极值 ⇒ f′(x<sub>0</sub>) = 0</td></tr><tr data-mf="1"><td class="k">罗尔定理</td><td class="v">f ∈ C[a, b]、在 (a, b) 可导、f(a) = f(b) ⇒ ∃ξ ∈ (a, b)，f′(ξ) = 0</td></tr><tr data-mf="1"><td class="k">拉格朗日中值定理</td><td class="v">f ∈ C[a, b]、在 (a, b) 可导 ⇒ ∃ξ ∈ (a, b)，f(b) − f(a) = f′(ξ)(b − a)</td></tr><tr data-mf="1"><td class="k">柯西中值定理</td><td class="v">f、g ∈ C[a, b]∩D(a, b)，g′ ≠ 0 ⇒ <span class="fr"><span class="n">f(b) − f(a)</span><span class="d">g(b) − g(a)</span></span> = <span class="fr"><span class="n">f′(ξ)</span><span class="d">g′(ξ)</span></span></td></tr><tr data-mf="1"><td class="k">辅助函数 ①</td><td class="v">结论形如 f′(ξ) + g′(ξ)f(ξ) = 0 ⇒ 令 F(x) = f(x)e<sup>g(x)</sup></td></tr><tr data-mf="1"><td class="k">辅助函数 ②</td><td class="v">结论形如 ξf′(ξ) + n f(ξ) = 0 ⇒ 令 F(x) = x<sup>n</sup>f(x)</td></tr><tr data-mf="1"><td class="k">辅助函数 ③</td><td class="v">结论形如 f′(ξ) = 2ξ[f(1) − f(0)] ⇒ 令 F(x) = f(x) − x²[f(1) − f(0)]</td></tr><tr data-mf="1"><td class="k">辅助函数 ④</td><td class="v">结论形如 f′g − fg′ = 0 ⇒ 令 F(x) = <span class="fr"><span class="n">f(x)</span><span class="d">g(x)</span></span></td></tr><tr data-mf="1"><td class="k">双中值 / 分区间</td><td class="v">结论含 ξ、η 或 1/2 这类分点 ⇒ 分段各用一次拉格朗日，再相加 / 相减消中间项</td></tr><tr data-mf="1"><td class="k">两个推论</td><td class="v">区间上 f′ ≡ 0 ⇒ f 为常数；f′ = g′ ⇒ f = g + C（证恒等式用）</td></tr><tr data-mf="1"><td class="k">零点定理 + 单调</td><td class="v">证「有且仅有」：零点定理管存在，单调性（f′ 不变号）管唯一</td></tr></tbody></table>
+</div><div class="fxgrp" id="fx-g7">
+<h4>G7　易混概念对照<em>选择题最爱考</em></h4>
+<table class="memo"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>考点</th><th>公式 / 结论</th></tr></thead><tbody><tr data-mf="1"><td class="k">可导 vs 连续</td><td class="v">可导 ⇒ 连续；连续 ⇏ 可导（|x| 在 0）。可导是连续的充分条件，连续是可导的必要条件</td></tr><tr data-mf="1"><td class="k">驻点 vs 极值点</td><td class="v">f′(x<sub>0</sub>) = 0 是极值的必要不充分条件（x³ 在 0）；极值点也可能不可导（|x| 在 0）</td></tr><tr data-mf="1"><td class="k">极值 vs 最值</td><td class="v">极值是局部概念；闭区间最值在驻点、不可导点、端点中比较函数值</td></tr><tr data-mf="1"><td class="k">拐点 vs 驻点</td><td class="v">拐点看 f″ 两侧变号，写成坐标 (x<sub>0</sub>, f(x<sub>0</sub>))；驻点看 f′ = 0</td></tr><tr data-mf="1"><td class="k">凹 vs 凸</td><td class="v">按课件口径：f″ &gt; 0 为凹（向上弯），f″ &lt; 0 为凸（向下弯）；答卷写「凹区间 / 凸区间」</td></tr><tr data-mf="1"><td class="k">不定积分 vs 定积分</td><td class="v">不定积分是原函数族 F(x) + C（带 +C）；定积分是一个数 F(b) − F(a)（不带 C）</td></tr><tr data-mf="1"><td class="k">无穷小 vs 无穷大 vs 无界</td><td class="v">无穷小：极限为 0 的变量；无穷大：|f| &gt; M；无界不一定是无穷大（x sin x）</td></tr><tr data-mf="1"><td class="k">第一类 vs 第二类间断点</td><td class="v">第一类：左右极限都存在（可去 / 跳跃）；第二类：至少一侧不存在（无穷 / 振荡）</td></tr><tr data-mf="1"><td class="k">∫<sub>a</sub><sup>b</sup>f 与面积</td><td class="v">定积分是代数和（上正下负）；面积 = ∫<sub>a</sub><sup>b</sup>|f|（∫<sub>0</sub><sup>2π</sup>sin x dx = 0，面积 = 4）</td></tr><tr data-mf="1"><td class="k">导数 vs 微分</td><td class="v">导数 f′(x) 是一个数/函数；微分 dy = f′(x)dx 是一个线性增量，Δy = dy + o(Δx)</td></tr></tbody></table>
+</div><div class="fxgrp" id="fx-g8">
+<h4>G8　求极限方法清单<em>拿到极限题先问：它是什么型？</em></h4>
+<table class="memo"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>考点</th><th>公式 / 结论</th></tr></thead><tbody><tr data-mf="1"><td class="k">第一步：认型</td><td class="v">0/0、∞/∞、0·∞、∞−∞、1<sup>∞</sup>、0<sup>0</sup>、∞<sup>0</sup>；先代入看是不是未定式</td></tr><tr data-mf="1"><td class="k">0/0 含 sin / tan / ln / √</td><td class="v">等价无穷小优先；化到最简后再洛必达</td></tr><tr data-mf="1"><td class="k">根式差</td><td class="v">有理化；x → ∞ 时上下同除最高次幂（注意 √(x²) = |x|）</td></tr><tr data-mf="1"><td class="k">1<sup>∞</sup></td><td class="v">写成 (1 + u)<sup>v</sup>，原式 = e<sup>lim v(u − 1)</sup>；或取对数 e<sup>lim v ln u</sup></td></tr><tr data-mf="1"><td class="k">0·∞</td><td class="v">取倒数放分母化成 0/0 或 ∞/∞；能先等价替换就先换</td></tr><tr data-mf="1"><td class="k">∞ − ∞</td><td class="v">通分 / 有理化 / 提公因式</td></tr><tr data-mf="1"><td class="k">0<sup>0</sup>、∞<sup>0</sup></td><td class="v">取对数：y = e<sup>v ln u</sup>，先算指数上的 0·∞</td></tr><tr data-mf="1"><td class="k">n 项和</td><td class="v">夹逼（放缩分母、乘 n）或和式极限转定积分</td></tr><tr data-mf="1"><td class="k">递推数列</td><td class="v">单调有界 ⇒ 设极限 A 代入递推式解方程</td></tr><tr data-mf="1"><td class="k">抽象函数 f 的极限</td><td class="v">凑导数定义（增量配对）或洛必达（已知 f 可导时）</td></tr><tr data-mf="1"><td class="k">洛必达注意</td><td class="v">每求一次导都验型与化简；lim f′/g′ 不存在时失效，换方法</td></tr><tr data-mf="1"><td class="k">口诀</td><td class="v">能等价不等价是吃亏，能化简不化简是绕远；每一步都写清依据</td></tr></tbody></table>
+</div></div><div class="mf-empty" id="mfMemoEmpty" hidden>没有匹配的条目，换个关键词（函数名、定理名或符号）试试。</div>
+</section>
+<section class="unit mth" id="drill" data-unit="drill" data-title="真题演练">
+<div class="uhead">
+  <div class="uno">D</div>
+  <div class="ut"><h2 class="u2t">真题演练<span class="uzh">2 套 · 客观自动判分 · 主观自评</span></h2>
+  <p class="usub">2026 高数 B1 期中真题（17 题 · 100 分）+ 第一章小测（简答 6 题 + 附加 2 题）　·　进度存在本机，刷新不丢</p></div>
+  <div class="ubadges"><button class="btn-done" type="button" data-unit="drill">标记已学</button></div>
+</div>
+<p class="lead">题目、答案与解析全部取自《2026 年高等数学（B1）期中考试试题》及参考答案、《26 高数上第一章小测答案》。<b>判断题与单选题</b>点选项立即判分并给出解析；<b>填空题与计算证明题</b>先自己写，再点「查看参考答案」对照，然后点「做对了 / 做错了」自评。进度保存在这台设备的浏览器里，第二天回来可以接着做；点「重置本卷」可以整卷重来。</p><div class="mf-paper" data-qz-paper="mid"><div class="mf-paper-t"><b>2026 年高等数学（B1）期中考试真题</b><span>17 题 · 满分 100 分 · 建议限时 100 分钟</span></div><div class="qz-score"><span>客观题 <b data-sum="auto">0 / 24</b></span><span>主观题自评 <b data-sum="self">0 / 76</b></span><span>合计 <b data-sum="all">0 / 100</b></span><span>已完成 <b data-sum="done">0 / 17</b></span><span class="sp"></span><button class="qz-btn" type="button" data-qz-reset>重置本卷</button></div><div class="sect-h" id="drill-mid-1">一、判断题<span class="pgx">4 × 2 分 · 点选项判分</span></div><div class="qz" id="mid-t1" data-qid="mid-t1" data-kind="auto" data-score="2" data-ans="F">
+<div class="qz-h"><span class="qz-n">一、判断 1</span><span class="qz-tag sc">2 分</span><span class="qz-tag">判断</span><span class="qz-tag">第 1 章 · 1.2</span></div>
+<div class="qz-b">有界数列一定收敛。</div>
+<div class="qz-opts"><button class="opt" type="button" data-k="T">√ 正确</button><button class="opt" type="button" data-k="F">× 错误</button></div>
+<div class="qz-a"><p><b>答案：×</b>　有界不保证收敛，反例 (−1)<sup>n</sup>：有界但发散。</p><p>正确的说法是：收敛数列一定有界，所以「有界」是收敛的<b>必要不充分</b>条件。</p></div>
+</div><div class="qz" id="mid-t2" data-qid="mid-t2" data-kind="auto" data-score="2" data-ans="F">
+<div class="qz-h"><span class="qz-n">一、判断 2</span><span class="qz-tag sc">2 分</span><span class="qz-tag">判断</span><span class="qz-tag">第 2 章 · 2.1</span></div>
+<div class="qz-b">若函数在某点连续，则在该点一定可导。</div>
+<div class="qz-opts"><button class="opt" type="button" data-k="T">√ 正确</button><button class="opt" type="button" data-k="F">× 错误</button></div>
+<div class="qz-a"><p><b>答案：×</b>　连续不一定可导，反例 f(x) = |x| 在 x = 0 处：连续，但左导数 −1、右导数 1，左右导数不等。</p><p>关系是「可导 ⇒ 连续」：可导是连续的充分条件，连续是可导的必要条件（与选 2 对照记忆）。</p></div>
+</div><div class="qz" id="mid-t3" data-qid="mid-t3" data-kind="auto" data-score="2" data-ans="T">
+<div class="qz-h"><span class="qz-n">一、判断 3</span><span class="qz-tag sc">2 分</span><span class="qz-tag">判断</span><span class="qz-tag">第 1 章 · 1.2</span></div>
+<div class="qz-b">若数列 {x<sub>n</sub>} 收敛，数列 {y<sub>n</sub>} 发散，则数列 {x<sub>n</sub> − y<sub>n</sub>} 必发散。</div>
+<div class="qz-opts"><button class="opt" type="button" data-k="T">√ 正确</button><button class="opt" type="button" data-k="F">× 错误</button></div>
+<div class="qz-a"><p><b>答案：√</b>　反证：若 x<sub>n</sub> − y<sub>n</sub> 收敛，则 y<sub>n</sub> = x<sub>n</sub> − (x<sub>n</sub> − y<sub>n</sub>) 是两个收敛数列之差，也应收敛，与 y<sub>n</sub> 发散矛盾。</p><p>口诀：收敛 ± 发散 = 发散；收敛 ± 收敛 = 收敛；发散 ± 发散 = 不确定。</p></div>
+</div><div class="qz" id="mid-t4" data-qid="mid-t4" data-kind="auto" data-score="2" data-ans="F">
+<div class="qz-h"><span class="qz-n">一、判断 4</span><span class="qz-tag sc">2 分</span><span class="qz-tag">判断</span><span class="qz-tag">第 3 章 · 3.5</span></div>
+<div class="qz-b">若 f′(x<sub>0</sub>) = 0，则 x<sub>0</sub> 一定是函数的极值点。</div>
+<div class="qz-opts"><button class="opt" type="button" data-k="T">√ 正确</button><button class="opt" type="button" data-k="F">× 错误</button></div>
+<div class="qz-a"><p><b>答案：×</b>　f′(x<sub>0</sub>) = 0 只是可导极值点的<b>必要条件</b>，不是充分条件。反例 f(x) = x³：f′(0) = 0，但在 x = 0 两侧 f′(x) = 3x² &gt; 0，不变号，所以 x = 0 不是极值点。</p></div>
+</div><div class="sect-h" id="drill-mid-2">二、单项选择题<span class="pgx">4 × 4 分 · 点选项判分</span></div><div class="qz" id="mid-o1" data-qid="mid-o1" data-kind="auto" data-score="4" data-ans="A">
+<div class="qz-h"><span class="qz-n">二、单选 1</span><span class="qz-tag sc">4 分</span><span class="qz-tag">单选</span><span class="qz-tag">第 1 章 · 1.7</span></div>
+<div class="qz-b">当 x → 0 时，下列变量与 x² 等价的无穷小量是（　）。</div>
+<div class="qz-opts"><button class="opt" type="button" data-k="A">(A) ln(1 + x²)</button><button class="opt" type="button" data-k="B">(B) 1 − cos x</button><button class="opt" type="button" data-k="C">(C) e<sup>x</sup> − 1</button><button class="opt" type="button" data-k="D">(D) √(1 + x²) − 1</button></div>
+<div class="qz-a"><p><b>答案：A</b>　ln(1 + x²) ~ x²。</p><p>其余三项：1 − cos x ~ x²/2；e<sup>x</sup> − 1 ~ x；√(1 + x²) − 1 ~ x²/2。都与 x² 同阶，但只有 A 的比值极限为 1（等价）。</p></div>
+</div><div class="qz" id="mid-o2" data-qid="mid-o2" data-kind="auto" data-score="4" data-ans="B">
+<div class="qz-h"><span class="qz-n">二、单选 2</span><span class="qz-tag sc">4 分</span><span class="qz-tag">单选</span><span class="qz-tag">第 1 / 2 章 · 1.2 + 2.1</span></div>
+<div class="qz-b">函数 f(x) 在点 x<sub>0</sub> 处可导是其在该点连续的____条件；数列 {x<sub>n</sub>} 有界是其收敛的____条件。</div>
+<div class="qz-opts"><button class="opt" type="button" data-k="A">(A) 必要，充分</button><button class="opt" type="button" data-k="B">(B) 充分，必要</button><button class="opt" type="button" data-k="C">(C) 充分必要，必要</button><button class="opt" type="button" data-k="D">(D) 充分，充分必要</button></div>
+<div class="qz-a"><p><b>答案：B</b>　可导 ⇒ 连续，所以可导是连续的<b>充分</b>条件（反之不成立，|x|）；收敛 ⇒ 有界，所以有界是收敛的<b>必要</b>条件（反之不成立，(−1)<sup>n</sup>）。</p></div>
+</div><div class="qz" id="mid-o3" data-qid="mid-o3" data-kind="auto" data-score="4" data-ans="C">
+<div class="qz-h"><span class="qz-n">二、单选 3</span><span class="qz-tag sc">4 分</span><span class="qz-tag">单选</span><span class="qz-tag">第 2 章 · 2.1</span></div>
+<div class="qz-b">设函数 f(x) = {e<sup>x</sup> − 1, x ≥ 0；x² − x, x &lt; 0}，则 f(x) 在 x = 0 处（　）。</div>
+<div class="qz-opts"><button class="opt" type="button" data-k="A">(A) 间断且不可导</button><button class="opt" type="button" data-k="B">(B) 连续且可导</button><button class="opt" type="button" data-k="C">(C) 连续但不可导</button><button class="opt" type="button" data-k="D">(D) 可导但不连续</button></div>
+<div class="qz-a"><p><b>答案：C</b>　f(0) = e<sup>0</sup> − 1 = 0；右极限 lim<sub>x→0<sup>+</sup></sub>(e<sup>x</sup> − 1) = 0，左极限 lim<sub>x→0<sup>−</sup></sub>(x² − x) = 0，三者相等 ⇒ 连续。</p><p>右导数 = lim<sub>x→0<sup>+</sup></sub>(e<sup>x</sup> − 1)/x = 1；左导数 = lim<sub>x→0<sup>−</sup></sub>(x² − x)/x = lim(x − 1) = −1。左右导数不等 ⇒ 不可导。</p></div>
+</div><div class="qz" id="mid-o4" data-qid="mid-o4" data-kind="auto" data-score="4" data-ans="A">
+<div class="qz-h"><span class="qz-n">二、单选 4</span><span class="qz-tag sc">4 分</span><span class="qz-tag">单选</span><span class="qz-tag">第 2 章 · 2.2</span></div>
+<div class="qz-b">设函数 y = ln(1 + sin x²)，则 y′ 等于（　）。</div>
+<div class="qz-opts"><button class="opt" type="button" data-k="A">(A) <span class="fr"><span class="n">2x cos x²</span><span class="d">1 + sin x²</span></span></button><button class="opt" type="button" data-k="B">(B) <span class="fr"><span class="n">cos x²</span><span class="d">1 + sin x²</span></span></button><button class="opt" type="button" data-k="C">(C) <span class="fr"><span class="n">2x</span><span class="d">1 + sin x²</span></span></button><button class="opt" type="button" data-k="D">(D) <span class="fr"><span class="n">2x sin x²</span><span class="d">1 + cos x²</span></span></button></div>
+<div class="qz-a"><p><b>答案：A</b>　三层链式：y′ = <span class="fr"><span class="n">1</span><span class="d">1 + sin x²</span></span>·cos x²·(x²)′ = <span class="fr"><span class="n">2x cos x²</span><span class="d">1 + sin x²</span></span>。</p><p>漏掉最内层 2x 会误选 B；分子写成 sin 是没分清外层 ln 和内层 sin 的导数。</p></div>
+</div><div class="sect-h" id="drill-mid-3">三、填空题<span class="pgx">5 × 4 分 · 先写再看答案</span></div><div class="qz" id="mid-f1" data-qid="mid-f1" data-kind="subj" data-score="4">
+<div class="qz-h"><span class="qz-n">三、填空 1</span><span class="qz-tag sc">4 分</span><span class="qz-tag">填空</span><span class="qz-tag">第 1 章 · 1.8</span></div>
+<div class="qz-b">函数 f(x) = <span class="fr"><span class="n">x² − 1</span><span class="d">x − 1</span></span> 的间断点 x = 1 是 ________ 间断点。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：可去</b></p><p>x ≠ 1 时 f(x) = <span class="fr"><span class="n">(x − 1)(x + 1)</span><span class="d">x − 1</span></span> = x + 1，所以 lim<sub>x→1</sub>f(x) = 2 存在；但 f 在 x = 1 处无定义。左右极限存在且相等 ⇒ 可去间断点。</p><p>分母为零只是「可疑点」：约分后极限存在 ⇒ 可去；极限为 ∞ ⇒ 无穷间断点。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了 +4</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="mid-f2" data-qid="mid-f2" data-kind="subj" data-score="4">
+<div class="qz-h"><span class="qz-n">三、填空 2</span><span class="qz-tag sc">4 分</span><span class="qz-tag">填空</span><span class="qz-tag">第 1 章 · 1.4</span></div>
+<div class="qz-b">求极限 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">x³ sin(1/x)</span><span class="d">1 − cos x</span></span> = ________。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：0</b></p><p>原式 = <span class="fr"><span class="n">x²</span><span class="d">1 − cos x</span></span> · x sin(1/x)。第一块 x²/(x²/2) → 2；第二块是「无穷小 × 有界量」→ 0。</p><p>所以原式 = 2 × 0 = 0。</p><p>不要因为 sin(1/x) 极限不存在就判整体不存在；它是有界量，乘无穷小仍为无穷小。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了 +4</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="mid-f3" data-qid="mid-f3" data-kind="subj" data-score="4">
+<div class="qz-h"><span class="qz-n">三、填空 3</span><span class="qz-tag sc">4 分</span><span class="qz-tag">填空</span><span class="qz-tag">第 1 章 · 1.7</span></div>
+<div class="qz-b">求极限 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">tan x − x</span><span class="d">x ln(1 + x²)</span></span> = ________。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：<span class="fr"><span class="n">1</span><span class="d">3</span></span></b></p><p>x → 0 时 tan x − x ~ x³/3（见 G1 表），ln(1 + x²) ~ x²，所以分母 x ln(1 + x²) ~ x³。</p><p>原式 = lim <span class="fr"><span class="n">x³/3</span><span class="d">x³</span></span> = <span class="fr"><span class="n">1</span><span class="d">3</span></span>。</p><p>tan x − x ~ x³/3 不是基本等价，考试时可用洛必达推一遍：(tan x − x)′ = sec²x − 1 = tan²x ~ x²，积分回去得 x³/3。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了 +4</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="mid-f4" data-qid="mid-f4" data-kind="subj" data-score="4">
+<div class="qz-h"><span class="qz-n">三、填空 4</span><span class="qz-tag sc">4 分</span><span class="qz-tag">填空</span><span class="qz-tag">第 2 章 · 2.4 + 2.5</span></div>
+<div class="qz-b">设 y = (2 + cos x)<sup>x</sup>，则 dy|<sub>x = π/2</sub> = ________。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：2<sup>π/2</sup>(ln 2 − <span class="fr"><span class="n">π</span><span class="d">4</span></span>)dx</b></p><p>两边取对数：ln y = x ln(2 + cos x)，求导得</p><p>y′ = (2 + cos x)<sup>x</sup>[ln(2 + cos x) − <span class="fr"><span class="n">x sin x</span><span class="d">2 + cos x</span></span>]。</p><p>代入 x = <span class="fr"><span class="n">π</span><span class="d">2</span></span>（cos = 0，sin = 1，y = 2<sup>π/2</sup>）：y′ = 2<sup>π/2</sup>(ln 2 − <span class="fr"><span class="n">π</span><span class="d">4</span></span>)。</p><p>所以 dy = 2<sup>π/2</sup>(ln 2 − <span class="fr"><span class="n">π</span><span class="d">4</span></span>)dx。</p><p>这是求微分不是求导数：最后一定要乘 dx。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了 +4</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="mid-f5" data-qid="mid-f5" data-kind="subj" data-score="4">
+<div class="qz-h"><span class="qz-n">三、填空 5</span><span class="qz-tag sc">4 分</span><span class="qz-tag">填空</span><span class="qz-tag">第 2 章 · 2.4</span></div>
+<div class="qz-b">设 y = y(x) 是由方程 x² + xy + y² = 3 确定的可导隐函数，则 <span class="fr"><span class="n">dy</span><span class="d">dx</span></span> = ________。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：−<span class="fr"><span class="n">2x + y</span><span class="d">x + 2y</span></span></b>（x + 2y ≠ 0 处）</p><p>两边对 x 求导，注意 y 是 x 的函数：2x + (y + xy′) + 2yy′ = 0。</p><p>整理：(x + 2y)y′ = −(2x + y)，所以 y′ = −<span class="fr"><span class="n">2x + y</span><span class="d">x + 2y</span></span>。</p><p>xy 的导数是 y + xy′，y² 的导数是 2yy′，这两处漏掉任何一项都会错。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了 +4</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="sect-h" id="drill-mid-4">四、计算与证明题<span class="pgx">56 分 · 步骤分是关键</span></div><div class="qz" id="mid-c1" data-qid="mid-c1" data-kind="subj" data-score="10">
+<div class="qz-h"><span class="qz-n">四、计算 1</span><span class="qz-tag sc">10 分</span><span class="qz-tag">填空</span><span class="qz-tag">第 2 章 · 2.4</span></div>
+<div class="qz-b">已知曲线由参数方程 {x = t − sin t；y = 1 − cos t}（0 &lt; t &lt; 2π）确定，求 <span class="fr"><span class="n">dy</span><span class="d">dx</span></span> 和 <span class="fr"><span class="n">d²y</span><span class="d">dx²</span></span>。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><span class="fr"><span class="n">dx</span><span class="d">dt</span></span> = 1 − cos t，<span class="fr"><span class="n">dy</span><span class="d">dt</span></span> = sin t。因 0 &lt; t &lt; 2π，1 − cos t ≠ 0，可导。</p><p><span class="fr"><span class="n">dy</span><span class="d">dx</span></span> = <span class="fr"><span class="n">dy/dt</span><span class="d">dx/dt</span></span> = <span class="fr"><span class="n">sin t</span><span class="d">1 − cos t</span></span>。</p><p><span class="fr"><span class="n">d²y</span><span class="d">dx²</span></span> = <span class="fr"><span class="n">d/dt</span><span class="d">dx/dt</span></span>(<span class="fr"><span class="n">sin t</span><span class="d">1 − cos t</span></span>) = <span class="fr"><span class="n">1</span><span class="d">1 − cos t</span></span> · <span class="fr"><span class="n">cos t(1 − cos t) − sin²t</span><span class="d">(1 − cos t)²</span></span></p><p>= <span class="fr"><span class="n">cos t − 1</span><span class="d">(1 − cos t)³</span></span> = −<span class="fr"><span class="n">1</span><span class="d">(1 − cos t)²</span></span>。</p><p><b>答案：dy/dx = <span class="fr"><span class="n">sin t</span><span class="d">1 − cos t</span></span>，d²y/dx² = −<span class="fr"><span class="n">1</span><span class="d">(1 − cos t)²</span></span>。</b></p><p>二阶导 = 对 t 求导后再除以 x′(t)，不是 y″/x″；化简时 cos t − 1 = −(1 − cos t)。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了 +10</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="mid-c2" data-qid="mid-c2" data-kind="subj" data-score="10">
+<div class="qz-h"><span class="qz-n">四、计算 2</span><span class="qz-tag sc">10 分</span><span class="qz-tag">填空</span><span class="qz-tag">第 3 章 · 3.1</span></div>
+<div class="qz-b">设函数 f(x) 在区间 [0, 1] 上连续，在开区间 (0, 1) 内可导，且 f(0) = 0，f(1) = 1。证明：存在 ξ ∈ (0, 1/2) 和 η ∈ (1/2, 1)，使得 f′(ξ) + f′(η) = 2。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p>由题意，f 在 [0, <span class="fr"><span class="n">1</span><span class="d">2</span></span>] 与 [<span class="fr"><span class="n">1</span><span class="d">2</span></span>, 1] 上分别满足拉格朗日中值定理的条件。</p><p>故存在 ξ ∈ (0, <span class="fr"><span class="n">1</span><span class="d">2</span></span>)，使 f′(ξ) = <span class="fr"><span class="n">f(1/2) − f(0)</span><span class="d">1/2 − 0</span></span> = 2f(<span class="fr"><span class="n">1</span><span class="d">2</span></span>)。</p><p>同理存在 η ∈ (<span class="fr"><span class="n">1</span><span class="d">2</span></span>, 1)，使 f′(η) = <span class="fr"><span class="n">f(1) − f(1/2)</span><span class="d">1 − 1/2</span></span> = 2[1 − f(<span class="fr"><span class="n">1</span><span class="d">2</span></span>)]。</p><p>两式相加：f′(ξ) + f′(η) = 2f(<span class="fr"><span class="n">1</span><span class="d">2</span></span>) + 2[1 − f(<span class="fr"><span class="n">1</span><span class="d">2</span></span>)] = 2。证毕。</p><p>三个得分点：分区间、两段都验证条件、相加消去 f(1/2)。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了 +10</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="mid-c3" data-qid="mid-c3" data-kind="subj" data-score="16">
+<div class="qz-h"><span class="qz-n">四、计算 3</span><span class="qz-tag sc">16 分</span><span class="qz-tag">填空</span><span class="qz-tag">第 1 章 · 1.6–1.7</span></div>
+<div class="qz-b">求下列极限：(1) <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">(1 + x²)<sup>sin x</sup> − 1</span><span class="d">x³</span></span>；(2) <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">e<sup>2x</sup> − 2e<sup>x</sup> + 1</span><span class="d">√(1 + x²) − 1</span></span>。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>(1)</b> 设 A(x) = sin x · ln(1 + x²)。当 x → 0 时，A(x) ~ x·x² = x³ → 0。</p><p>(1 + x²)<sup>sin x</sup> = e<sup>A(x)</sup>，所以原式 = <span class="fr"><span class="n">e<sup>A(x)</sup> − 1</span><span class="d">A(x)</span></span> · <span class="fr"><span class="n">A(x)</span><span class="d">x³</span></span> → 1 × 1 = <b>1</b>。</p><p><b>(2)</b> 分子 e<sup>2x</sup> − 2e<sup>x</sup> + 1 = (e<sup>x</sup> − 1)² ~ x²；</p><p>分母 √(1 + x²) − 1 = <span class="fr"><span class="n">x²</span><span class="d">√(1 + x²) + 1</span></span> ~ <span class="fr"><span class="n">x²</span><span class="d">2</span></span>。</p><p>因此原式 = lim <span class="fr"><span class="n">x²</span><span class="d">x²/2</span></span> = <b>2</b>。</p><p>第 (1) 题幂指函数先写 e<sup>指数</sup>；第 (2) 题分子完全平方、分母有理化，都是等价替换的标准操作。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了 +16</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="mid-c4" data-qid="mid-c4" data-kind="subj" data-score="20">
+<div class="qz-h"><span class="qz-n">四、计算 4</span><span class="qz-tag sc">20 分</span><span class="qz-tag">填空</span><span class="qz-tag">第 3 章 · 3.4–3.5</span></div>
+<div class="qz-b">已知函数 f(x) = 2x³ − 3x² − 12x + 5，求：(1) 函数的单调区间及极值；(2) 函数的凹凸区间及拐点。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>(1)</b> f′(x) = 6x² − 6x − 12 = 6(x + 1)(x − 2)。令 f′ = 0 得 x = −1、x = 2。</p><p>当 x &lt; −1 或 x &gt; 2 时 f′(x) &gt; 0；当 −1 &lt; x &lt; 2 时 f′(x) &lt; 0。</p><p>单调递增区间为 (−∞, −1)、(2, +∞)；单调递减区间为 (−1, 2)。</p><p>在 x = −1 处取极大值 f(−1) = 12；在 x = 2 处取极小值 f(2) = −15。</p><p><b>(2)</b> f″(x) = 12x − 6 = 12(x − <span class="fr"><span class="n">1</span><span class="d">2</span></span>)。</p><p>当 x &lt; <span class="fr"><span class="n">1</span><span class="d">2</span></span> 时 f″(x) &lt; 0（凸）；当 x &gt; <span class="fr"><span class="n">1</span><span class="d">2</span></span> 时 f″(x) &gt; 0（凹）。</p><p>凸区间 (−∞, <span class="fr"><span class="n">1</span><span class="d">2</span></span>)，凹区间 (<span class="fr"><span class="n">1</span><span class="d">2</span></span>, +∞)。f(<span class="fr"><span class="n">1</span><span class="d">2</span></span>) = −<span class="fr"><span class="n">3</span><span class="d">2</span></span>，故拐点为 (<span class="fr"><span class="n">1</span><span class="d">2</span></span>, −<span class="fr"><span class="n">3</span><span class="d">2</span></span>)。</p><p>列表判号最稳；极值要写「在 x = … 处取极大/小值 …」；拐点写坐标。凹凸按课件口径：f″ &lt; 0 凸、f″ &gt; 0 凹。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了 +20</button><button type="button" data-g="0">做错了</button></div></div>
+</div></div><div class="mf-paper" data-qz-paper="xt" id="xt"><div class="mf-paper-t"><b>第一章小测 · 简答与附加题</b><span>8 题 · 据《26 高数上第一章小测答案》还原 · 不计分，只记对错</span></div><div class="qz-score"><span>已作答 <b data-sum="done">0 / 8</b></span><span class="sp"></span><button class="qz-btn" type="button" data-qz-reset>重置本卷</button></div><p class="mf-memo-tip">小测的 6 道填空题（定义域、条件关系、√(x² + 6x + 1) − x、1 − cos 2x 的无穷小比较、可去间断点、分段函数连续求 a、b）已分别收进第 1 章对应考点与例题（1.2 / 1.4 / 1.7 / 1.8 节）；这里放答案完整的 6 道简答与 2 道附加题。</p><div class="sect-h" id="drill-xt-1">二、简答题<span class="pgx">6 题 · 极限计算为主</span></div><div class="qz" id="xt-1" data-qid="xt-1" data-kind="subj" data-score="0">
+<div class="qz-h"><span class="qz-n">简答 1</span><span class="qz-tag">第 1 章 · 1.6</span><span class="qz-tag">简答</span></div>
+<div class="qz-b">计算极限 <span class="lm">lim<span class="s">n→+∞</span></span> (1 + <span class="fr"><span class="n">3</span><span class="d">2n + 1</span></span>)<sup>2n</sup>。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：e³</b></p><p>1<sup>∞</sup> 型。u = <span class="fr"><span class="n">3</span><span class="d">2n + 1</span></span> → 0，v = 2n，指数上算 lim v·u = lim <span class="fr"><span class="n">6n</span><span class="d">2n + 1</span></span> = 3，所以原式 = e³。</p><p>或写：原式 = lim [(1 + <span class="fr"><span class="n">3</span><span class="d">2n + 1</span></span>)<sup>(2n+1)/3</sup>]<sup>6n/(2n+1)</sup> = e³。</p><p>先确认底数 → 1、指数 → ∞，才是 1<sup>∞</sup> 型。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="xt-2" data-qid="xt-2" data-kind="subj" data-score="0">
+<div class="qz-h"><span class="qz-n">简答 2</span><span class="qz-tag">第 1 章 · 1.7</span><span class="qz-tag">简答</span></div>
+<div class="qz-b">计算极限 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">x sin x</span><span class="d">√(1 − x²) − 1</span></span>。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：−2</b></p><p>分子 x sin x ~ x²；分母有理化：√(1 − x²) − 1 = <span class="fr"><span class="n">−x²</span><span class="d">√(1 − x²) + 1</span></span> ~ −<span class="fr"><span class="n">x²</span><span class="d">2</span></span>。</p><p>原式 = lim <span class="fr"><span class="n">x²</span><span class="d">−x²/2</span></span> = −2。</p><p>分母是根式差，先有理化（或直接用 (1 + u)<sup>α</sup> − 1 ~ αu）。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="xt-3" data-qid="xt-3" data-kind="subj" data-score="0">
+<div class="qz-h"><span class="qz-n">简答 3</span><span class="qz-tag">第 1 章 · 1.6</span><span class="qz-tag">简答</span></div>
+<div class="qz-b">计算极限 <span class="lm">lim<span class="s">x→0</span></span> (cos 2x)<sup>1/x²</sup>。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：e<sup>−2</sup></b></p><p>1<sup>∞</sup> 型。u = cos 2x − 1 ~ −<span class="fr"><span class="n">(2x)²</span><span class="d">2</span></span> = −2x²。</p><p>原式 = e<sup>lim (cos 2x − 1)/x²</sup> = e<sup>−2</sup>。</p><p>取对数也可：lim ln(cos 2x)/x² = lim (cos 2x − 1)/x² = −2。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="xt-4" data-qid="xt-4" data-kind="subj" data-score="0">
+<div class="qz-h"><span class="qz-n">简答 4</span><span class="qz-tag">第 1 章 · 1.3</span><span class="qz-tag">简答</span></div>
+<div class="qz-b">利用函数极限的 ε–δ 定义证明：<span class="lm">lim<span class="s">x→1</span></span> (3x − 2) = 1。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p>对任意 ε &gt; 0，要使 |(3x − 2) − 1| = 3|x − 1| &lt; ε，只需 |x − 1| &lt; <span class="fr"><span class="n">ε</span><span class="d">3</span></span>。</p><p>取 δ = <span class="fr"><span class="n">ε</span><span class="d">3</span></span>，则当 0 &lt; |x − 1| &lt; δ 时，恒有 |(3x − 2) − 1| = 3|x − 1| &lt; ε。</p><p>由极限的定义，lim<sub>x→1</sub>(3x − 2) = 1。</p><p>ε–δ 证明的格式：∀ε &gt; 0 → 取 δ = … → 当 0 &lt; |x − x₀| &lt; δ 时 → 有 |f(x) − A| &lt; ε → 由定义得证。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="xt-5" data-qid="xt-5" data-kind="subj" data-score="0">
+<div class="qz-h"><span class="qz-n">简答 5</span><span class="qz-tag">第 1 章 · 1.7</span><span class="qz-tag">简答</span></div>
+<div class="qz-b">利用等价无穷小替换计算极限 <span class="lm">lim<span class="s">x→0</span></span> <span class="fr"><span class="n">(1 − cos 2x)(e<sup>3x</sup> − 1)</span><span class="d">x² ln(1 + 2x)</span></span>。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：3</b></p><p>1 − cos 2x ~ 2x²，e<sup>3x</sup> − 1 ~ 3x，ln(1 + 2x) ~ 2x。</p><p>原式 = lim <span class="fr"><span class="n">2x² · 3x</span><span class="d">x² · 2x</span></span> = 3。</p><p>全是乘除因子才能逐项替换。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="xt-6" data-qid="xt-6" data-kind="subj" data-score="0">
+<div class="qz-h"><span class="qz-n">简答 6</span><span class="qz-tag">第 1 章 · 1.6</span><span class="qz-tag">计算</span></div>
+<div class="qz-b">计算极限 <span class="lm">lim<span class="s">n→+∞</span></span> (sin<span class="fr"><span class="n">2</span><span class="d">n</span></span> + cos<span class="fr"><span class="n">2</span><span class="d">n</span></span>)<sup>n</sup>。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>答案：e²</b></p><p>令 t = <span class="fr"><span class="n">2</span><span class="d">n</span></span> → 0，则 n = <span class="fr"><span class="n">2</span><span class="d">t</span></span>，底数 = 1 + (sin t + cos t − 1)。</p><p>sin t + cos t − 1 ~ t − <span class="fr"><span class="n">t²</span><span class="d">2</span></span>（sin t ~ t，cos t − 1 ~ −t²/2），所以 ln(底数) ~ t − <span class="fr"><span class="n">t²</span><span class="d">2</span></span>。</p><p>n·ln(底数) = <span class="fr"><span class="n">2</span><span class="d">t</span></span>·(t − <span class="fr"><span class="n">t²</span><span class="d">2</span></span>) = 2 − t → 2，所以原式 = e²。</p><p>1<sup>∞</sup> 型：底数 = 1 + (sin t + cos t − 1)，先算 n·(底数 − 1) 的极限 = 2。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="sect-h" id="drill-xt-2">附加题<span class="pgx">2 题 · 概念表述</span></div><div class="qz" id="xt-e1" data-qid="xt-e1" data-kind="subj" data-score="0">
+<div class="qz-h"><span class="qz-n">附加 1</span><span class="qz-tag">第 1 章 · 1.8</span><span class="qz-tag">简答</span></div>
+<div class="qz-b">描述函数的四类间断点，并分别说明其主要特征。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p><b>第一类间断点</b>（左右极限都存在）：</p><p>① <b>可去间断点</b>：左右极限都存在且相等，lim<sub>x→x₀<sup>+</sup></sub>f(x) = lim<sub>x→x₀<sup>−</sup></sub>f(x)，但 f 在 x₀ 无定义或极限 ≠ f(x₀)。</p><p>② <b>跳跃间断点</b>：左右极限都存在但不相等，lim<sub>x→x₀<sup>+</sup></sub>f(x) ≠ lim<sub>x→x₀<sup>−</sup></sub>f(x)。</p><p><b>第二类间断点</b>（左右极限至少有一个不存在）：</p><p>③ <b>无穷间断点</b>：x → x₀ 时 f(x) 的极限为 ∞。</p><p>④ <b>振荡间断点</b>：x → x₀ 时函数值在某个区间内无限振荡，极限不存在但不为无穷（如 sin(1/x) 在 x = 0）。</p><p>先分「第一类 / 第二类」，再每类列两种；特征写「左右极限存不存在、相不相等」。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了</button><button type="button" data-g="0">做错了</button></div></div>
+</div><div class="qz" id="xt-e2" data-qid="xt-e2" data-kind="subj" data-score="0">
+<div class="qz-h"><span class="qz-n">附加 2</span><span class="qz-tag">第 1 章 · 1.7</span><span class="qz-tag">简答</span></div>
+<div class="qz-b">写出至少 5 个当 x → 0 时常用的等价无穷小。</div>
+<div class="qz-btns"><button class="qz-btn" type="button" data-qz-show>查看参考答案</button></div>
+<div class="qz-a"><span class="ans">参考答案</span><p>sin x ~ tan x ~ e<sup>x</sup> − 1 ~ ln(1 + x) ~ arcsin x ~ arctan x ~ x；</p><p>1 − cos x ~ <span class="fr"><span class="n">x²</span><span class="d">2</span></span>；(1 + x)<sup>α</sup> − 1 ~ αx。</p><p>（写出上面任意 5 个即可；再多写：a<sup>x</sup> − 1 ~ x ln a，x − sin x ~ x³/6，tan x − x ~ x³/3。）</p><p>记法：一条链 sin ~ tan ~ arcsin ~ arctan ~ ln(1+x) ~ e<sup>x</sup>−1 ~ x，再加 1−cos 与 (1+x)<sup>α</sup>−1 两个。</p>
+<div class="qz-self"><span>对照后自评：</span><button type="button" data-g="1">做对了</button><button type="button" data-g="0">做错了</button></div></div>
+</div></div>
+</section>
+<section class="unit mth" id="plan" data-unit="plan" data-title="冲刺计划">
+<div class="uhead">
+  <div class="uno">P</div>
+  <div class="ut"><h2 class="u2t">7 天冲刺计划<span class="uzh">倒计时 · 打卡 · 考场策略</span></h2>
+  <p class="usub">按剩下的天数倒着排，每天 2–3 小时；勾选与考试日期只存在本机，换设备不同步</p></div>
+  <div class="ubadges"><button class="btn-done" type="button" data-unit="plan">标记已学</button></div>
+</div>
+<p class="lead">如果考前还有一周，就按 D-7 → D-1 的顺序走；如果只剩一天，直接看最后一节的「只剩一天 / 只剩三小时」建议。每天的任务都指向本页已有的内容（kpt、例题、速查、真题），不需要另找资料。</p><div class="mod">
+<h3><span class="mtag">M1</span>考试倒计时<span class="msub">填日期后自动算 D-day，只存在本机</span></h3>
+<div class="mf-cd"><label for="mfExamDate">考试日期</label><input type="date" id="mfExamDate" aria-label="考试日期"><span class="num" id="mfCdNum">—</span><span class="txt" id="mfCdTxt">还没填考试日期。选一个日期，这里会显示还剩几天，并按天给你排任务。</span></div>
+</div><div class="mod">
+<h3><span class="mtag">M2</span>7 天打卡清单<span class="msub">勾选即保存；按天推进，不用一次做完</span></h3>
+<div class="mf-prog"><span>打卡进度</span><span class="tr"><i id="mfPlanBar"></i></span><b id="mfPlanCount">0 / 0</b><button class="qz-btn" type="button" id="mfPlanReset">清空打卡</button></div><div class="mf-plan"><div class="mf-day"><h4>D-7 <em>第 1 章 · 回炉</em><span>约 2.5 小时</span></h4><label><input type="checkbox" data-plan="d7-1"><span>读第 1 章「15 分钟速览」与节表，过完 9 节 kpt：每节至少能合上书讲出 3 条</span></label><label><input type="checkbox" data-plan="d7-2"><span>遮住第 1 章例题的解答，重做例 1–10：重点练 1<sup>∞</sup>（例 1、2）与等价替换（例 3、5、6、7）</span></label><label><input type="checkbox" data-plan="d7-3"><span>完成第 1 章「对点自测」5 题，卡住的回到对应 kpt 重读</span></label><label><input type="checkbox" data-plan="d7-4"><span>默写等价无穷小表（速查 G1）：sin / tan / arcsin / arctan / ln(1+x) / e<sup>x</sup>−1 / 1−cos / (1+x)<sup>α</sup>−1</span></label></div><div class="mf-day"><h4>D-6 <em>第 2 章 · 求导与微分</em><span>约 2.5 小时</span></h4><label><input type="checkbox" data-plan="d6-1"><span>默写基本导数表（速查 G3）16 条，错的抄 3 遍</span></label><label><input type="checkbox" data-plan="d6-2"><span>过 5 节 kpt；遮住重做例 1–9：参数方程（例 1）、幂指函数（例 2）、隐函数（例 3）、分段可导（例 4）</span></label><label><input type="checkbox" data-plan="d6-3"><span>完成第 2 章「对点自测」4 题</span></label><label><input type="checkbox" data-plan="d6-4"><span>把期中第 2 章的题（判 2、选 2/3/4、填 4/5、计 1）再做一遍，核对步骤格式</span></label></div><div class="mf-day"><h4>D-5 <em>第 3 章 · 中值定理与导数应用</em><span>约 3 小时</span></h4><label><input type="checkbox" data-plan="d5-1"><span>过 4 节 kpt；背熟罗尔、拉格朗日的条件与结论（闭连续、开可导、存在 ξ）</span></label><label><input type="checkbox" data-plan="d5-2"><span>遮住重做例 1–9：重点例 1（双区间证明）、例 2（三次函数四问）、例 6（不等式）、例 7（构造辅助函数）</span></label><label><input type="checkbox" data-plan="d5-3"><span>完成第 3 章「对点自测」4 题</span></label><label><input type="checkbox" data-plan="d5-4"><span>总结答题模板：单调/极值/凹凸/拐点各自「写什么、写几行」</span></label></div><div class="mf-day"><h4>D-4 <em>第 4 章 · 不定积分（期末新增）</em><span>约 3 小时</span></h4><label><input type="checkbox" data-plan="d4-1"><span>默写基本积分表 + 扩展表（速查 G4），重点：∫dx/x = ln|x|+C、∫sec²x、∫dx/(1+x²)、∫dx/√(1−x²)</span></label><label><input type="checkbox" data-plan="d4-2"><span>过 3 节 kpt；遮住重做例 1–10：凑微分（例 4、5、6）与分部（例 7、8、9、10）</span></label><label><input type="checkbox" data-plan="d4-3"><span>完成第 4 章「对点自测」5 题</span></label><label><input type="checkbox" data-plan="d4-4"><span>整理一张「什么时候凑微分、什么时候分部、什么时候三角代换」的判断清单</span></label></div><div class="mf-day"><h4>D-3 <em>第 5 章 · 定积分（期末新增）</em><span>约 3 小时</span></h4><label><input type="checkbox" data-plan="d3-1"><span>过 3 节 kpt；背熟变限求导公式与「换元必换限、配元不换限」</span></label><label><input type="checkbox" data-plan="d3-2"><span>遮住重做例 1–12：重点例 3（变上限 + 洛必达）、例 4（单调性证明）、例 6/7（换元）、例 11/12（分部与分段）</span></label><label><input type="checkbox" data-plan="d3-3"><span>完成第 5 章「对点自测」4 题</span></label><label><input type="checkbox" data-plan="d3-4"><span>默写定积分常用结论（速查 G5）：N-L、偶倍奇零、周期、估值、中值定理、和式极限</span></label></div><div class="mf-day"><h4>D-2 <em>模拟 + 错题回炉</em><span>约 3 小时</span></h4><label><input type="checkbox" data-plan="d2-1"><span>限时 100 分钟，在「真题演练」点「重置本卷」重做期中 17 题（目标：客观题 24/24，主观题步骤完整）</span></label><label><input type="checkbox" data-plan="d2-2"><span>小测 8 题口述思路，重点：ε–δ 证明格式、四类间断点、等价无穷小清单</span></label><label><input type="checkbox" data-plan="d2-3"><span>每道错题写一句错因，按「考点映射表」回到对应 kpt 重读</span></label><label><input type="checkbox" data-plan="d2-4"><span>过一遍五章的「易错清单」，把仍然会犯的 3 条抄在纸上</span></label></div><div class="mf-day"><h4>D-1 <em>只看速查，不再开新题</em><span>约 1.5 小时</span></h4><label><input type="checkbox" data-plan="d1-1"><span>必背速查点「遮住右列自测」，G1–G5 过两遍：先默写，再展开核对</span></label><label><input type="checkbox" data-plan="d1-2"><span>看一遍易混概念对照（G7）与求极限方法清单（G8）</span></label><label><input type="checkbox" data-plan="d1-3"><span>读一遍下面的考场策略与检查清单</span></label><label><input type="checkbox" data-plan="d1-4"><span>23:00 前睡；考前一天不做新题、不熬夜</span></label></div></div>
+</div><div class="mod">
+<h3><span class="mtag">M3</span>考场策略与检查清单<span class="msub">按 100 分卷整理，期末同样适用</span></h3>
+<div class="mf-two"><div class="mf-card"><h5>时间分配（按 100 分 / 100 分钟）</h5><ul><li>判断 + 单选 + 填空共 44 分：控制在 30 分钟内，每题超过 2 分钟先跳过。</li><li>计算与证明 56 分：约 60 分钟；中值定理证明与导数综合各留足 15–20 分钟。</li><li>最后 10 分钟检查：换元换限、正负号、漏项、dp 与 dx、+C。</li><li>先扫一遍全卷，把最有把握的大题先拿下，别在第一道卡住。</li></ul></div><div class="mf-card"><h5>步骤分怎么拿</h5><ul><li><b>中值定理：</b>写「f 在 [a, b] 连续、在 (a, b) 可导」→「由拉格朗日中值定理，存在 ξ ∈ (a, b)」→ 结论；分两段时每段都要写。</li><li><b>参数方程二阶导：</b>写出「d/dt(y′/x′) · 1/x′(t)」再化简，不要直接写答案。</li><li><b>定积分换元：</b>写「令 x = …，则 dx = …，x: a → b 对应 t: α → β」，换元必换限。</li><li><b>单调/凹凸/极值：</b>写定义域、f′ 或 f″ 的分解、列表或符号说明，结论写成区间与坐标。</li></ul></div><div class="mf-card"><h5>交卷前检查清单</h5><ul><li>积分结果求导回去验算；定积分结果是不是一个数（不带 +C）。</li><li>换元是否换了限；对称区间是否先用奇偶；分段函数是否拆了区间。</li><li>dy 是否带 dx；幂指函数是否先取对数；隐函数求导是否每一项都乘了 y′。</li><li>拐点是否写成坐标；极值是否写明「在 x = … 处取极大/小值 …」；单调区间是否写清增/减。</li><li>答案是否在定义域内（分母不为 0、对数真数为正、根号内非负）。</li></ul></div><div class="mf-card"><h5>最容易踩的六个坑</h5><ul><li>等价无穷小在加减里乱用（tan x − sin x 换成 0）。</li><li>对不是未定式的式子用洛必达，或求导后不化简；lim f′/g′ 不存在还继续用。</li><li>忽略左右极限 / 左右导数，分段点直接代公式。</li><li>用 N-L 时区间内被积函数不连续（1/x² 跨 0、含绝对值）却不拆。</li><li>凹凸名词混用：按课件口径，f″ &gt; 0 凹、f″ &lt; 0 凸，答卷写区间名。</li><li>把定积分当面积：∫<sub>0</sub><sup>2π</sup> sin x dx = 0，面积 = 4。</li></ul></div></div>
+</div><div class="mod">
+<h3><span class="mtag">M4</span>只剩一天 / 只剩三小时<span class="msub">时间不够时的最小复习集</span></h3>
+<div class="mf-note ok"><b>只剩一天：</b>只看「必背速查」G1、G3、G4、G5（遮住右列自测两遍）+ 第 3、5 章例题 + 易混概念对照，再把期中卷客观题过一遍，然后早睡。</div><div class="mf-note"><b>只剩三小时：</b>速查 G1（等价无穷小）、G3（导数表）、G4（积分表）、G5（定积分结论）各默写一遍；看第 3 章例 1、例 2 与第 5 章例 3、例 4、例 6 的解答格式；读上面的「步骤分怎么拿」与「交卷前检查清单」。不要开新题，不要熬夜。</div>
+</div><div class="mf-foot"><p><b>资料依据：</b>《高等数学 B1 教学大纲》（深圳技术大学，课程编号 IB00046，2026-09-10 修订）；同济大学数学系《高等数学（第八版）》配套课件第 1–5 章（1-2 ～ 1-9、2-1 ～ 2-5、3-1、3-2、3-4、3-5、4-1 ～ 4-3、5-1 ～ 5-3）；《2026 年高等数学（B1）期中考试试题》及参考答案；《26 高数上第一章小测答案》。</p><p><b>口径说明：</b>题号、答案与分值按原卷与参考答案；「凹 / 凸」按课件与期中答案口径（f″ &gt; 0 为凹，f″ &lt; 0 为凸）；教学大纲列出的节次之外的内容（3.3 泰勒公式、3.6 图形描绘、3.7 曲率、4.4 有理函数积分、5.4 反常积分、5.5 定积分应用）未纳入复习重点。若任课老师考前给出新的范围或题型，以老师通知为准。</p><p><b>本机数据：</b>真题作答（cw.mathfinal.quiz）、冲刺打卡（cw.mathfinal.plan）、考试日期（cw.mathfinal.exam）只保存在当前浏览器；清空站点数据会一并清除。</p><p><b>配套页面：</b><a href="./math.html">高等数学 · 13 章逐节讲解</a> · <a href="./math-formula.html">公式总表 · 248 条</a> · <a href="./math750.html">750 题 · 分章练习</a> · <a href="./index.html">课程学习站</a></p></div>
+</section>
+          </article>
+        </div>
+        <aside class="rail" id="rail">
+          <div class="rail-in">
+            <div class="rail-t">本页目录</div>
+            <nav id="tocList"></nav>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mask"></div>
+<script src="./skin.js"></script>
+<script src="./en.js"></script>
+<script src="./math-final.js"></script>
+</body>
+</html>
