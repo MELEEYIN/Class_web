@@ -2880,7 +2880,13 @@
             }
 
             /* 封面地址：http 一律升级成 https（https 页面里 http 图会被浏览器拦掉），
-               顺便把 bangumi 的图片域名换到带 https 的中转域名上 */
+               顺便把 bangumi 的图片域名换到带 https 的中转域名上。
+
+               还有一个实测出来的坑：bgmimg.anibt.net 的 /pic/cover/l/（原图）对一部分条目
+               直接回 403（Cloudflare「Sorry, you have been blocked」），而同一张图的
+               /r/400/pic/cover/… 缩略图始终 200。
+               ——「阿波连同学 第二季」「mono女孩」「青之箱」等的灰块封面就是这个 403 造成的。
+               页面里封面最大也就 100 多 px 宽，所以统一改成 /r/400/：不会 403，也更省流量。 */
             function bgmImage(url) {
                 let u = String(url || '').trim();
                 if (!u) return '';
@@ -2888,8 +2894,32 @@
                 u = u.replace(/^http:\/\/lain\.bgm\.tv\//i, BGM_IMG_UPSTREAM + '/');
                 u = u.replace(/^https?:\/\/lain\.bgm\.tv\//i, BGM_IMG_UPSTREAM + '/');
                 if (u.startsWith('http://')) u = 'https://' + u.slice(7);
+                u = u.replace(/^https:\/\/bgmimg\.anibt\.net\/pic\/cover\//i, BGM_IMG_UPSTREAM + '/r/400/pic/cover/');
                 return u;
             }
+
+            /* 封面占位图（2:3 中性底 + 播放图标），用 encodeURIComponent 编码，
+               避免 data URI 里的 < > " 破坏 src 属性（以前未编码那版会被引号截断）。 */
+            const COVER_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="180">' +
+                '<rect width="120" height="180" fill="#241a3a"/>' +
+                '<rect x="30" y="62" width="60" height="56" rx="8" fill="none" stroke="#5c4a80" stroke-width="4"/>' +
+                '<path d="M54 78 L78 90 L54 102 Z" fill="#5c4a80"/></svg>');
+
+            /* 封面加载失败：先降一档尺寸再试（/r/400/ → /r/200/，个别条目 400 也会被挡），
+               还不行就换成占位图；最多降级两次，不会死循环。 */
+            window._coverFail = function(el) {
+                if (!el) return;
+                const src = el.getAttribute('src') || '';
+                const m = src.match(/\/r\/(\d+)(\/pic\/cover\/)/);
+                if (m) {
+                    const size = Number(m[1]);
+                    const next = size > 400 ? 400 : (size > 200 ? 200 : 0);
+                    if (next) { el.src = src.replace(m[0], '/r/' + next + m[2]); return; }
+                }
+                el.onerror = null;
+                el.src = COVER_PLACEHOLDER;
+            };
 
             /* ---------- 标签（Bangumi / Jikan） ----------
                为什么以前 Bangumi 源的番剧卡片全是「暂无标签」：
@@ -3134,8 +3164,7 @@
                 const overallScore = (scores.overall || 0).toFixed(1);
                 const allGenres = (anime.genres || []).map(g => g.name);
                 const seriesTag = anime.series_group || '';
-                const cover = bgmImage(anime.image_url) ||
-                    'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="75" height="108" fill="%23333"><rect width="75" height="108"/></svg>';
+                const cover = bgmImage(anime.image_url) || COVER_PLACEHOLDER;
                 const bangumiScore = anime.bangumi_score != null ? anime.bangumi_score.toFixed(1) : null;
                 const malScore = anime.mal_score != null ? anime.mal_score.toFixed(2) : null;
                 const anilistScore = anime.anilist_score != null ? anime.anilist_score.toFixed(1) : null;
@@ -3151,7 +3180,7 @@
                 <div class="anime-card${isSelected ? ' batch-selected' : ''}" id="anime-card-${anime.mal_id}" data-mal="${anime.mal_id}" style="animation-delay:${animDelay}s;${suppressCardAnim ? 'animation:none;opacity:1;transform:none;' : ''}">
                     ${showBatch ? `<input type="checkbox" class="batch-checkbox-on-card" data-mal="${anime.mal_id}" ${isSelected ? 'checked' : ''} />` : ''}
                     <button class="btn-delete" onclick="window._deleteAnime(${anime.mal_id})">✕</button>
-                    <div class="card-cover"><img src="${cover}" alt="封面" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2275%22 height=%22108%22 fill=%22%23333%22><rect width=%2275%22 height=%22108%22/></svg>'"></div>
+                    <div class="card-cover"><img src="${cover}" alt="封面" loading="lazy" decoding="async" onerror="${cover === COVER_PLACEHOLDER ? '' : 'window._coverFail(this)'}"></div>
                     <div class="card-info">
                         <div class="card-title" title="${escapeHTML(displayTitle)}">${escapeHTML(displayTitle)}</div>
                         <div class="card-genres">${allGenres.length ? allGenres.map(g => `<span>${escapeHTML(g)}</span>`).join('') : '<span>暂无标签</span>'}</div>
@@ -3741,11 +3770,7 @@
                 /* 封面占位图：按 2:3 画一个中性占位（圆角框 + 播放三角），
                    比原来那个纯灰块更像「这里应该有一张封面」。
                    用 encodeURIComponent 编码，避免 data URI 里的 < > " 破坏 src 属性。 */
-                const RANK_COVER_FALLBACK = 'data:image/svg+xml,' + encodeURIComponent(
-                    '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="180">' +
-                    '<rect width="120" height="180" fill="#241a3a"/>' +
-                    '<rect x="30" y="62" width="60" height="56" rx="8" fill="none" stroke="#5c4a80" stroke-width="4"/>' +
-                    '<path d="M54 78 L78 90 L54 102 Z" fill="#5c4a80"/></svg>');
+                const RANK_COVER_FALLBACK = COVER_PLACEHOLDER;
 
                 /* 封面加载失败时换成占位图。先摘掉 onerror 再换 src，
                    否则占位图万一也失败会无限递归。 */
@@ -4346,8 +4371,7 @@
 
                 if (results && results.length > 0) {
                     results.forEach(item => {
-                        const cover = bgmImage(item.image_url) ||
-                            'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="44" height="62" fill="%23333"><rect width="44" height="62"/></svg>';
+                        const cover = bgmImage(item.image_url) || COVER_PLACEHOLDER;
                         const genres = (item.genres || []).map(g =>
                             `<span>${escapeHTML(g.name)}</span>`).join('');
                         const sourceLabel = item._source === 'bangumi' ? 'Bangumi' :
@@ -4358,7 +4382,7 @@
                         const scoreText = bgScore || '';
                         const isAdded = animeList.some(a => a.mal_id === item.mal_id);
                         html += `<div class="search-result-item">
-                                <img src="${cover}" onerror="this.style.background='%23333';">
+                                <img src="${cover}" onerror="${cover === COVER_PLACEHOLDER ? '' : 'window._coverFail(this)'}">
                                 <div class="search-result-info">
                                     <div class="sr-title">${escapeHTML(displayTitle)} <span style="font-size:0.6rem;color:var(--text-muted);">[${sourceLabel}]</span>${isAdded ? '<span class="already-added">✓ 已添加</span>' : ''}</div>
                                     <div class="sr-meta">${item.total_episodes||'?'}集 · ${genres||'暂无标签'} ${scoreText ? '· ⭐ ' + scoreText : ''}</div>
