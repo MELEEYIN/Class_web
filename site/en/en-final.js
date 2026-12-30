@@ -229,6 +229,25 @@
     });
   });
 
+  /* ============================================================ 6. Use of Language 原题 */
+  var uolWrap = $('#uolWrap');
+  var uolBtn = $('#uolVeilBtn');
+  if (uolWrap && uolBtn) {
+    uolBtn.addEventListener('click', function () {
+      var on = uolWrap.classList.toggle('veil');
+      uolBtn.classList.toggle('on', on);
+      uolBtn.textContent = on ? '显示答案' : '遮住答案';
+      uolBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (!on) {
+        $$('.uol-a.reveal', uolWrap).forEach(function (a) { a.classList.remove('reveal'); });
+      }
+    });
+    uolWrap.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('.uol-a') : null;
+      if (a && uolWrap.classList.contains('veil')) a.classList.toggle('reveal');
+    });
+  }
+
   /* ============================================================ 5. 锚点展开 */
   function openForHash() {
     var h = location.hash ? location.hash.slice(1) : '';

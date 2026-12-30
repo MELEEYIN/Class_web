@@ -558,6 +558,117 @@ details.tr-a > summary:hover { text-decoration: underline; }
 .mf-foot a { color: var(--accent); text-decoration: none; }
 .mf-foot a:hover { text-decoration: underline; }
 
+/* ---------------------------------------------------------- 6.5 Use of Language 原题 */
+.uol-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.uol-unit {
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.uol-unit > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13.2px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.uol-unit > summary::-webkit-details-marker { display: none; }
+.uol-unit > summary::before {
+  content: "▸";
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+.uol-unit[open] > summary::before { content: "▾"; }
+.uol-unit > summary b { font-weight: 700; }
+.uol-unit > summary span { font-size: 12.2px; color: var(--ink-3); }
+.uol-unit > summary em {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 11.4px;
+  color: var(--ink-4);
+}
+.uol-unit > :not(summary) { margin-left: 14px; margin-right: 14px; }
+.uol-unit > .uol-bank { margin-left: 14px; margin-right: 14px; }
+.uol-bank {
+  margin-top: 4px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-family: "Cambria", "Times New Roman", var(--sans);
+  font-size: 12.8px;
+  line-height: 1.9;
+  color: var(--ink-2);
+}
+.uol-bank i { font-style: normal; color: var(--ink); }
+.uol-list {
+  margin-top: 2px;
+  margin-bottom: 12px;
+  padding: 0;
+  list-style: none;
+}
+.uol-list li {
+  display: flex;
+  gap: 9px;
+  padding: 7px 0;
+  border-top: 1px dashed var(--line);
+  font-size: 13.4px;
+  line-height: 1.9;
+  color: var(--ink);
+}
+.uol-no {
+  flex: 0 0 22px;
+  padding-top: 3px;
+  font-family: var(--mono);
+  font-size: 11.6px;
+  color: var(--ink-4);
+}
+.uol-list p { margin: 0; }
+.uol-a {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: rgba(var(--accent-rgb), .09);
+  color: var(--accent);
+  font-weight: 700;
+}
+.uol.veil .uol-a {
+  background: rgba(var(--accent-rgb), .18);
+  color: transparent;
+  cursor: pointer;
+  user-select: none;
+}
+.uol.veil .uol-a.reveal {
+  background: rgba(var(--accent-rgb), .1);
+  color: var(--accent);
+}
+.uol-note {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: 11px;
+  vertical-align: 1px;
+}
+
 /* ---------------------------------------------------------- 7. 响应式 */
 @media (max-width: 900px) {
   .en-kpis, .en-grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -573,6 +684,7 @@ details.tr-a > summary:hover { text-decoration: underline; }
   .clz { padding: 4px 11px 6px; }
   .clz-in { width: 6.4em; }
   .clz-score { margin-left: 0; }
+  .uol-unit > summary em { margin-left: 0; }
 }
 
 @media print {

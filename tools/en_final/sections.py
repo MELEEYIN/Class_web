@@ -37,7 +37,7 @@ def overview():
     struct_rows = [
         ("一", "写作", "15", "1 篇", "议论文，120–180 词", "#writing", "议论文骨架 + 句型 + 4 篇范文"),
         ("二", "听力", "15", "3 部分", "News report、Conversation、Passage", "#listening", "三题型技巧 + 信号词 + 精听法"),
-        ("三", "单词和词组填空", "20", "约 10–20 空", "Unit 1、2、4、5、6 的 Text A 单词和词组", "#vocab", "五单元词表 + 词形变化 + 自测 16 题"),
+        ("三", "单词和词组填空", "20", "约 10–20 空", "Unit 1、2、4、5、6 的 Text A 单词和词组", "#vocab", "Use of Language 原题词库 104 条 + 原题填空 101 句 + 自测 25 题"),
         ("四", "阅读", "30", "3 篇", "完形或匹配 10×1；四选一 2 篇 × 5×2", "#reading", "匹配/完形/四选一答题流程"),
         ("五", "翻译", "20", "2 段", "中翻英 10（Text A）+ 英翻中 10（Text B）", "#translation", "五步法 + 教材原题 5 篇 + 英译中 5 篇"),
     ]
@@ -90,15 +90,15 @@ def overview():
 
     steps = [
         ("第一轮 · 输入", "60% 的时间", "词汇 + 句型 + 翻译素材",
-         ["背完 5 个单元的词汇表：先认识，再遮住右列自测（Unit 1、2、4、5、6）",
-          "背 10 个词族（rely → reliance → reliable …）和 20 组升级替换",
+         ["背完 5 个单元的 Use of Language 原题词库：先认识，再遮住右列自测（Unit 1、2、4、5、6）",
+          "背写作的 20 组升级替换；词汇侧按 M3 的「原题变形」表记词形变化",
           "背议论文三段骨架 + 每类 2 个句型",
           "把 4 篇范文读到能看着提纲复述"]),
         ("第二轮 · 输出", "30% 的时间", "写作 + 翻译动笔，不只看",
          ["限时 25 分钟写 2 篇议论文（从预测题里挑），写完用自检清单逐条改",
           "5 篇教材翻译原题：先自己译，再对照参考译文，把错处抄下来",
           "英译中 5 篇：先划主干再译，对照答案看断句差异",
-          "词汇 16 题自测做到全对，错词回到词表重背"]),
+          "词汇 25 题自测做到全对，错词回到原题词库重背"]),
         ("第三轮 · 套题", "10% 的时间", "用 U 校园保持听读手感",
          ["做 1–2 套 U 校园 unit test / further listening，按考试节奏听一遍",
           "做 2 篇四选一 + 1 篇匹配或完形，限时 35 分钟",
@@ -254,167 +254,6 @@ SUFFIX_ROWS = [
     ("名词 / 动词 → 形容词", "-ful：helpful, harmful ｜ -less：helpless, careless ｜ -ous：generous ｜ -ive：supportive, creative ｜ -able / -ible：reliable, comparable ｜ -al：emotional, cultural"),
     ("否定前缀", "un-：uncomfortable, unreliable ｜ in-/im-/il-/ir-：incredible, impossible ｜ dis-：dishonest ｜ non-"),
 ]
-
-
-def vocab():
-    head = unit_head("02", "单词和词组填空", "20 分 · 五单元 Text A 单词与词组",
-                     "范围：Unit 1、2、4、5、6 的 Text A 课文单词和词组　·　可参照每单元课后 Use of Language 板块　·　词表可搜索、可遮住右列自测", "vocab")
-
-    qk = qk_block(
-        "vocab",
-        [
-            '<b>三步做题：</b>① 看空格位置判词性（名词 / 动词 / 形容词 / 副词）；② 看句意和搭配定词义；③ 检查形式（时态、语态、单复数、比较级、动名词）。',
-            '<b>主谓一致与形式：</b>横线前是 have / has / be / should / to，答案的形态完全不同；词库给的原形通常要变形（如 memorize → memorized，cut → cutting，mild → milder）。',
-            '<b>短语优先看介词：</b>get along <b>with</b>、be used <b>to</b>、come across、cut down <b>on</b>、relate <b>to</b> —— 介词是固定搭配的一部分，不能改。',
-        ],
-        [
-            '<b>只背中文不记搭配：</b>考试考的是「词 + 介词 / 句型」，只记释义会卡在选词上（如 confide <i>in</i>，appreciate <i>doing</i>）。',
-            '<b>忘了变形：</b>词库给原形，横线处常要填过去式、过去分词、动名词、副词、名词或比较级。',
-            '<b>混淆形近词：</b>acquaintance（熟人）/ acquaintance 拼写；sympathy（同情）/ symphony（交响乐）；dessert（甜点）/ desert（沙漠）等要单独记。',
-        ],
-        [
-            ("五单元核心词 + 短语", "可搜索 / 遮住自测"),
-            ("词块补充 + Text A 重点词", "按单元分组"),
-            ("词形变化 + 词族", "20 组"),
-            ("互动自测 16 题", "自动判分"),
-        ],
-        "2–3 天",
-    )
-
-    lead = ('<p class="lead">词汇题 20 分，是全卷最「可控」的分数：范围就是五个单元的 Text A 课文单词和词组，'
-            '老师也提示可参照课后 <b>Use of Language</b> 板块复习。这一章按四层来准备：'
-            '<b>五单元主题核心词 → 高频短语 → 词形变化 → 互动自测</b>。词表可以搜索，也可以点「遮住右列自测」逐行默写。'
-            '最后提醒一句：下面词表把 <b>主题核心词</b> 与 <b>已核实的 Text A 重点词（Unit 1 / 2 / 4）</b> 都放进来了，'
-            '但最终范围仍以教材每单元 Text A 后的 Words and Phrases 栏和老师划的重点为准，考前请对照课本词表查漏补缺。</p>')
-
-    # ---- M1 策略 + 词形变化
-    steps_cards = (
-        '<div class="en-grid3">'
-        '<div class="mf-card"><h5>① 先定词性</h5><ul>'
-        '<li>冠词 / 形容词 / 物主代词后 → 名词：<i>a lack of confidence</i></li>'
-        '<li>be / seem / feel / taste 后或修饰名词 → 形容词：<i>a balanced diet</i></li>'
-        '<li>修饰动词 / 形容词 / 整句 → 副词：<i>incredibly difficult</i></li>'
-        '<li>have / has / be + 过去分词 → 完成时或被动：<i>have memorized</i></li>'
-        '</ul></div>'
-        '<div class="mf-card"><h5>② 再看搭配</h5><ul>'
-        '<li>动词 + 介词：<i>adapt to, get along with, be used to, cut down on</i></li>'
-        '<li>形容词 + 介词：<i>be fluent in, be vulnerable to, be addicted to</i></li>'
-        '<li>固定句型：<i>It takes sb. time to do sth. / the more …, the more …</i></li>'
-        '<li>动名词作主语 / 宾语：<i>Cutting down on sugar changed …</i></li>'
-        '</ul></div>'
-        '<div class="mf-card"><h5>③ 最后查形式</h5><ul>'
-        '<li>时态：过去式 / 过去分词 / 现在分词（不规则动词要背）</li>'
-        '<li>单复数：可数名词的 -s；不可数名词（progress, information, advice, vocabulary, leisure）不加 s</li>'
-        '<li>比较级：than 前面用 -er / more …</li>'
-        '<li>拼写：双写辅音（stopped）、去 e（making）、y 变 i（easily）</li>'
-        '</ul></div>'
-        '</div>'
-    )
-
-    form_tbl = '<table class="en-tbl form"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>基础词</th><th>词族（名词 · 形容词 · 副词 · 反义）</th></tr></thead><tbody>' + "".join(
-        '<tr><td class="fn">%s</td><td>%s</td></tr>' % r for r in FORM_ROWS
-    ) + "</tbody></table>"
-
-    suffix_tbl = '<table class="en-tbl form"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>方向</th><th>常见后缀 / 例词</th></tr></thead><tbody>' + "".join(
-        '<tr><td class="fn">%s</td><td>%s</td></tr>' % r for r in SUFFIX_ROWS
-    ) + "</tbody></table>"
-
-    m1 = mod("M1", "做题步骤与词形变化", "词形变化是 20 分里最固定的送分点", (
-        steps_cards
-        + '<div class="sect-h" id="vocab-s1">词族表：一个词根记一串（20 组）<span class="pgx">对应 Text A 高频词</span></div>'
-        + form_tbl
-        + '<div class="sect-h" id="vocab-s2">词形变化规则速查<span class="pgx">判断方向 + 拼写细节</span></div>'
-        + suffix_tbl
-    ))
-
-    # ---- M2 词汇总表
-    unit_meta = {1: ("College Life", "大学生活", "how college changed me; adapt, transition, embrace change"),
-                 2: ("Understanding Relationships", "理解人际关系", "gratitude, trust, reliable, get along with"),
-                 4: ("Leisure", "休闲与娱乐", "movies, hobbies, unwind, take up, spare time"),
-                 5: ("Language Learning", "语言学习", "fluency, memorize, come across, make progress"),
-                 6: ("Food and Culture", "食物与文化", "cuisine, flavour, recipe, be used to, cut down on")}
-
-    groups = []
-    for n, en, zh in UNITS:
-        d = M2[str(n)]
-        er = []
-        for w in d["words"]:
-            pos = '<span class="pos">%s</span>' % w["pos"]
-            ipa = '<span class="ipa">%s</span>' % w["ipa"] if w.get("ipa") else ""
-            ex = '<span class="en-ex">%s <i>%s</i></span>' % (w["ex"], w["exzh"])
-            er.append(("<b>%s</b> %s %s" % (w["w"], pos, ipa), w["zh"] + ex))
-        pr = []
-        for p in d["phrases"]:
-            pr.append(("<b>%s</b>" % p["p"], p["zh"] + '<span class="en-ex">%s</span>' % p["ex"]))
-        xr = [("<b>%s</b> <span class=\"pos\">%s</span>" % (w, pos), mean) for w, pos, mean in EXTRA[n]]
-        phr = [("<b>%s</b>" % p, z) for p, z in EXTRA_PHRASES[n]]
-        lps = ""
-        for lp in d["lps"]:
-            lps += '<div class="en-lp"><b>%s</b><p>%s</p><p class="en-lp-eg">%s</p></div>' % (lp["t"], lp["zh"], lp["eg"])
-        inner = (
-            '<h5 class="voc-head">核心词 · 8</h5>' + memo_table(er, "30%", "70%")
-            + '<h5 class="voc-head">核心短语 · 4 + 补充 ' + str(len(phr)) + '</h5>' + memo_table(pr + phr, "30%", "70%")
-            + '<h5 class="voc-head">词库补充 · ' + str(len(xr)) + '</h5>' + memo_table(xr, "30%", "70%")
-            + '<h5 class="voc-head">语言点 · 2</h5>' + lps
-        )
-        groups.append(('vocab-u%d' % n, 'Unit %d · %s　%s' % (n, en, zh), unit_meta[n][2], inner))
-
-    # Text A 重点词摘录
-    ta_html = (
-        '<p class="mf-memo-tip">下面三组是已经核对过的 <b>Text A 课文重点词</b>（Unit 1 来自课文原文，Unit 2 / 4 来自课文重点词语释义）。'
-        'Unit 5 / 6 的 Text A 重点词请对照教材 Words and Phrases 栏补齐。</p>'
-    )
-    for n in (1, 2, 4):
-        rows = [("<b>%s</b> <span class=\"pos\">%s</span>" % (w, pos), mean) for w, pos, mean in TA_WORDS[n]]
-        ta_html += '<h5 class="voc-head">Unit %d · Text A 重点词（%d 个）</h5>' % (n, len(rows)) + memo_table(rows, "30%", "70%")
-    groups.append(('vocab-ta', '附 · Text A 重点词摘录', 'Unit 1 / 2 / 4 · 已核实', ta_html))
-
-    memo_html = ""
-    for gid, title, note, inner in groups:
-        memo_html += '<div class="fxgrp" id="%s"><h4>%s<em>%s</em></h4>%s</div>\n' % (gid, title, note, inner)
-
-    m2 = mod("M2", "五单元词汇总表", "可搜索、可遮住右列自测；先认词，再默写，最后放回句子", (
-        '<div class="mf-tools">'
-        '<input id="mfMemoQ" type="search" placeholder="搜词：adapt、get along、insane、偶倍奇零…" autocomplete="off" aria-label="搜索词汇">'
-        '<span class="cnt" id="mfMemoMeta">共 0 条</span>'
-        '<button class="qz-btn" id="mfMemoClear" type="button" hidden>清空</button>'
-        '<button class="qz-btn" id="mfVeilBtn" type="button" aria-pressed="false">遮住右列自测</button>'
-        '</div>'
-        '<p class="mf-memo-tip">「遮住右列自测」会把右列释义与例句模糊掉，鼠标移到某一行（或点一下该格）才显示：先心里默写词义和搭配，再核对。</p>'
-        '<div id="memoWrap">' + memo_html + '</div>'
-        '<div class="mf-empty" id="mfMemoEmpty" hidden>没有匹配的词条，换个关键词（英文或中文）试试。</div>'
-    ))
-
-    # ---- M3 自测
-    clz = []
-    for i, (sent, ans, expl, hint) in enumerate(CLOZE, 1):
-        h = '<span class="clz-hint">（%s）</span>' % hint if hint else ""
-        q = sent.replace("______", '<input class="clz-in" type="text" autocomplete="off" spellcheck="false" data-ans="%s" aria-label="第 %d 空">' % (ans, i)) + h
-        clz.append('<div class="clz-item"><span class="clz-n">%d</span><div class="clz-body"><p class="clz-q">%s</p><p class="clz-exp" hidden>%s</p></div></div>' % (i, q, expl))
-    clz2 = []
-    for j, (sent, ans, expl) in enumerate(CLOZE_P, 11):
-        q = sent.replace("______", '<input class="clz-in" type="text" autocomplete="off" spellcheck="false" data-ans="%s" aria-label="第 %d 空">' % (ans, j))
-        clz2.append('<div class="clz-item"><span class="clz-n">%d</span><div class="clz-body"><p class="clz-q">%s</p><p class="clz-exp" hidden>%s</p></div></div>' % (j, q, expl))
-
-    m3 = mod("M3", "词汇自测 · 16 题", "10 题词形变化 + 6 题短语填空；写完整答案后点检查", (
-        '<div class="en-bank"><b>短语词库（11–16 题）</b>'
-        '<i>settle in</i> · <i>get along with</i> · <i>take up</i> · <i>come across</i> · <i>be used to</i> · <i>relate to</i></div>'
-        '<div class="clz" id="clzBox">'
-        '<h5 class="voc-head">一、用所给词的适当形式填空</h5>' + "".join(clz)
-        + '<h5 class="voc-head">二、从短语词库中选短语，用适当形式填空</h5>' + "".join(clz2)
-        + '</div>'
-        '<div class="clz-bar">'
-        '<button class="qz-btn qz-on" type="button" id="clzCheck">检查答案</button>'
-        '<button class="qz-btn" type="button" id="clzShow">显示答案</button>'
-        '<button class="qz-btn" type="button" id="clzReset">重做</button>'
-        '<span class="clz-score" id="clzScore">还没检查</span>'
-        '</div>'
-        '<div class="mf-note"><b>检查规则：</b>忽略大小写与首尾空格，标点自动忽略；「am used to / I\'m used to」都算对。'
-          '做错的题把解析读一遍，再回到上面的词表找到该词所在行。</div>'
-    ))
-
-    inner = lead + m1 + m2 + m3
-    return '<section class="unit mth" id="vocab" data-unit="vocab" data-title="单词和词组填空">\n' + head + "\n" + qk + "\n" + inner + "\n</section>"
 
 
 # ====================================================================== 听力
@@ -810,16 +649,16 @@ def translation():
 # ====================================================================== 冲刺计划
 DAYS = [
     ("D-7", "词汇 Unit 1 + Unit 2", "约 2.5 小时", [
-        "过 Unit 1 词表：核心词 8 + 短语 4 + 补充 14，遮住右列自测一遍（错词做记号）",
-        "过 Unit 2 词表，重点：acquaintance, reliable, generous, gratitude, get along with, count on",
-        "词族表背前 10 组（rely / prefer / enthusiasm / confidence / fluent …）",
+        "过 Unit 1 原题词库：15 词 + 6 词组，遮住右列自测一遍（错词做记号）；再做 Unit 1 原题填空 12 + 6 句",
+        "过 Unit 2 原题词库：15 词 + 7 词组，重点 adept, ceremony, embarrassed, perspective, come to mind, put on hold",
+        "看 M3 的「原题变形」表：embraced, multiplied, belied, taken … 遮住右列回忆形式",
         "读 2 篇范文（范文 1、2）：圈出立场句、主题句、让步句",
     ]),
     ("D-6", "词汇 Unit 4 / 5 / 6", "约 2.5 小时", [
-        "过 Unit 4 词表：leisure, hobby, unwind, take up, spare, be into + Text A 重点词（movies）",
-        "过 Unit 5 词表：fluent, vocabulary, memorize, strategy, pick up, come across, make progress",
-        "过 Unit 6 词表：cuisine, flavour, ingredient, mild, recipe, be used to, cut down on",
-        "做词汇自测 16 题，错题回到词表抄下原句",
+        "过 Unit 4 原题词库：15 词 + 6 词组，重点 aspire, controversial, informative, exhausting, look up to, take one's mind off",
+        "过 Unit 5 原题词库：15 词 + 5 词组，重点 bizarre, eavesdrop, nominally, mainstream, have no clue, by heart",
+        "过 Unit 6 原题词库：15 词 + 5 词组，重点 acceleration, belie, erosion, portend, call for, squeeze out",
+        "做词汇自测 25 题，错题回到 M2 原题填空抄下原句",
     ]),
     ("D-5", "写作 · 骨架与句型", "约 2.5 小时", [
         "背三段结构：开头 3 句 / 主体 3–5 句 / 结尾 2–3 句；牢记字数预算 35–45 / 85–100 / 25–35",
@@ -845,7 +684,7 @@ DAYS = [
         "把两篇作文检查一遍：有没有 learn knowledge、improve my English level 这类中式表达",
     ]),
     ("D-1", "只复习速查 + 调整状态", "约 1.5 小时", [
-        "过 5 个单元词表（只看做记号的错词）+ 词族表后半",
+        "过 5 个单元原题词库（只看做记号的错词）+ M3 原题变形表",
         "默写议论文三段骨架 + 10 个句型 + 20 组升级替换",
         "看一遍写作自检清单、翻译五步法、听力/阅读流程图",
         "23:00 前睡；考前一天不刷新题、不熬夜背新词",
@@ -885,7 +724,7 @@ def plan():
         "作文：立场句在开头段，主体两理由 + 让步反驳，结尾不引入新理由",
         "作文：字数 120–180（目标 155–170），每段至少两句",
         "作文：没有 learn knowledge / improve my level / with the development of society 这类空话",
-        "词汇：12 个以上核心词能拼写，短语的介词没写错",
+        "词汇：五单元 Use of Language 原题词库的单词能拼写，词组介词没写错",
         "词汇：词性、时态、单复数、比较级都检查过",
         "翻译：中译英主干完整，冠词 / 单复数 / 时态无错",
         "翻译：英译中没有明显翻译腔，长句拆开了",
@@ -899,7 +738,7 @@ def plan():
     )
 
     last = (
-        '<div class="mf-note ok"><b>只剩一天：</b>只做三件事——① 5 个单元词表遮住右列自测错词；② 背 4 篇范文的立场句 + 让步段 + 10 个句型；'
+        '<div class="mf-note ok"><b>只剩一天：</b>只做三件事——① 5 个单元原题词库遮住右列自测错词；② 背 4 篇范文的立场句 + 让步段 + 10 个句型；'
         '③ 把 5 篇中译英原题的参考译文读熟。然后早睡。</div>'
         '<div class="mf-note"><b>只剩三小时：</b>① 速览写作骨架与句型表；② 背范文 1 和范文 2 的「开头 + 让步 + 结尾」；'
         '③ 过一遍写作自检清单、翻译五步法、阅读三种题型流程；④ 默写 10 组升级替换。不要开新题。</div>'
@@ -911,7 +750,7 @@ def plan():
         '单词和词组填空 20 分，范围 Unit 1、2、4、5、6 的 Text A 单词和词组，可参照 Use of Language；阅读 30 分，1 篇完形或匹配 10×1 + 2 篇四选一 5×2×2；'
         '翻译 20 分，中翻英 10 分取自五篇 Text A、英翻中 10 分取自五篇 Text B）；《领航大学英语 综合教程 1》相关单元；本站 <a href="./b1.html">b1.html</a> 的单元词汇与教材 Translation 原题。</p>'
         '<p><b>说明：</b>4 篇议论文范文、预测题提纲、英译中 5 篇同主题段落、听力/阅读技巧与词汇自测为本页编写；教材 Translation 原题（中文原文、关键词、参考译文、逐句点拨）来自本站已录入的《领航大学英语·综合教程 1》课后 Translation；'
-        '词汇表按「主题核心词 + 课后词库高频词 + 已核实的 Text A 重点词（Unit 1 / 2 / 4）」整理，最终范围以老师划的重点与教材每单元 Text A 后的 Words and Phrases / Use of Language 词库为准。</p>'
+        '词汇表与词汇原题按每单元 Text A 课后 <b>Use of Language</b> 的原题词库（15 词 + 6–7 词组）录入，原题句子取自外教社官方课件（Unit 5 第 4–7 题原句缺失，按 Text A 改写并标注）；最终范围以老师划的重点与教材词库为准。</p>'
         '<p><b>本机数据：</b>词汇自测（cw.enfinal.cloze）、作文草稿（cw.enfinal.draft）、检查清单与打卡（cw.enfinal.checks）只保存在当前浏览器；清空站点数据会一并清除。</p>'
         '<p><b>配套页面：</b><a href="./b1.html">大学英语第 1 册 · 课内习题</a> · <a href="./index.html">课程学习站</a> · <a href="./cet4.html">四级学习专区</a></p>'
         '</div>'

@@ -9,6 +9,7 @@ sys.path.insert(0, HERE)
 
 import common
 import writing
+import vocab
 import sections
 
 
@@ -16,7 +17,7 @@ def main():
     units = [
         sections.overview(),
         writing.build(),
-        sections.vocab(),
+        vocab.build(),
         sections.listening(),
         sections.reading(),
         sections.translation(),
@@ -65,7 +66,7 @@ def main():
 
     html = common.build_page(
         "大学英语 B1 期末复习 · 议论文写作 / 词汇 / 听力 / 阅读 / 翻译 · 7 天冲刺",
-        "深圳技术大学大学英语 B1 期末复习：按考试题型整理议论文写作模板、4 篇范文与 6 道预测题、五单元词汇表与词形自测、听力阅读技巧、教材翻译原题与 7 天打卡计划。",
+        "深圳技术大学大学英语 B1 期末复习：按考试题型整理议论文写作模板、4 篇范文与 6 道预测题、五单元 Use of Language 原题词库 75 词 + 29 词组与 25 题自测、听力阅读技巧、教材翻译原题与 7 天打卡计划。",
         head + "\n" + body_units,
     )
     out = os.path.join(common.EN, "en-final.html")
