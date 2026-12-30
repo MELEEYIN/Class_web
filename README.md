@@ -1304,3 +1304,38 @@ python tools/patch_nav_formula.py          # 把入口插进 /en 各页侧栏（
 - 改过 CSS/JS 记得把 `site/sw.js` 的 `VERSION` +1（当前 `v51`）。
 
 **口径**：题号、答案、分值按原卷与参考答案；「凹 / 凸」按课件与期中答案口径（f″ > 0 为凹，f″ < 0 为凸）；大纲未列的 3.3 泰勒、3.6 图形描绘、3.7 曲率、4.4 有理函数积分、5.4 反常积分、5.5 定积分应用未纳入重点，页面「考试情报 → 明确不考的节次」有说明。
+
+## 二十一、大学英语 B1 期末复习页（`/en/en-final.html`，2026-12）
+
+按老师公布的《大学英语 A1/B1 期末考试题型及分数构成》做的一页期末复习资料，写作按「议论文」准备：
+
+| 题型 | 分值 | 页面给出什么 |
+|---|---|---|
+| 写作 | 15 分（120–180 词，议论文） | 三段骨架与字数预算、30 条功能句型、衔接词与 20 组升级替换、4 篇范文（可遮住背诵）、6 道预测题提纲、10 条自检清单、带实时字数统计的写作练习区 |
+| 听力 | 15 分（News report / Conversation / Passage） | 三部分出题规律、信号词与场景词、三遍精听法（对应 U 校园 unit test 与 further listening） |
+| 单词和词组填空 | 20 分（Unit 1、2、4、5、6 的 Text A 单词和词组，参照 Use of Language） | 做题三步与 20 组词族表、5 个单元词汇总表共 231 条（核心词 + 短语 + 词库补充 + Text A 重点词摘录：Unit 1 / 2 / 4），可搜索、遮住右列自测；16 题填空自测自动判分 |
+| 阅读 | 30 分（完形或匹配 10×1 + 四选一两篇 5×2） | 匹配 / 完形 / 四选一三套流程、五类题型、五类错误选项、同义替换表、时间分配 |
+| 翻译 | 20 分（中翻英 10 自 Text A，英翻中 10 自 Text B） | 中译英 / 英译中各 5 步法、5 篇教材课后 Translation 原题（关键词 + 参考译文 + 逐句点拨）、5 篇英译中同主题练习、话题高分表达 |
+| 冲刺 | — | 7 天打卡清单（27 项）、考场时间分配、交卷前检查清单、只剩一天 / 三小时的最小复习集 |
+
+**数据来源**
+
+- 题型、分值、范围：老师公布的 PPT 照片（写作 15 分议论文 120–180 词；听力 15 分；单词和词组填空 20 分，范围 Unit 1、2、4、5、6 的 Text A，可参照 Use of Language；阅读 30 分，1 篇完形或匹配 10×1 + 2 篇四选一 5×2×2；翻译 20 分，中翻英取自五篇 Text A、英翻中取自五篇 Text B）。
+- 词汇（8 核心词 + 4 短语 + 2 语言点 / 单元）与教材 Translation 原题（Unit 1、2、4、5、6）：从 `site/en/b1.html` 与 `tools/build_en_b1.py` 的 `TRANS` 抽出，存到 `tools/en_final/data.json`。
+- 4 篇议论文范文、6 道预测题提纲、英译中 5 篇同主题段落、听力 / 阅读技巧、词族表、词库补充、16 题自测：本页编写。
+- Text A 重点词摘录：Unit 1 据课文原文；Unit 2 / 4 据公开的课文重点词语释义（`Something from the Heart` / `The History and Importance of Movies`）。Unit 5 / 6 未逐词核实，页面里明确说明以教材 Word Box 为准。
+
+**文件与约定**
+
+- `site/en/en-final.html`：生成产物（约 188 KB），不要手改。
+- `site/en/en-final.css`：英语页独有样式（`.en-tbl` 表格、`.essay` 范文卡、`.en-outline`、`.en-checks`、`.en-draft`、`.clz` 自测、`.tr-card` 翻译卡）；通用 `.mf-*` 组件复用 `site/en/math-final.css`。
+- `site/en/en-final.js`：词汇表搜索与遮罩、16 题自测判分（`cw.enfinal.cloze`）、作文草稿与字数统计（`cw.enfinal.draft`）、清单 / 打卡（`cw.enfinal.checks`）、锚点展开 `<details>`；侧栏折叠、主题、阅读进度、`标记已学`、范文的「遮住解答 / 做过了」仍由 `en.js` 负责（`body[data-book="enfinal"]`）。
+- 生成脚本在 `tools/en_final/`：`python tools/en_final/build.py` 重新输出页面；`common.py` 外壳与积木，`writing.py` 写作单元，`sections.py` 其余六个单元，`data.json` 是从 b1 页面 / 脚本抽出的数据。
+- 入口：`/en/index.html` 新增「大学英语 B1 · 期末复习」卡片（入口计数改为十五）；`b1.html` 侧栏与顶栏新增「期末复习」链接（b1.html 是生成产物，重新生成 `build_en_b1.py` 后需要补回这两处链接）。
+- 改过 CSS/JS 记得把 `site/sw.js` 的 `VERSION` +1（当前 `v52`）。
+
+**口径提示**
+
+- 范文中的词数由 `build.py` 自动统计（159 / 169 / 176 / 171 词，均在 120–180 内）。
+- 英译中 5 篇是同主题练习，**不是 Text B 课文原句**；页面提醒学生回到教材把五篇 Text B 逐段口译。
+- 词汇表的最终范围以老师划的重点和教材每单元 Text A 后的 Words and Phrases / Use of Language 词库为准；页面已注明。
