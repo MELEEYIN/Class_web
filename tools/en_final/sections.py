@@ -4,6 +4,7 @@ import json
 import os
 
 from common import mod, unit_head, qk_block, ex_card, memo_table, fxgrp, bullets
+import ucampus_view
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, "data.json"), encoding="utf-8"))
@@ -36,7 +37,7 @@ def overview():
 
     struct_rows = [
         ("一", "写作", "15", "1 篇", "议论文，120–180 词", "#writing", "议论文骨架 + 句型 + 4 篇范文"),
-        ("二", "听力", "15", "3 部分", "News report、Conversation、Passage", "#listening", "三题型技巧 + 信号词 + 精听法"),
+        ("二", "听力", "15", "3 部分", "News report、Conversation、Passage", "#listening", "三题型技巧 + U校园 Further listening 原题 78 题"),
         ("三", "单词和词组填空", "20", "约 10–20 空", "Unit 1、2、4、5、6 的 Text A 单词和词组", "#vocab", "Use of Language 原题词库 104 条 + 原题填空 101 句 + 自测 25 题"),
         ("四", "阅读", "30", "3 篇", "完形或匹配 10×1；四选一 2 篇 × 5×2", "#reading", "匹配/完形/四选一答题流程"),
         ("五", "翻译", "20", "2 段", "中翻英 10（Text A）+ 英翻中 10（Text B）", "#translation", "五步法 + 教材原题 5 篇 + 英译中 5 篇"),
@@ -259,7 +260,7 @@ SUFFIX_ROWS = [
 # ====================================================================== 听力
 def listening():
     head = unit_head("03", "听力", "15 分 · News report / Conversation / Passage",
-                     "三部分：News report、Conversation、Passage　·　难度与 U 校园 unit test、further listening 相当　·　技巧 + 信号词 + 精听法", "listening")
+                     "三部分：News report、Conversation、Passage　·　难度与 U 校园 unit test、further listening 相当　·　技巧 + 精听法 + 原题 78 题", "listening")
     qk = qk_block(
         "listening",
         [
@@ -276,14 +277,15 @@ def listening():
             ("News report", "首句 + 数字 / 原因"),
             ("Conversation", "身份 + 态度 + 建议"),
             ("Passage", "主题句 + 顺序出题"),
-            ("复习来源", "U 校园 unit test / further listening"),
+            ("原题在哪", "M4 Further listening 78 题"),
         ],
         "每天 20 分钟",
     )
 
     lead = ('<p class="lead">听力 15 分，题型明确：<b>News report、Conversation、Passage</b>，难度和 U 校园里的 unit test、further listening 差不多。'
-            '这意味着不需要额外找难题——把 U 校园里对应单元的听力题按「精听法」吃透，比盲听十套更有效。'
-            '下面先讲三部分各自的出题规律，再给信号词与场景词表，最后是三遍精听法。</p>')
+            '这意味着不需要额外找难题——把 U 校园里的听力题按「精听法」吃透，比盲听十套更有效。'
+            '下面先讲三部分各自的出题规律与信号词，再给三遍精听法；<b>M4 已把《新视野大学英语（第四版）视听说教程 1》'
+            '六个单元的 Further listening 原题（78 题）和听力原文搬上来</b>，M5 放 Unit test 的答案供你做完平台测试后核对。</p>')
 
     def tcard(title, tag, items):
         return ('<div class="mf-card"><h5>%s <span class="en-tag">%s</span></h5><ul>%s</ul></div>'
@@ -359,11 +361,11 @@ def listening():
         '<p>一周后再裸听一遍，要求能听出每题的答案句与信号词。</p>'
         '<ul class="tight"><li>能听出 but / however / because 之后的答案</li><li>能跟上 85% 以上即可，不追求每个词</li><li>把反复听不出的词抄进小本子</li></ul></div>'
         '</div>'
-        '<div class="mf-note ok"><b>复习节奏：</b>考前两周每天 20–30 分钟：一天做 1 套 unit test（第一遍 + 第二遍），第二天裸听同一套（第三遍）并整理生词。'
-        '重点练 <b>Unit 1、2、4、5、6</b> 对应的听力主题——校园、关系、休闲、语言学习、饮食。</div>'
+        '<div class="mf-note ok"><b>复习节奏：</b>考前两周每天 20–30 分钟：一天做 1 个单元的 Further listening 或 Unit test（第一遍 + 第二遍），第二天裸听同一套（第三遍）并整理生词。'
+        '六个单元（U1–U6）都要过；M4 的题先在 U校园 听音频做，再回来对答案、读原文。</div>'
     ))
 
-    inner = lead + m1 + m2 + m3
+    inner = lead + m1 + m2 + m3 + ucampus_view.build()
     return '<section class="unit mth" id="listening" data-unit="listening" data-title="听力">\n' + head + "\n" + qk + "\n" + inner + "\n</section>"
 
 

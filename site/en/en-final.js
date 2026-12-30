@@ -229,6 +229,17 @@
     });
   });
 
+  /* ============================================================ 6.5 U校园 Further listening 答案 */
+  var ucWrap = $('#ucWrap');
+  var ucBtn = $('#ucAnsBtn');
+  if (ucWrap && ucBtn) {
+    ucBtn.addEventListener('click', function () {
+      var on = ucWrap.classList.toggle('uc-show');
+      ucBtn.textContent = on ? '隐藏答案' : '显示答案';
+      ucBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   /* ============================================================ 6. Use of Language 原题 */
   var uolWrap = $('#uolWrap');
   var uolBtn = $('#uolVeilBtn');
