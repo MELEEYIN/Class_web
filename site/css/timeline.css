@@ -206,35 +206,33 @@
 }
 
 .tl-day {
-  position: relative;
+  /* 左侧 3px 色条用「透明 border-left + 背景画在 border-box」实现：
+     这样色条属于卡片自己的边框，永远跟着圆角走，不会像伪元素那样露出去 / 错位。 */
   border: 1px solid var(--line);
+  border-left: 3px solid transparent;
   border-radius: var(--r-sm);
-  /* 每张卡都铺一层「当天颜色」的淡底（浅色是浅底、深色是暗底，跟随主题） */
-  background: linear-gradient(180deg, var(--cc-soft, var(--surface)), var(--surface) 58%);
+  /* 第一层：卡片内的当天淡底（padding-box）；第二层：左侧色条（border-box，只从透明左边框透出来） */
+  background-image:
+    linear-gradient(180deg, var(--cc-soft, var(--surface)), var(--surface) 58%),
+    linear-gradient(var(--cc, var(--line-strong)), var(--cc, var(--line-strong)));
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  background-repeat: no-repeat, no-repeat;
   box-shadow: var(--sh-1);
-  padding: 8px 9px 7px 12px;            /* 左侧 3px 留给色条，原 border-left 换成下面的伪元素 */
+  padding: 8px 9px 7px;
   min-width: 0;
   transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
 }
-/* 左侧色条：单色时是主色；有副色时上下一半分主色 / 副色 */
-.tl-day::before {
-  content: "";
-  position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px;
-  border-radius: var(--r-sm) 0 0 var(--r-sm);
-  background: var(--cc, var(--line-strong));
-  pointer-events: none;
-}
-.tl-day[data-color2]::before {
-  background: linear-gradient(180deg, var(--cc) 0 50%, var(--cc2) 50% 100%);
-}
-/* 两个颜色标签：底色把两色的淡底揉在一起，一眼看出当天是「双色」 */
+/* 两个颜色标签：左边框上下一半分主色 / 副色，底色也把两色淡底揉在一起 */
 .tl-day[data-color2] {
-  background: linear-gradient(135deg, var(--cc-soft, var(--surface)) 0%,
-    var(--cc2-soft, var(--cc-soft, var(--surface))) 44%, var(--surface) 82%);
+  background-image:
+    linear-gradient(135deg, var(--cc-soft, var(--surface)) 0%,
+      var(--cc2-soft, var(--cc-soft, var(--surface))) 44%, var(--surface) 82%),
+    linear-gradient(180deg, var(--cc) 0 50%, var(--cc2) 50% 100%);
 }
-.tl-day:hover { border-color: var(--accent-line); box-shadow: var(--sh-2); }
+.tl-day:hover { border-color: var(--accent-line); border-left-color: transparent; box-shadow: var(--sh-2); }
 /* 「今天」不再靠底色区分（底色现在每张都有），改成描边 + 一枚「今天」标签 */
-.tl-day.is-today { border-color: var(--cc); box-shadow: 0 0 0 2px var(--cc-soft), var(--sh-2); }
+.tl-day.is-today { border-color: var(--cc); border-left-color: transparent; box-shadow: 0 0 0 2px var(--cc-soft), var(--sh-2); }
 .tl-today {
   font-size: 9.5px; font-weight: 800; letter-spacing: .04em; line-height: 15px;
   padding: 0 5px; border-radius: var(--r-pill);
@@ -376,6 +374,7 @@
 /* 从月度点进列表后，把那张卡片闪一下 */
 .tl-day.hit {
   border-color: var(--accent);
+  border-left-color: transparent;
   box-shadow: 0 0 0 3px var(--accent-soft), var(--sh-2);
 }
 

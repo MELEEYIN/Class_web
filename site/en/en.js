@@ -96,15 +96,49 @@
     }
   })();
 
-  /* ------------------------------------------------------ 3. 手机抽屉 */
+  /* ------------------------------------------------------ 3. 手机抽屉 + 桌面收起左目录
+     桌面（> 860px）：顶栏 ☰ / 侧栏 ✕ 都是「收起 / 展开左目录」，状态记在 en.side，
+     换页也保持；手机（≤ 860px）：仍是从左侧滑出的抽屉（body.nav-open）。 */
   var burger = $('#burger');
   var sideX = $('#sideX');
   var mask = $('.mask');
-  function closeNav() { document.body.classList.remove('nav-open'); }
-  if (burger) burger.addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
-  if (sideX) sideX.addEventListener('click', closeNav);
+  var SIDE_KEY = 'en.side';
+  var mqDesktop = window.matchMedia ? window.matchMedia('(min-width: 861px)') : null;
+
+  function closeNav() { document.body.classList.remove('nav-open'); paintSideBtn(); }
+  function isDesktop() { return mqDesktop ? mqDesktop.matches : window.innerWidth > 860; }
+  function paintSideBtn() {
+    if (!burger) return;
+    var desktop = isDesktop();
+    var collapsed = root.classList.contains('side-off');
+    burger.setAttribute('aria-controls', 'side');
+    burger.setAttribute('aria-expanded', String(desktop ? !collapsed : document.body.classList.contains('nav-open')));
+    burger.title = desktop ? (collapsed ? '显示左目录' : '隐藏左目录') : '打开目录';
+  }
+  function setSideOff(off, persist) {
+    root.classList.toggle('side-off', off);
+    if (persist) store.set(SIDE_KEY, off ? '1' : '0');
+    paintSideBtn();
+  }
+  /* boot.js 已在首屏前还原过一次；这里再兜底（旧版 boot.js 被缓存时也能生效） */
+  if (store.get(SIDE_KEY, '0') === '1') root.classList.add('side-off');
+  paintSideBtn();
+
+  if (burger) burger.addEventListener('click', function () {
+    if (isDesktop()) setSideOff(!root.classList.contains('side-off'), true);
+    else { document.body.classList.toggle('nav-open'); paintSideBtn(); }
+  });
+  if (sideX) sideX.addEventListener('click', function () {
+    if (isDesktop()) setSideOff(true, true);
+    else closeNav();
+  });
   if (mask) mask.addEventListener('click', closeNav);
   $$('#nav a.nv-i').forEach(function (a) { a.addEventListener('click', closeNav); });
+  if (mqDesktop) {
+    var onMqSide = function () { paintSideBtn(); };
+    if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onMqSide);
+    else if (mqDesktop.addListener) mqDesktop.addListener(onMqSide);
+  }
 
   /* ------------------------------------------------------- 4. 页内搜索 */
   var units = $$('.unit');

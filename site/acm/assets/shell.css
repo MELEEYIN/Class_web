@@ -1132,3 +1132,22 @@ html[data-theme="light"] {
     backdrop-filter: saturate(150%) blur(8px);
   }
 }
+
+/* ==========================================================================
+   课程学习站（/en）左目录：桌面端可收起
+   --------------------------------------------------------------------------
+   只命中带 data-book 的页面（/en 下用这套外壳的 78 页）；编程学习站（/acm）
+   的 body 没有 data-book，这里不会影响它的侧栏行为。
+   状态类 html.side-off 由 en.js 切换（localStorage: en.side），
+   js/boot.js 在首屏前会先还原一次，避免刷新时闪一下侧栏。
+   ========================================================================== */
+@media (min-width: 861px) {
+  /* 桌面端也显示：顶栏的 ☰ 用来收起 / 展开左目录，侧栏右上角的 ✕ 也能收起 */
+  body[data-book] .burger,
+  body[data-book] .side-x {
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  html.side-off body[data-book] .app { grid-template-columns: minmax(0, 1fr); }
+  html.side-off body[data-book] .side { display: none; }
+}
+

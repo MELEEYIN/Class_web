@@ -489,6 +489,7 @@ npx.cmd --yes wrangler@latest dev
 | 教务系统学号/密码（如果选择了保存） | `localStorage` 的 `cw.jwAccount`，**只在本机，明文，不上传** |
 | 自定义背景图片 | `IndexedDB`，主页 `cw-bg`、时间线页 `cw-bg-tl`；设置分别在 `localStorage` 的 `cw.bg` / `cw.bg-tl` |
 | 主题选择 | `localStorage` 的 `cw.theme` |
+| 课程站（`/en/`）左目录收起状态 | `localStorage` 的 `en.side`（`1` = 收起）；`js/boot.js` 首屏前还原，`en.js` 切换 |
 | 看番记录（追番、进度、评分） | `localStorage`，键名前缀 `anime_tracker_`（看番页自己的命名空间） |
 | 通知栏内容 | Cloudflare KV（服务端），或退回 `site/data/hosts.json`（静态文件） |
 | 管理密码 | 只存 SHA-256 哈希，在 Cloudflare KV 或 Worker secret 里 |
@@ -646,6 +647,7 @@ npx.cmd --yes wrangler@latest deploy --dry-run
 - **时间线页也有一份独立背景**：`timeline.html` 顶栏的「背景」按钮，设置存 `cw.bg-tl`、图片存 IndexedDB `cw-bg-tl`，和主页互不影响。
   命名空间写在 `<html data-bg-ns="tl">` 上；**不要改回内联 `<script>window.CW_BG_NS=…`** —— 站点 CSP 是 `script-src 'self'`，内联脚本会被浏览器拦掉，两页会退回共用同一套 `cw.bg`（改一个另一个跟着变 / 一起丢图）。
   `timeline.html` 的静态资源带缓存版本号（`boot.js` / `background.js` 是 `?tl=2`，`timeline.css` / `timeline.js` 是 `?tl=3`）：改到对应文件就把它 +1 并同步 `sw.js` 的 SHELL 列表，这样旧 Service Worker 缓存不会继续发旧代码。
+- **课程站（`/en/`）左目录桌面端可收起**：顶栏 ☰（`#burger`）或侧栏右上角 ✕（`#sideX`）切换 `html.side-off`，状态存 `en.side`，换页保持；≤860px 仍是抽屉。相关 CSS 在共享的 `acm/assets/shell.css` 末尾，**用 `body[data-book]` 限定范围**（只有 `/en/` 外壳的页面有该属性，`/acm/` 不受影响），改共享外壳时别去掉这个限定。时间线卡片的左侧色条用 `border-left: 3px solid transparent` + 背景 `border-box` 画，别再改回伪元素（伪元素不跟卡片圆角走，会错位）。
 - **时间线卡片可以有两个颜色标签**：每天存 `c`（主色，-1 = 按星期自动）与 `c2`（副色，-1 = 无）。卡片圆点斜分两色、左侧色条上下一半分主副色，日历格子显示两枚小圆点；颜色筛选对「主色或副色包含所选色」都放行。副色色值变量 `--cc2 / --cc2-soft` 在 `css/timeline.css` 里镜像了一份 `components.css` 的 8 色（改主色配色时要同步）。
 
 在背景弹窗里直接 `Ctrl+V` 粘贴一张截图也能当背景。

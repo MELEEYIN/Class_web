@@ -73,6 +73,14 @@
       if (cfg.glass === false) root.setAttribute('data-glass', 'off');
     }
   } catch (e) { /* 忽略 */ }
+  /* 课程站（/en）左目录的收起状态：在首屏前还原，避免刷新时先闪一下侧栏。
+     状态由 en.js 写入 localStorage 的 en.side（'1' = 收起）。 */
+  try {
+    if (/\/en(\/|$)/.test(location.pathname) && window.localStorage.getItem('en.side') === '1') {
+      root.classList.add('side-off');
+    }
+  } catch (e) { /* 忽略 */ }
+
   /* 装到桌面：beforeinstallprompt 有可能在 DOMContentLoaded 之前就触发
      （尤其是二次访问、service worker 已就绪时），所以在首屏前先接住一份。
      pwa.js 解析后会在 init / 打开弹窗时取走它 —— 错过这个事件，
