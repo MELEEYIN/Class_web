@@ -1313,7 +1313,7 @@ python tools/patch_nav_formula.py          # 把入口插进 /en 各页侧栏（
 |---|---|---|
 | 写作 | 15 分（120–180 词，议论文） | 三段骨架与字数预算、30 条功能句型、衔接词与 20 组升级替换、4 篇范文（可遮住背诵）、6 道预测题提纲、10 条自检清单、带实时字数统计的写作练习区 |
 | 听力 | 15 分（News report / Conversation / Passage） | 三部分出题规律、信号词与场景词、三遍精听法；**《新视野大学英语（第四版）视听说教程 1》Further listening Units 1–6 原题 78 题**（题目 + 答案 + 听力原文，可显示/隐藏答案）；Unit test 10 题答案对照表（网传，供做完平台测试后核对） |
-| 单词和词组填空 | 20 分（Unit 1、2、4、5、6 的 Text A 单词和词组，参照 Use of Language） | 按每单元课后 **Use of Language 原题词库**录入：5 个单元共 75 词 + 29 词组（可搜索、遮住右列自测）；**101 句原题填空**（教材课件原句，可遮住答案逐条核对）；做题三步 + 原题变形表 + 25 题打字自测自动判分 |
+| 单词和词组填空 | 20 分（Unit 1、2、4、5、6 的 Text A 单词和词组，参照 Use of Language） | 按每单元课后 **Use of Language 原题词库**录入：5 个单元共 75 词 + 29 词组（可搜索、遮住右列自测）；**101 句原题填空**（教材课件原句，可遮住答案逐条核对）；做题三步 + 原题变形表 + 25 题打字自测自动判分；另加 **M5 课文生词 · Text A 生词表**（教材每篇 Text A 后 New Words and Expressions 原表，五单元共 317 条，即课文侧栏生词，可搜索、遮住释义自测） |
 | 阅读 | 30 分（完形或匹配 10×1 + 四选一两篇 5×2） | 匹配 / 完形 / 四选一三套流程、五类题型、五类错误选项、同义替换表、时间分配 |
 | 翻译 | 20 分（中翻英 10 自 Text A，英翻中 10 自 Text B） | 中译英 / 英译中各 5 步法、5 篇教材课后 Translation 原题（关键词 + 参考译文 + 逐句点拨）、5 篇英译中同主题练习、话题高分表达 |
 | 冲刺 | — | 7 天打卡清单（27 项）、考场时间分配、交卷前检查清单、只剩一天 / 三小时的最小复习集 |
@@ -1324,6 +1324,7 @@ python tools/patch_nav_formula.py          # 把入口插进 /en 各页侧栏（
 - 教材 Translation 原题（Unit 1、2、4、5、6）：从 `site/en/b1.html` 与 `tools/build_en_b1.py` 的 `TRANS` 抽出，存到 `tools/en_final/data.json`。
 - 词汇原题（词库 + 原句 + 答案）：`tools/en_final/uol.py`，按外教社官方课件《领航大学英语：综合教程 第1册》Use of Language 板块录入 —— Unit 1 第 30–37 页、Unit 2 第 35–42 页、Unit 4 第 29–37 页、Unit 6 第 33–39 页；Unit 5 据可检索到的课件词库与第 1–3、8–15 题录入，第 4–7 题原句缺失，按 Text A 原句 / 语境补写并标注「据 Text A 改写」。Unit 1 的 appease / consult / sustain 为词库词、原题未设空。
 - 4 篇议论文范文、6 道预测题提纲、英译中 5 篇同主题段落、听力 / 阅读技巧、原题变形表、25 题自测：本页编写。
+- 课文生词表（M5，317 条）：`tools/en_final/texta.py`，从「大学云英语」公众号《领航大学英语综合教程 B1Ux-Text A单词》推文里贴出的教材 Text A 课后 **New Words and Expressions** 原表照片逐张 OCR 录入并校对（U1 51、U2 71、U4 48、U5 70、U6 77），条目保留原表的词性；音标与英文释义未录入，只留中文释义。
 - 听力原题：`tools/en_final/ucampus.py`，取自外教社《新视野大学英语（第四版）视听说教程 1（思政智慧版）》教师资源包 B1U1–B1U6 PPT 的 Further listening 部分（逐页核对题目、选项、听力原文与课件标出的答案）；音频在 U校园 课程内，页面只放文本。Unit test 答案来自公开流传的字母串，按 3 + 4 + 3 拆分，未核对平台题目，页面注明以平台为准。
 
 **文件与约定**
@@ -1331,9 +1332,9 @@ python tools/patch_nav_formula.py          # 把入口插进 /en 各页侧栏（
 - `site/en/en-final.html`：生成产物（约 259 KB），不要手改。
 - `site/en/en-final.css`：英语页独有样式（`.en-tbl` 表格、`.essay` 范文卡、`.en-outline`、`.en-checks`、`.en-draft`、`.clz` 自测、`.tr-card` 翻译卡）；通用 `.mf-*` 组件复用 `site/en/math-final.css`。
 - `site/en/en-final.js`：词汇表搜索与遮罩、原题答案遮罩（`#uolWrap.veil`，点横线核对）、25 题自测判分（`cw.enfinal.cloze`）、作文草稿与字数统计（`cw.enfinal.draft`）、清单 / 打卡（`cw.enfinal.checks`）、锚点展开 `<details>`；侧栏折叠、主题、阅读进度、`标记已学`、范文的「遮住解答 / 做过了」仍由 `en.js` 负责（`body[data-book="enfinal"]`）。
-- 生成脚本在 `tools/en_final/`：`python tools/en_final/build.py` 重新输出页面；`common.py` 外壳与积木，`writing.py` 写作单元，`vocab.py` 词汇单元渲染，`uol.py` 是 Use of Language 原题数据（词库 / 原句 / 自测题），`ucampus.py` 是 U校园 Further listening 原题数据，`ucampus_view.py` 渲染听力 M4/M5，`sections.py` 其余五个单元，`data.json` 是从 b1 页面 / 脚本抽出的翻译数据。
+- 生成脚本在 `tools/en_final/`：`python tools/en_final/build.py` 重新输出页面；`common.py` 外壳与积木，`writing.py` 写作单元，`vocab.py` 词汇单元渲染，`uol.py` 是 Use of Language 原题数据（词库 / 原句 / 自测题），`ucampus.py` 是 U校园 Further listening 原题数据，`ucampus_view.py` 渲染听力 M4/M5，`texta.py` 是 Text A 课后生词表数据，`sections.py` 其余五个单元，`data.json` 是从 b1 页面 / 脚本抽出的翻译数据。
 - 入口：`/en/index.html` 新增「大学英语 B1 · 期末复习」卡片（入口计数改为十五）；`b1.html` 侧栏与顶栏新增「期末复习」链接（b1.html 是生成产物，重新生成 `build_en_b1.py` 后需要补回这两处链接）。
-- 改过 CSS/JS 记得把 `site/sw.js` 的 `VERSION` +1（当前 `v54`）。
+- 改过 CSS/JS 记得把 `site/sw.js` 的 `VERSION` +1（当前 `v55`）。
 
 **口径提示**
 

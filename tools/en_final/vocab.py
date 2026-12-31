@@ -2,6 +2,7 @@
 """单词和词组填空单元：按教材 Use of Language 原题词库与原句重建。"""
 from common import unit_head, qk_block, mod, memo_table
 from uol import UOL, CLOZE
+import texta
 
 
 def _mark(text):
@@ -68,6 +69,13 @@ def build():
         '背词时请连着句子一起背：考试考的是词形变化后的样子，不是原形。</p>'
         '<div class="mf-note"><b>口径说明：</b>五个单元词库均为原题词库，共 75 词 + 29 词组。原题句子共 %d 句：Unit 5 第 4–7 题原课件未能完整取得，'
         '按 Text A 原句与语境补写并在题后标注「据 Text A 改写」，其余均为课件原句；答案形式（如 embraced / coming to mind）按课件标注。</div>' % total_items
+    )
+
+    lead += (
+        '<p class="lead">另外，教材每篇 <b>Text A</b> 后都附有 <b>New Words and Expressions</b> 生词表'
+        '（也就是课文边上标注的侧栏生词，课上补充讲解的生僻词多半出自这里），五单元共 <b>%d</b> 条，'
+        '已按字母序整理成 <b>M5</b>，可搜索、可遮住释义自测。</p>'
+        % sum(len(texta.TEXT_A[n]) for n in (1, 2, 4, 5, 6))
     )
 
     # ---- M1 原题词库
@@ -244,5 +252,46 @@ def build():
         "做错的题把解析读一遍，再回到 M1 词库找到该词所在行。括号里是词库原形或提示词。</div>"
     ))
 
-    inner = lead + m1 + m2 + m3 + m4
+    # ---- M5 课文生词 · Text A 生词表（教材 New Words and Expressions）
+    ta_total = sum(len(texta.TEXT_A[n]) for n in (1, 2, 4, 5, 6))
+    ta_groups = []
+    for n in (1, 2, 4, 5, 6):
+        rows = texta.TEXT_A[n]
+        u = next(x for x in UOL if x["n"] == n)
+        trs = []
+        for w, pos, zh in rows:
+            pos_html = '<span class="pos">%s</span> ' % pos if pos else ""
+            trs.append(
+                '<tr data-ta="1"><td class="k"><b>%s</b> %s</td><td class="v">%s</td></tr>'
+                % (w, pos_html, zh)
+            )
+        tbl = (
+            '<table class="memo ta-tbl"><colgroup><col style="width:33%"><col style="width:67%"></colgroup>'
+            '<thead><tr><th>单词 / 词组</th><th>词性 · 释义</th></tr></thead><tbody>'
+            + "".join(trs)
+            + "</tbody></table>"
+        )
+        ta_groups.append(
+            '<div class="fxgrp" id="ta-u%d"><h4>Unit %d · %s　%s<em>%d 条</em></h4>%s</div>'
+            % (n, n, u["en"], u["text"], len(rows), tbl)
+        )
+    m5 = mod(
+        "M5",
+        "课文生词 · Text A 生词表",
+        "五单元共 %d 条：教材每篇 Text A 后的 New Words and Expressions 原表（课文侧栏生词），按字母序" % ta_total,
+        (
+            '<div class="mf-tools">'
+            '<input id="mfTaQ" type="search" placeholder="搜生词：crippling、soul-searching、subpar…" autocomplete="off" aria-label="搜索课文生词">'
+            '<span class="cnt" id="mfTaMeta">共 %d 条</span>'
+            '<button class="qz-btn" id="mfTaClear" type="button" hidden>清空</button>'
+            '<button class="qz-btn" id="mfTaVeilBtn" type="button" aria-pressed="false">遮住释义自测</button>'
+            "</div>" % ta_total
+            + '<p class="mf-memo-tip">这一块是教材 Text A 后的 <b>New Words and Expressions</b> 原表（也就是课文边上标注的那些生词与短语），'
+            "课堂上补充讲解的「生僻词」基本都在这里；颜色加粗的是重点操练词汇。用法和 M1 一样：先遮住右列默写中文，再看释义。</p>"
+            + '<div id="taWrap">' + "".join(ta_groups) + "</div>"
+            + '<div class="mf-empty" id="mfTaEmpty" hidden>没有匹配的词条，换个关键词（英文或中文）试试。</div>'
+        ),
+    )
+
+    inner = lead + m1 + m2 + m3 + m4 + m5
     return '<section class="unit mth" id="vocab" data-unit="vocab" data-title="单词和词组填空">\n' + head + "\n" + qk + "\n" + inner + "\n</section>"

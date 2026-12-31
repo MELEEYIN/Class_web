@@ -147,6 +147,17 @@
 #memoWrap.veil .memo td.v:hover { filter: none; opacity: 1; }
 html[data-theme="light"] #memoWrap.veil .memo td.v { filter: blur(5px); }
 
+/* 课文生词表「遮住释义」 */
+#taWrap.veil .memo td.v {
+  filter: blur(6px);
+  opacity: .5;
+  user-select: none;
+  transition: filter .18s, opacity .18s;
+}
+#taWrap.veil .memo tbody tr:hover td.v,
+#taWrap.veil .memo td.v:hover { filter: none; opacity: 1; }
+html[data-theme="light"] #taWrap.veil .memo td.v { filter: blur(5px); }
+
 /* 语言点 */
 .en-lp {
   margin: 8px 0;
@@ -746,5 +757,6 @@ details.tr-a > summary:hover { text-decoration: underline; }
 @media print {
   .en-draft textarea { min-height: 0; height: auto; }
   details.tr-a > summary { display: none; }
-  #memoWrap.veil .memo td.v { filter: none !important; opacity: 1 !important; }
+  #memoWrap.veil .memo td.v,
+  #taWrap.veil .memo td.v { filter: none !important; opacity: 1 !important; }
 }

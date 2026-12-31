@@ -78,6 +78,56 @@
     });
   }
 
+  /* ---- M5 课文生词表：搜索 + 遮住释义 */
+  var taWrap = $('#taWrap');
+  var taQ = $('#mfTaQ');
+  var taMeta = $('#mfTaMeta');
+  var taEmpty = $('#mfTaEmpty');
+  var taClear = $('#mfTaClear');
+  var taVeilBtn = $('#mfTaVeilBtn');
+  if (taWrap && taQ) {
+    var taRows = $$('tr[data-ta]', taWrap);
+    var taGroups = $$('.fxgrp', taWrap);
+    taRows.forEach(function (tr) {
+      tr.__t = (tr.textContent || '').replace(/\s+/g, '').toLowerCase();
+    });
+    var applyTa = function () {
+      var q = (taQ.value || '').replace(/\s+/g, '').toLowerCase();
+      var hit = 0;
+      taRows.forEach(function (tr) {
+        var ok = !q || tr.__t.indexOf(q) > -1;
+        tr.hidden = !ok;
+        if (ok) hit++;
+      });
+      taGroups.forEach(function (g) {
+        g.classList.toggle('is-empty', !g.querySelector('tr[data-ta]:not([hidden])'));
+      });
+      if (taMeta) taMeta.textContent = q ? (hit + ' / ' + taRows.length + ' 条') : ('共 ' + taRows.length + ' 条');
+      if (taEmpty) taEmpty.hidden = hit > 0;
+      if (taClear) taClear.hidden = !q;
+    };
+    var taTimer = null;
+    taQ.addEventListener('input', function () {
+      clearTimeout(taTimer);
+      taTimer = setTimeout(applyTa, 50);
+    });
+    taQ.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { taQ.value = ''; applyTa(); taQ.blur(); }
+    });
+    if (taClear) {
+      taClear.addEventListener('click', function () { taQ.value = ''; applyTa(); taQ.focus(); });
+    }
+    applyTa();
+  }
+  if (taVeilBtn && taWrap) {
+    taVeilBtn.addEventListener('click', function () {
+      var on = taWrap.classList.toggle('veil');
+      taVeilBtn.classList.toggle('on', on);
+      taVeilBtn.textContent = on ? '显示释义' : '遮住释义自测';
+      taVeilBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   /* ============================================================ 2. 词汇自测 */
   var CKEY = 'cw.enfinal.cloze';
   var clzBox = $('#clzBox');
