@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-bg-ns="tl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,10 +13,11 @@
 <link rel="stylesheet" href="./css/layout.css">
 <link rel="stylesheet" href="./css/components.css">
 <link rel="stylesheet" href="./css/timeline.css">
-<!-- 本页背景与校园主页相互独立：先声明命名空间，再加载 boot.js / background.js -->
-<script>window.CW_BG_NS = 'tl';</script>
+<!-- 本页背景与校园主页相互独立：命名空间写在 <html data-bg-ns="tl"> 上，由 boot.js / background.js 读取。
+     不要改回内联 <script>：本站 CSP 是 script-src 'self'，内联脚本会被直接拦掉，两页又共用同一份背景。
+     ?tl=2 是缓存版本号：改 js/boot.js 或 js/background.js 时一起 +1，可绕开旧 Service Worker 里的缓存。 -->
 <!-- 先套用站点已保存的主题 / 显示模式，避免闪白 -->
-<script src="./js/boot.js"></script>
+<script src="./js/boot.js?tl=2"></script>
 </head>
 <body class="tl-body">
 
@@ -219,7 +220,7 @@
 <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
 
 <script src="./js/util.js"></script>
-<script src="./js/background.js"></script>
+<script src="./js/background.js?tl=2"></script>
 <script src="./js/timeline.js"></script>
 </body>
 </html>

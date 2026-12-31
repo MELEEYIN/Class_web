@@ -487,7 +487,7 @@ npx.cmd --yes wrangler@latest dev
 | 课表、事务、待办、倒数日、设置 | `localStorage`，键名前缀 `cw.` |
 | 公共事务清单 + 「我加过哪些」 | `/data/public-events.json`（清单本身在服务器上）+ `localStorage` 的 `cw.public`（只记标记） |
 | 教务系统学号/密码（如果选择了保存） | `localStorage` 的 `cw.jwAccount`，**只在本机，明文，不上传** |
-| 自定义背景图片 | `IndexedDB`，数据库 `cw-bg` |
+| 自定义背景图片 | `IndexedDB`，主页 `cw-bg`、时间线页 `cw-bg-tl`；设置分别在 `localStorage` 的 `cw.bg` / `cw.bg-tl` |
 | 主题选择 | `localStorage` 的 `cw.theme` |
 | 看番记录（追番、进度、评分） | `localStorage`，键名前缀 `anime_tracker_`（看番页自己的命名空间） |
 | 通知栏内容 | Cloudflare KV（服务端），或退回 `site/data/hosts.json`（静态文件） |
@@ -643,6 +643,9 @@ npx.cmd --yes wrangler@latest deploy --dry-run
   （一张 8MB 的手机照片通常能压到 400KB 以内），图片**不会上传**
 - **图片网址**：填一个 `https://` 直链；如果那个站点不允许外链，浏览器会拒绝显示
 - **微调**：压暗遮罩（背景太花时用）、背景模糊、卡片半透明玻璃效果
+- **时间线页也有一份独立背景**：`timeline.html` 顶栏的「背景」按钮，设置存 `cw.bg-tl`、图片存 IndexedDB `cw-bg-tl`，和主页互不影响。
+  命名空间写在 `<html data-bg-ns="tl">` 上；**不要改回内联 `<script>window.CW_BG_NS=…`** —— 站点 CSP 是 `script-src 'self'`，内联脚本会被浏览器拦掉，两页会退回共用同一套 `cw.bg`（改一个另一个跟着变 / 一起丢图）。
+  改 `js/boot.js` 或 `js/background.js` 时，`timeline.html` 里的 `?tl=2` 版本号也要 +1（并同步 `sw.js` 的 SHELL 列表），这样旧 Service Worker 缓存不会继续发旧代码。
 
 在背景弹窗里直接 `Ctrl+V` 粘贴一张截图也能当背景。
 
@@ -1334,7 +1337,7 @@ python tools/patch_nav_formula.py          # 把入口插进 /en 各页侧栏（
 - `site/en/en-final.js`：词汇表搜索与遮罩、原题答案遮罩（`#uolWrap.veil`，点横线核对）、25 题自测判分（`cw.enfinal.cloze`）、作文草稿与字数统计（`cw.enfinal.draft`）、清单 / 打卡（`cw.enfinal.checks`）、锚点展开 `<details>`；侧栏折叠、主题、阅读进度、`标记已学`、范文的「遮住解答 / 做过了」仍由 `en.js` 负责（`body[data-book="enfinal"]`）。
 - 生成脚本在 `tools/en_final/`：`python tools/en_final/build.py` 重新输出页面；`common.py` 外壳与积木，`writing.py` 写作单元，`vocab.py` 词汇单元渲染，`uol.py` 是 Use of Language 原题数据（词库 / 原句 / 自测题），`ucampus.py` 是 U校园 Further listening 原题数据，`ucampus_view.py` 渲染听力 M4/M5，`texta.py` 是 Text A 课后生词表数据，`sections.py` 其余五个单元，`data.json` 是从 b1 页面 / 脚本抽出的翻译数据。
 - 入口：`/en/index.html` 新增「大学英语 B1 · 期末复习」卡片（入口计数改为十五）；`b1.html` 侧栏与顶栏新增「期末复习」链接（b1.html 是生成产物，重新生成 `build_en_b1.py` 后需要补回这两处链接）。
-- 改过 CSS/JS 记得把 `site/sw.js` 的 `VERSION` +1（当前 `v55`）。
+- 改过 CSS/JS 记得把 `site/sw.js` 的 `VERSION` +1（当前 `v56`）。
 
 **口径提示**
 

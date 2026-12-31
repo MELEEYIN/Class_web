@@ -11,7 +11,7 @@
    更新流程：新 SW install 后**不自动接管**，由页面提示「有新版本，点一下更新」，
    用户点了才 skipWaiting + reload（避免像以前那样用户长期跑在旧代码上）。
    ========================================================================== */
-var VERSION = 'v55';  // 改样式/脚本时记得 +1（v55：大英 B1 期末复习页词汇新增 Text A 课后生词表 317 条（课文侧栏生词，可搜索/遮住释义）；v54：听力新增 U校园 Further listening 原题 78 题；v53：词汇改为 Use of Language 原题；v52：新增大英 B1 期末复习页；v51：新增高数 B1 期末复习页；v50：时间线背景独立于首页——独立命名空间 cw.bg-tl / cw-bg-tl，且背景异常不再阻断页面）
+var VERSION = 'v56';  // 改样式/脚本时记得 +1（v56：时间线背景命名空间从内联 script 改为 <html data-bg-ns="tl">（线上 CSP 拦截内联脚本，导致两页一直共用 cw.bg）；v55：大英 B1 期末复习页词汇新增 Text A 课后生词表 317 条（课文侧栏生词，可搜索/遮住释义）；v54：听力新增 U校园 Further listening 原题 78 题；v53：词汇改为 Use of Language 原题；v52：新增大英 B1 期末复习页；v51：新增高数 B1 期末复习页；v50：时间线背景独立于首页——独立命名空间 cw.bg-tl / cw-bg-tl，且背景异常不再阻断页面）
 var SHELL_CACHE = 'cw-shell-' + VERSION;
 var RUNTIME_CACHE = 'cw-runtime-' + VERSION;
 
@@ -24,6 +24,7 @@ var SHELL = [
   './css/components.css',
   './css/mobile.css',
   './js/boot.js',
+  './js/boot.js?tl=2',      // 时间线页（timeline.html）带版本号引用，和 timeline.html / JS 注释里的 ?tl= 同步 +1
   './js/util.js',
   './js/view.js',
   './js/xls.js',
@@ -32,6 +33,7 @@ var SHELL = [
   './js/schedule.js',
   './js/map.js',
   './js/background.js',
+  './js/background.js?tl=2', // 同上：时间线页引用
   './js/widgets.js',
   './js/attach.js',
   './js/board.js',

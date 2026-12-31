@@ -923,7 +923,7 @@
 
   /* ======================================================================
      8.5 自定义背景（本页独立）
-     复用 js/background.js，但本页已在 <head> 里设置 window.CW_BG_NS='tl'：
+     复用 js/background.js，本页在 <html data-bg-ns="tl"> 上声明了命名空间：
      背景设置存于独立的 cw.bg-tl，本地图片存于独立的 IndexedDB 库 cw-bg-tl，
      因此与校园主页互不影响（主页换背景不会影响这里，这里换也不影响主页）。
      弹窗内的按钮/滑杆由 background.js 自己绑定，这里只管开与关。
@@ -957,7 +957,7 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') closeBg();
     });
-    /* 背景由 background.js 负责套用；本页已通过 CW_BG_NS='tl' 使用独立存储。
+    /* 背景由 background.js 负责套用；本页通过 data-bg-ns="tl" 使用独立存储。
        背景初始化绝不能影响时间线本身：任何异常都吞掉，页面照常可用。 */
     try { if (window.CW && CW.bg && CW.bg.init) CW.bg.init(); }
     catch (e) { if (window.console) console.warn('timeline: 背景初始化失败，已忽略', e); }

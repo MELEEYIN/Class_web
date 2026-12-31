@@ -11,10 +11,13 @@
   var CW = window.CW = window.CW || {};
   var U = CW.util;
 
-  /* 命名空间：默认与校园主页共用（'' → cw.bg / cw-bg）；
-     页面在加载本文件前设置 window.CW_BG_NS（如 'tl'），即可拥有独立的
-     背景设置与独立的本地图片库，互不干扰。 */
-  var NS = window.CW_BG_NS || '';
+  /* 命名空间：默认是校园主页的（'' → cw.bg / cw-bg）；
+     时间线页在 <html data-bg-ns="tl"> 上声明，就会拥有独立的背景设置
+     （cw.bg-tl）与独立的本地图片库（cw-bg-tl），与主页互不干扰。
+     优先读 data 属性而不是 window.CW_BG_NS：本站 CSP 为 script-src 'self'，
+     内联脚本会被拦掉，写在属性上不受 CSP 影响；window.CW_BG_NS 仅作兼容兜底。 */
+  var NS = (document.documentElement && document.documentElement.getAttribute('data-bg-ns'))
+    || window.CW_BG_NS || '';
   var LS_KEY = NS ? ('bg-' + NS) : 'bg';
   var IDB_KEY = 'bg-image';
   var IDB_DB = NS ? ('cw-bg-' + NS) : 'cw-bg';

@@ -59,10 +59,11 @@
 
   /* 背景：只套用「轻量」的部分（渐变 / 压暗 / 模糊）。
      自定义图片存在 IndexedDB 里，交给 background.js 在 DOMContentLoaded 后再贴。
-     页面可用 window.CW_BG_NS 指定独立命名空间（如时间线页用 'tl'），
-     这样它与校园主页的背景设置互不影响。 */
+     页面用 <html data-bg-ns="tl"> 指定独立命名空间（如时间线页），
+     这样它与校园主页的背景设置互不影响；window.CW_BG_NS 仅作兼容兜底。
+     注意不能靠内联 <script> 设置：本站 CSP 是 script-src 'self'，内联脚本会被拦截。 */
   try {
-    var bgNS = window.CW_BG_NS || '';
+    var bgNS = (root.getAttribute && root.getAttribute('data-bg-ns')) || window.CW_BG_NS || '';
     var bgKey = bgNS ? ('cw.bg-' + bgNS) : 'cw.bg';
     var cfg = readJson(bgKey, null);
     if (cfg && typeof cfg === 'object') {
