@@ -646,8 +646,8 @@ npx.cmd --yes wrangler@latest deploy --dry-run
 - **微调**：压暗遮罩（背景太花时用）、背景模糊、卡片半透明玻璃效果
 - **时间线页也有一份独立背景**：`timeline.html` 顶栏的「背景」按钮，设置存 `cw.bg-tl`、图片存 IndexedDB `cw-bg-tl`，和主页互不影响。
   命名空间写在 `<html data-bg-ns="tl">` 上；**不要改回内联 `<script>window.CW_BG_NS=…`** —— 站点 CSP 是 `script-src 'self'`，内联脚本会被浏览器拦掉，两页会退回共用同一套 `cw.bg`（改一个另一个跟着变 / 一起丢图）。
-  `timeline.html` 的静态资源带缓存版本号（`boot.js` / `background.js` 是 `?tl=2`，`timeline.css` / `timeline.js` 是 `?tl=3`）：改到对应文件就把它 +1 并同步 `sw.js` 的 SHELL 列表，这样旧 Service Worker 缓存不会继续发旧代码。
-- **课程站（`/en/`）左目录桌面端可收起**：顶栏 ☰（`#burger`）或侧栏右上角 ✕（`#sideX`）切换 `html.side-off`，状态存 `en.side`，换页保持；≤860px 仍是抽屉。相关 CSS 在共享的 `acm/assets/shell.css` 末尾，**用 `body[data-book]` 限定范围**（只有 `/en/` 外壳的页面有该属性，`/acm/` 不受影响），改共享外壳时别去掉这个限定。时间线卡片的左侧色条用 `border-left: 3px solid transparent` + 背景 `border-box` 画，别再改回伪元素（伪元素不跟卡片圆角走，会错位）。
+  `timeline.html` 的静态资源带缓存版本号（`boot.js` / `background.js` 是 `?tl=2`，`timeline.js` 是 `?tl=3`，`timeline.css` 是 `?tl=4`）：改到哪个文件就把它那个数字 +1 并同步 `sw.js` 的 SHELL 列表，这样旧 Service Worker 缓存不会继续发旧代码。
+- **课程站（`/en/`）左目录桌面端可收起**：顶栏 ☰（`#burger`）或侧栏右上角 ✕（`#sideX`）切换 `html.side-off`，状态存 `en.side`，换页保持；≤860px 仍是抽屉。相关 CSS 在共享的 `acm/assets/shell.css` 末尾，**用 `body[data-book]` 限定范围**（只有 `/en/` 外壳的页面有该属性，`/acm/` 不受影响），改共享外壳时别去掉这个限定。时间线卡片的左侧色条是卡内 `::before` + 卡片 `overflow: hidden` 裁切：**别去掉 overflow**（否则色条在圆角外露头），也别改回「透明 border-left + background-clip: border-box」（玻璃卡片下 `--line` 半透明，会让整圈边框变成彩边）。
 - **时间线卡片可以有两个颜色标签**：每天存 `c`（主色，-1 = 按星期自动）与 `c2`（副色，-1 = 无）。卡片圆点斜分两色、左侧色条上下一半分主副色，日历格子显示两枚小圆点；颜色筛选对「主色或副色包含所选色」都放行。副色色值变量 `--cc2 / --cc2-soft` 在 `css/timeline.css` 里镜像了一份 `components.css` 的 8 色（改主色配色时要同步）。
 
 在背景弹窗里直接 `Ctrl+V` 粘贴一张截图也能当背景。
