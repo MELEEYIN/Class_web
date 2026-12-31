@@ -11,6 +11,28 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   0. 第二种颜色标签（[data-color2]）
+   --------------------------------------------------------------------------
+   和 components.css 里的 [data-color] 同一套 8 色；那套只能给一个元素标一种颜色，
+   这里镜像一份给「副色」用（--cc2 / --cc2-soft）。改主色配色时记得两边一起改。 */
+[data-color2="0"] { --cc2: #2563eb; --cc2-soft: #e7f0ff; }
+[data-color2="1"] { --cc2: #0e9f7a; --cc2-soft: #e0f7ef; }
+[data-color2="2"] { --cc2: #c2751a; --cc2-soft: #fdf0dd; }
+[data-color2="3"] { --cc2: #d0338a; --cc2-soft: #fdeaf4; }
+[data-color2="4"] { --cc2: #7c3aed; --cc2-soft: #f1ebfe; }
+[data-color2="5"] { --cc2: #0e86a8; --cc2-soft: #dff3f9; }
+[data-color2="6"] { --cc2: #4d7c0f; --cc2-soft: #eef6da; }
+[data-color2="7"] { --cc2: #d64545; --cc2-soft: #fdeaea; }
+[data-theme="dark"] [data-color2="0"] { --cc2: #6ba1ff; --cc2-soft: #14284a; }
+[data-theme="dark"] [data-color2="1"] { --cc2: #3fd6ac; --cc2-soft: #0e3129; }
+[data-theme="dark"] [data-color2="2"] { --cc2: #e5a955; --cc2-soft: #33270f; }
+[data-theme="dark"] [data-color2="3"] { --cc2: #f07ab8; --cc2-soft: #341a2a; }
+[data-theme="dark"] [data-color2="4"] { --cc2: #a78bfa; --cc2-soft: #251a42; }
+[data-theme="dark"] [data-color2="5"] { --cc2: #4cc4e0; --cc2-soft: #0d2c37; }
+[data-theme="dark"] [data-color2="6"] { --cc2: #a3d160; --cc2-soft: #24310f; }
+[data-theme="dark"] [data-color2="7"] { --cc2: #f08a86; --cc2-soft: #35191a; }
+
+/* --------------------------------------------------------------------------
    1. 页面骨架
    -------------------------------------------------------------------------- */
 .tl-body { background: var(--bg); }
@@ -184,17 +206,33 @@
 }
 
 .tl-day {
+  position: relative;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--cc, var(--line-strong));
   border-radius: var(--r-sm);
   /* 每张卡都铺一层「当天颜色」的淡底（浅色是浅底、深色是暗底，跟随主题） */
   background: linear-gradient(180deg, var(--cc-soft, var(--surface)), var(--surface) 58%);
   box-shadow: var(--sh-1);
-  padding: 8px 9px 7px;
+  padding: 8px 9px 7px 12px;            /* 左侧 3px 留给色条，原 border-left 换成下面的伪元素 */
   min-width: 0;
   transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
 }
-.tl-day:hover { border-color: var(--accent-line); border-left-color: var(--cc, var(--accent)); box-shadow: var(--sh-2); }
+/* 左侧色条：单色时是主色；有副色时上下一半分主色 / 副色 */
+.tl-day::before {
+  content: "";
+  position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px;
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+  background: var(--cc, var(--line-strong));
+  pointer-events: none;
+}
+.tl-day[data-color2]::before {
+  background: linear-gradient(180deg, var(--cc) 0 50%, var(--cc2) 50% 100%);
+}
+/* 两个颜色标签：底色把两色的淡底揉在一起，一眼看出当天是「双色」 */
+.tl-day[data-color2] {
+  background: linear-gradient(135deg, var(--cc-soft, var(--surface)) 0%,
+    var(--cc2-soft, var(--cc-soft, var(--surface))) 44%, var(--surface) 82%);
+}
+.tl-day:hover { border-color: var(--accent-line); box-shadow: var(--sh-2); }
 /* 「今天」不再靠底色区分（底色现在每张都有），改成描边 + 一枚「今天」标签 */
 .tl-day.is-today { border-color: var(--cc); box-shadow: 0 0 0 2px var(--cc-soft), var(--sh-2); }
 .tl-today {
@@ -228,9 +266,12 @@
 .tl-ib:hover { background: var(--surface-3); color: var(--accent); }
 .tl-ib svg { width: 14px; height: 14px; }
 .tl-cc {
-  width: 13px; height: 13px; flex: none; padding: 0; cursor: pointer;
+  width: 14px; height: 14px; flex: none; padding: 0; cursor: pointer;
   border-radius: 50%; border: 1px solid var(--line-strong);
-  background: var(--cc, var(--surface-3));
+  /* 单个颜色 = 整颗主色；有副色 = 斜着一半分主色 / 副色 */
+  background: linear-gradient(135deg,
+    var(--cc, var(--surface-3)) 0 50%,
+    var(--cc2, var(--cc, var(--surface-3))) 50% 100%);
 }
 .tl-cc:hover { transform: scale(1.16); }
 .tl-cc[data-c="-1"] { background: repeating-linear-gradient(45deg, var(--surface-3) 0 3px, var(--line) 3px 6px); }
@@ -279,19 +320,33 @@
    -------------------------------------------------------------------------- */
 .tl-pal {
   position: fixed; z-index: 90;
-  display: flex; gap: 6px; flex-wrap: wrap; width: 152px;
-  padding: 9px; border-radius: var(--r-sm);
+  display: grid; gap: 7px;
+  width: max-content; max-width: calc(100vw - 16px);
+  padding: 9px 10px; border-radius: var(--r-sm);
   border: 1px solid var(--line-strong); background: var(--surface);
   box-shadow: var(--sh-3);
 }
+.tl-pal-row { display: flex; align-items: center; gap: 5px; }
+.tl-pal-lb {
+  flex: none; width: 26px;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+}
 .tl-sw {
-  width: 20px; height: 20px; flex: none; padding: 0; cursor: pointer;
+  width: 18px; height: 18px; flex: none; padding: 0; cursor: pointer;
   border-radius: 50%; border: 2px solid transparent;
   background: var(--cc, var(--surface-3));
 }
 .tl-sw:hover { transform: scale(1.14); }
-.tl-sw.on { border-color: var(--ink); }
+.tl-sw.on {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--cc, var(--accent));
+}
+.tl-sw.is-dup { opacity: .22; cursor: not-allowed; }
+.tl-sw.is-dup:hover { transform: none; }
 .tl-sw[data-c="-1"] { background: repeating-linear-gradient(45deg, var(--surface-3) 0 4px, var(--line) 4px 8px); }
+/* 副色行的「无」：虚线空圈，和主色行的「自动（斜纹）」区分开 */
+.tl-sw.tl-none { background: transparent; border: 1px dashed var(--line-strong); }
+.tl-sw.tl-none.on { border-style: solid; border-color: var(--ink); }
 
 /* --------------------------------------------------------------------------
    6.5 月度视图（复用站点的 .cal-full / .cal-day / .cd-event 小方块日历）
@@ -314,6 +369,9 @@
   display: block; width: 7px; height: 7px; border-radius: 50%;
   background: var(--cc, var(--accent));
 }
+.tl-cd-dot2 { background: var(--cc2, var(--cc, var(--accent))); }
+/* 只设了副色、主色仍是「按星期自动」时，日历左侧色条用副色标出来 */
+#calBox .cal-day[data-color2]:not([data-color]) { border-left: 3px solid var(--cc2); }
 #calBox .cal-day.is-today .tl-cd-c { color: inherit; }
 /* 从月度点进列表后，把那张卡片闪一下 */
 .tl-day.hit {

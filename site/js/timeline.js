@@ -4,10 +4,11 @@
    记录模型（localStorage，键 cw.timeline.v1）：
      {
        v: 1,
-       days:   { '2026-10-08': { c: 3, items: [ { t: '09:00', e: '起床' } ] } },
+       days:   { '2026-10-08': { c: 3, c2: 7, items: [ { t: '09:00', e: '起床' } ] } },
        months: { '2026-10': '这个月的总结…' }
      }
-     · c = 颜色序号（0..7，复用站点的 [data-color] 八色系统）或 -1 表示默认色
+     · c  = 主色序号（0..7，复用站点的 [data-color] 八色系统）或 -1 表示默认色（按星期自动）
+     · c2 = 副色序号（0..7）或 -1 表示没有副色；主色 + 副色可同时作为卡片的两个颜色标签
      · items 只存「时间 + 事件」两样东西，顺序按时间排好
 
    CSP 说明：本站根路径是 script-src 'self'，所以整页没有任何内联脚本 /
@@ -55,7 +56,11 @@
       if (!items.length) return;
       sortItems(items);
       var c = parseInt(src.c, 10);
-      d.days[k] = { c: (c >= 0 && c < NCOLOR) ? c : -1, items: items };
+      var c2 = parseInt(src.c2, 10);
+      c = (c >= 0 && c < NCOLOR) ? c : -1;
+      c2 = (c2 >= 0 && c2 < NCOLOR) ? c2 : -1;
+      if (c2 === c) c2 = -1;               /* 两张标签不能是同一个颜色 */
+      d.days[k] = { c: c, c2: c2, items: items };
     });
 
     var months = raw.months && typeof raw.months === 'object' ? raw.months : {};
@@ -156,8 +161,19 @@
     if (day && day.c >= 0 && day.c < NCOLOR) return day.c;
     return AUTO_C[(d || U.today()).getDay()];
   }
+  /* 副色：没设过 / 非法值一律当作「没有」（-1） */
+  function color2Of(day) {
+    return (day && day.c2 >= 0 && day.c2 < NCOLOR) ? day.c2 : -1;
+  }
+  /* 这一天颜色标签（1~2 个）：主色在前，副色在后且不与主色重复 */
+  function colorsOf(day, d) {
+    var out = [colorOf(day, d)];
+    var c2 = color2Of(day);
+    if (c2 >= 0 && out.indexOf(c2) < 0) out.push(c2);
+    return out;
+  }
   function ensureDay(key) {
-    if (!data.days[key]) data.days[key] = { c: -1, items: [] };
+    if (!data.days[key]) data.days[key] = { c: -1, c2: -1, items: [] };
     return data.days[key];
   }
   function dropIfEmpty(key) {
@@ -185,7 +201,7 @@
     if (!view.colors.length) return true;
     var day = data.days[key];
     var d = U.parseDate(key);
-    return view.colors.indexOf(colorOf(day, d)) >= 0;
+    return colorsOf(day, d).some(function (c) { return view.colors.indexOf(c) >= 0; });
   }
 
   var $ = U.$, $$ = U.$$;
@@ -328,7 +344,8 @@
           U.el('span', { text: String(dt.getDate()) }),
           U.el('span', { class: 'tl-cd-r' }, [
             n ? U.el('span', { class: 'tl-cd-c', text: String(n) }) : null,
-            (day && day.c >= 0) ? U.el('span', { class: 'tl-cd-dot' }) : null
+            (day && day.c >= 0) ? U.el('span', { class: 'tl-cd-dot' }) : null,
+            (day && color2Of(day) >= 0) ? U.el('span', { class: 'tl-cd-dot tl-cd-dot2' }) : null
           ])
         ]);
 
@@ -349,6 +366,7 @@
           onclick: function () { onCalDay(key); }
         }, [num, evBox]);
         if (day && day.c >= 0) btn.setAttribute('data-color', String(day.c));
+        if (day && color2Of(day) >= 0) btn.setAttribute('data-color2', String(color2Of(day)));
         grid.appendChild(btn);
       });
     });
@@ -430,7 +448,10 @@
     var card = document.createElement('article');
     card.className = 'tl-day';
     card.dataset.key = key;
-    card.setAttribute('data-color', String(colorOf(day, d)));   /* 没选过就按星期自动上色 */
+    var c1 = colorOf(day, d);                                   /* 没选过就按星期自动上色 */
+    var c2 = color2Of(day);
+    card.setAttribute('data-color', String(c1));
+    if (c2 >= 0) card.setAttribute('data-color2', String(c2));
     if (U.isSameDay(d, today)) card.classList.add('is-today');
     if (view.editing === key) card.classList.add('editing');
 
@@ -438,8 +459,8 @@
     var head = document.createElement('div');
     head.className = 'tl-dh';
     head.innerHTML =
-      '<button class="tl-cc" type="button" data-c="' + colorOf(day, d) + '" ' +
-        'title="给这一天选颜色" aria-label="选择这一天的颜色"></button>' +
+      '<button class="tl-cc" type="button" data-c="' + c1 + '"' + (c2 >= 0 ? ' data-c2="' + c2 + '"' : '') + ' ' +
+        'title="给这一天选颜色（可同时标两种）" aria-label="选择这一天的颜色"></button>' +
       '<span class="tl-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span>' +
       '<span class="tl-wd">周' + WD[d.getDay()] + '</span>' +
       (U.isSameDay(d, today) ? '<span class="tl-today">今天</span>' : '') +
@@ -807,7 +828,7 @@
         class: 'tl-cf',
         'data-c': String(i),
         'data-color': String(i),
-        title: '只看颜色 ' + (i + 1) + ' 的卡片',
+        title: '只看含颜色 ' + (i + 1) + ' 的卡片（主色或副色）',
         'aria-pressed': 'false'
       }));
     }
@@ -850,22 +871,65 @@
     pal = document.createElement('div');
     pal.className = 'tl-pal';
     pal.hidden = true;
-    var html = '<button class="tl-sw" type="button" data-c="-1" title="默认：按星期自动上色"></button>';
+    pal.setAttribute('role', 'dialog');
+    pal.setAttribute('aria-label', '选择颜色标签');
+    var main = '<div class="tl-pal-row" data-role="c"><span class="tl-pal-lb">主色</span>' +
+      '<button class="tl-sw tl-auto" type="button" data-c="-1" title="主色：默认（按星期自动）"></button>';
+    var sub = '<div class="tl-pal-row" data-role="c2"><span class="tl-pal-lb">副色</span>' +
+      '<button class="tl-sw tl-none" type="button" data-c="-1" title="副色：不加第二种颜色"></button>';
     for (var i = 0; i < NCOLOR; i++) {
-      html += '<button class="tl-sw" type="button" data-c="' + i + '" data-color="' + i + '" title="颜色 ' + (i + 1) + '"></button>';
+      main += '<button class="tl-sw" type="button" data-c="' + i + '" data-color="' + i + '" title="主色：颜色 ' + (i + 1) + '"></button>';
+      sub += '<button class="tl-sw" type="button" data-c="' + i + '" data-color="' + i + '" title="副色：颜色 ' + (i + 1) + '"></button>';
     }
-    pal.innerHTML = html;
-    document.body.appendChild(pal);
+    pal.innerHTML = main + '</div>' + sub + '</div>';
 
     pal.addEventListener('click', function (ev) {
       var sw = ev.target.closest('.tl-sw');
       if (!sw || !palFor) return;
+      var role = sw.closest('.tl-pal-row').dataset.role;
       var c = parseInt(sw.dataset.c, 10);
+      if (!(c >= 0 && c < NCOLOR)) c = -1;
       var day = ensureDay(palFor);
-      day.c = (c >= 0 && c < NCOLOR) ? c : -1;
+
+      if (role === 'c') {
+        if (c === day.c) return;
+        if (c >= 0 && c === day.c2) {
+          /* 点的主色正好是当前副色：主副对调，两个颜色标签都不丢 */
+          day.c2 = day.c >= 0 ? day.c : -1;
+        }
+        day.c = c;
+      } else {
+        if (c >= 0 && c === day.c) {
+          U.toast('主色和副色不能是同一个颜色', 'warn', { timeout: 1800 });
+          return;
+        }
+        day.c2 = (day.c2 === c) ? -1 : c;
+      }
       save();
-      closePalette();
+      paintPalette();                     /* 面板不关，方便连着选主色 + 副色 */
       render();
+    });
+    document.body.appendChild(pal);
+    pal.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closePalette();
+    });
+  }
+
+  /* 把面板上的选中环 / 禁用态同步成当前这一天的设置 */
+  function paintPalette() {
+    if (!pal) return;
+    var day = dayOf(palFor);
+    var c1 = day ? day.c : -1;
+    var c2 = day ? color2Of(day) : -1;
+    $$('.tl-sw', pal).forEach(function (s) {
+      var role = s.closest('.tl-pal-row').dataset.role;
+      var c = parseInt(s.dataset.c, 10);
+      var on = (role === 'c') ? (c === c1) : (c === c2);
+      s.classList.toggle('on', on);
+      s.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var dup = role === 'c2' && c >= 0 && c === c1;
+      s.classList.toggle('is-dup', dup);
+      s.setAttribute('aria-disabled', dup ? 'true' : 'false');
     });
   }
 
@@ -873,13 +937,10 @@
     if (!pal) buildPalette();
     palFor = key;
     pal.hidden = false;
-    var c = dayOf(key) ? dayOf(key).c : -1;
-    $$('.tl-sw', pal).forEach(function (s) {
-      s.classList.toggle('on', parseInt(s.dataset.c, 10) === c);
-    });
+    paintPalette();
     /* 贴着色点下方弹出，超出右边界就往左挪 */
     var r = anchor.getBoundingClientRect();
-    var w = pal.offsetWidth || 152, h = pal.offsetHeight || 60;
+    var w = pal.offsetWidth || 250, h = pal.offsetHeight || 88;
     var left = Math.min(r.left - 6, window.innerWidth - w - 10);
     var top = r.bottom + 6;
     if (top + h > window.innerHeight - 8) top = r.top - h - 6;
